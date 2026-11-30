@@ -48,6 +48,24 @@ L'élément de menu n'est visible que pour un **Admin** lorsque le plan de l'ent
   Vous pouvez encore ajuster la TPS et la TVQ plus tard dans les paramètres de taxes du catalogue. Les autres types de taxes ne sont pas utilisés pour la facturation MEV-WEB.
 </Note>
 
+## Paiements en ligne et MEV-WEB
+
+Les paiements en ligne se font hors de Taliup POS : ils n'atteignent donc jamais Revenu Québec. Une entreprise avec MEV-WEB, ou dont le plan l'inclut, ne peut pas activer ces fonctions :
+
+- **Virtual Terminal** et **Itemized Sale**
+- **Invoicing** et **Link To Pay**
+- **Ecommerce**, avec **Uber Direct** et **Shipping**
+- **Hosted Payment Solution** et **Hosted Payment Custom Domain**
+- **Recurring Payments** et **Memberships**
+- **Online Booking Payments**
+- **Pay by QR**
+
+Les fonctions que l'entreprise avait déjà restent actives. Vous pouvez encore les désactiver, mais pas les réactiver. Elles n'empêchent jamais d'activer MEV-WEB.
+
+- Dans l'onglet [Plans et fonctionnalités](/fr-CA/taliup-hq/onboarding/plans-features) de l'entité, ces fonctions affichent **Not with WEB-SRM** et ne peuvent pas être activées.
+- Le catalogue d'add-ons ne les propose pas à l'entreprise.
+- Un [plan](/fr-CA/taliup-hq/admin/plans-features) peut inclure MEV-WEB ou des paiements en ligne, pas les deux.
+
 ## Étape suivante — inscrire chaque appareil
 
 La configuration HQ n'inscrit pas un appareil à elle seule.

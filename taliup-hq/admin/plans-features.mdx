@@ -96,6 +96,10 @@ Available features include:
 | Table Management | Dine-in table layout and management. |
 | Quickbooks | Quickbooks integration. |
 
+<Note>
+  A plan can include **Web-SRM** or online payments, not both. Turning on Web-SRM turns off Virtual Terminal, Invoicing, Link To Pay, Ecommerce, Hosted Payment Solution, Recurring Payments, Memberships, Online Booking Payments and Pay by QR, and locks them. Saving a plan that has both is refused. See [Online payments and WEB-SRM](/taliup-hq/onboarding/web-srm#online-payments-and-web-srm).
+</Note>
+
 ### Software subscription
 
 The **Software Subscription** section lets you require merchants to agree to and pay a recurring fee before they can use the POS. This gate is shown to the merchant on first login.
@@ -143,6 +147,8 @@ Click **Save Changes** to apply.
 Click the **Copy icon** on any plan card to open the Copy Plan modal. Select one or more target ISOs from the hierarchical list (hold Ctrl/Cmd to multi-select) and click **Copy**.
 
 The copy is a deep clone — it duplicates the plan name, type, industries, all feature assignments, and price. If a plan with the same name already exists in the target ISO, the copy is renamed with a `(copy)` or `(copy 2)` suffix automatically.
+
+A plan saved with both Web-SRM and online payments can't be copied until you edit it and remove one of them.
 
 <Note>
   You can only copy plans to ISOs within your own descendant hierarchy. You cannot copy a plan to a parent ISO or an unrelated ISO.

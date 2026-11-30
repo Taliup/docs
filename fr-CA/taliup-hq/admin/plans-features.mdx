@@ -96,6 +96,10 @@ Fonctions disponibles :
 | Table Management | Disposition et gestion des tables. |
 | Quickbooks | Intégration QuickBooks. |
 
+<Note>
+  Un plan peut inclure **Web-SRM** ou des paiements en ligne, pas les deux. Activer Web-SRM désactive et verrouille Virtual Terminal, Invoicing, Link To Pay, Ecommerce, Hosted Payment Solution, Recurring Payments, Memberships, Online Booking Payments et Pay by QR. Un plan qui a les deux ne peut pas être enregistré. Voir [Paiements en ligne et MEV-WEB](/fr-CA/taliup-hq/onboarding/web-srm#paiements-en-ligne-et-mev-web).
+</Note>
+
 ### Software subscription
 
 La section **Software Subscription** exige que les marchands acceptent et paient des frais récurrents avant d'utiliser le PDV. Cette porte s'affiche à la première connexion.
@@ -143,6 +147,8 @@ Cliquez sur **Save Changes**.
 Cliquez sur l'**icône Copy** pour ouvrir Copy Plan. Sélectionnez un ou plusieurs ISO cibles (Ctrl/Cmd pour multi-sélection) et cliquez sur **Copy**.
 
 La copie est un clone profond — nom, type, industries, fonctions et prix. Si un plan du même nom existe déjà, la copie est renommée avec `(copy)` ou `(copy 2)`.
+
+Un plan enregistré avec Web-SRM et des paiements en ligne ne peut pas être copié tant que vous ne l'avez pas modifié pour retirer l'un des deux.
 
 <Note>
   Vous ne pouvez copier que vers des ISO de votre hiérarchie descendante. Pas vers un ISO parent ni un ISO non lié.
