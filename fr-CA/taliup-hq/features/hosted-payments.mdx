@@ -6,7 +6,7 @@ description: "Accepter des paiements sur n'importe quel site, application ou pla
 
 Les paiements hébergés permettent aux marchands d'accepter des paiements sur n'importe quel site, application ou plateforme sans construire une page de paiement. Le backend du marchand génère une URL de paiement sécurisée à usage unique; le client paie sur une page hébergée par Taliup et revient sur le site du marchand.
 
-Ouvrez **Paiements reçus** → **Paiements hébergés** dans le menu latéral. La page compte quatre onglets : **Identifiants**, **WooCommerce**, **Intégration directe** et **Boutons de paiement**.
+Ouvrez **Paiements reçus** → **Paiements hébergés** dans le menu latéral. La page compte quatre onglets : **Identifiants**, **WooCommerce**, **Intégration directe** et **Boutons de paiement**. Un onglet **Domaine personnalisé** s'ajoute quand l'entreprise a un [domaine personnalisé](#domaine-personnalisé).
 
 ---
 
@@ -349,6 +349,62 @@ Aucun code à intégrer requis. Copiez le lien de la carte **Page de paiement**,
 ```
 https://taliuphq.com/pay/{merchant_site_id}
 ```
+
+---
+
+## Votre image de marque sur la page de paiement
+
+Quand **Utiliser cette image de marque sur ma page de paiement** est activé dans le [Centre de marque](/fr-CA/taliup-hq/merchant/brand-hub#page-de-paiement), la page où vos clients paient affiche votre logo, votre favicon et vos couleurs. Désactivé, la page garde son apparence standard. L'onglet **Identifiants** indique lequel est utilisé, avec un bouton **Ouvrir le Brand Hub**.
+
+---
+
+## Domaine personnalisé
+
+Affichez vos pages de paiement sur votre propre adresse, comme `pay.votresite.com`, au lieu de l'adresse Taliup. Les dépôts de réservation et le paiement par code QR gardent l'adresse Taliup.
+
+<Note>
+  Taliup active les domaines personnalisés pour chaque entreprise. Communiquez avec votre ISO ou partenaire. L'onglet **Domaine personnalisé** apparaît une fois l'option activée.
+</Note>
+
+<Steps>
+  <Step title="Ajoutez votre domaine">
+    Ouvrez l'onglet **Domaine personnalisé**. Dans **Votre domaine**, entrez un sous-domaine que vous n'utilisez pour rien d'autre, comme `pay.` ou `paiement.` devant l'adresse de votre site. Cliquez sur **Ajouter le domaine**. Seuls les sous-domaines fonctionnent, pas votre adresse principale (`votresite.com`).
+  </Step>
+  <Step title="Ajoutez les deux enregistrements chez votre fournisseur de domaine">
+    **Enregistrements à ajouter** les affiche, chacun avec un bouton pour copier :
+
+    | Type | Rôle |
+    |---|---|
+    | **TXT** (`_taliup-pay.` et votre domaine) | Prouve que le domaine vous appartient. |
+    | **CNAME** (votre domaine) | Envoie les visiteurs de votre domaine vers vos pages de paiement Taliup. |
+
+    Certains fournisseurs ajoutent eux-mêmes l'adresse de votre site au nom. Si c'est le cas du vôtre, entrez seulement la partie qui la précède.
+  </Step>
+  <Step title="Attendez la mise en ligne">
+    Taliup HQ vérifie toutes les quelques minutes. Cliquez sur **Vérifier maintenant** pour vérifier tout de suite. Le certificat de sécurité peut prendre jusqu'à une heure.
+  </Step>
+</Steps>
+
+| Statut | Ce que ça veut dire |
+|---|---|
+| **En attente des enregistrements** | L'enregistrement TXT n'est pas encore là. |
+| **Configuration en cours** | L'enregistrement TXT a été trouvé. En attente de l'enregistrement CNAME et du certificat de sécurité. |
+| **Actif** | Vos liens de paiement utilisent `https://` et votre domaine. |
+| **À vérifier** | Quelque chose ne fonctionne plus. D'ici à ce que ce soit réglé, vos liens de paiement utilisent l'adresse Taliup, donc les paiements continuent de fonctionner. |
+| **En pause** | L'entreprise n'a plus la solution de paiement hébergé ou le domaine personnalisé. Les liens déjà envoyés sur votre domaine redirigent vers l'adresse Taliup. Le domaine est retiré à la date indiquée, sauf s'il est renouvelé avant. |
+| **Suppression** | Vos liens de paiement sont revenus à l'adresse Taliup. Vous pouvez supprimer les deux enregistrements. |
+
+**Retirer le domaine** remet vos liens de paiement sur l'adresse Taliup tout de suite. Les liens sur le domaine cessent de fonctionner, y compris ceux déjà envoyés aux clients, comme les reçus et les courriels d'abonnement.
+
+<Warning>
+  Avec Elavon Converge, le domaine doit aussi être autorisé du côté de Converge avant sa mise en ligne, sinon les paiements échouent. Taliup est avisé quand une entreprise Converge ajoute un domaine, pour s'en occuper avec vous.
+</Warning>
+
+### Pour les administrateurs Taliup
+
+- Activez **Hosted Payment Custom Domain**, sous Hosted Payment Solution, dans [Plans et fonctionnalités](/fr-CA/taliup-hq/onboarding/plans-features). L'option n'est pas offerte dans le marché des modules.
+- **Domaines de paiement**, dans le menu latéral d'administration, liste le domaine de chaque entreprise avec son statut, filtrable par statut.
+- Tant qu'un domaine est utilisé, Taliup HQ empêche de désactiver la solution de paiement hébergé ou le domaine personnalisé, ou de passer à un forfait qui les retirerait. Si l'entreprise perd l'un des deux autrement, le domaine est mis en pause, puis retiré après 30 jours si la fonctionnalité ne revient pas.
 
 ---
 

@@ -6,7 +6,7 @@ description: "Accept payments on any website, app, or platform — no checkout p
 
 Hosted Payments lets merchants accept payments on any website, app, or platform without building a checkout page. The merchant's backend generates a secure, one-time checkout URL; the customer completes payment on a Taliup-hosted page and is returned to the merchant's site.
 
-Open **Get paid** → **Hosted payments** in the side menu. The page has four tabs: **Credentials**, **WooCommerce**, **Direct integration**, and **Pay buttons**.
+Open **Get paid** → **Hosted payments** in the side menu. The page has four tabs: **Credentials**, **WooCommerce**, **Direct integration**, and **Pay buttons**. A **Custom domain** tab is added when the business has a [custom domain](#custom-domain).
 
 ---
 
@@ -349,6 +349,62 @@ No embed required. Copy the link from the **Payment page** card, or from **Copy 
 ```
 https://taliuphq.com/pay/{merchant_site_id}
 ```
+
+---
+
+## Your branding on the payment page
+
+When **Use this branding on my payment page** is on in [Brand Hub](/taliup-hq/merchant/brand-hub#payment-page), the page your clients pay on shows your logo, favicon and colours. When it's off, the page keeps its standard look. The **Credentials** tab says which one is in use, with an **Open Brand Hub** button.
+
+---
+
+## Custom domain
+
+Show your payment pages on your own address, like `pay.yoursite.com`, instead of the Taliup address. Booking deposits and Pay by QR keep using the Taliup address.
+
+<Note>
+  Taliup turns custom domains on for each business. Ask your ISO or partner. The **Custom domain** tab appears once it's on.
+</Note>
+
+<Steps>
+  <Step title="Add your domain">
+    Open the **Custom domain** tab. In **Your domain**, enter a subdomain you don't use for anything else, like `pay.` or `checkout.` in front of your website address. Click **Add domain**. Only subdomains work, not your main address (`yoursite.com`).
+  </Step>
+  <Step title="Add the two records at your domain provider">
+    **Records to add** lists them, each with a copy button:
+
+    | Type | What it does |
+    |---|---|
+    | **TXT** (`_taliup-pay.` and your domain) | Proves the domain is yours. |
+    | **CNAME** (your domain) | Sends visitors of your domain to your Taliup payment pages. |
+
+    Some providers add your website address to the name on their own. If yours does, enter only the part before it.
+  </Step>
+  <Step title="Wait for it to go live">
+    Taliup HQ checks every few minutes. Click **Check now** to check right away. The security certificate can take up to an hour.
+  </Step>
+</Steps>
+
+| Status | What it means |
+|---|---|
+| **Waiting for records** | The TXT record isn't there yet. |
+| **Setting up** | The TXT record was found. Waiting for the CNAME record and the security certificate. |
+| **Active** | Your payment links use `https://` and your domain. |
+| **Needs attention** | Something stopped working. Until it's fixed, your payment links use the Taliup address, so payments keep working. |
+| **Paused** | The business no longer has Hosted Payment Solution or the custom domain. Links already sent on your domain forward to the Taliup address. The domain is removed on the date shown unless it's renewed before then. |
+| **Removing** | Your payment links are back on the Taliup address. You can delete the two records. |
+
+**Remove domain** puts your payment links back on the Taliup address right away. Links on the domain stop working, including ones already sent to customers, like receipt and membership emails.
+
+<Warning>
+  With Elavon Converge, the domain must also be allowed on the Converge side before it goes live, or payments on it fail. Taliup is told when a Converge business adds a domain, to arrange it with you.
+</Warning>
+
+### For Taliup admins
+
+- Turn on **Hosted Payment Custom Domain**, under Hosted Payment Solution, in [Plans & Features](/taliup-hq/onboarding/plans-features). It isn't sold on the add-ons marketplace.
+- **Payment domains**, in the admin side menu, lists every business's domain with its status, filterable by status.
+- While a domain is in use, Taliup HQ won't switch off Hosted Payment Solution or the custom domain, or change to a plan the business would lose them with. If the business loses either one another way, the domain is paused, and removed after 30 days unless the feature comes back.
 
 ---
 
