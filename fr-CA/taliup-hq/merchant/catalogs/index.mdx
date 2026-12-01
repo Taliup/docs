@@ -39,12 +39,29 @@ Un catalogue est un contenant. Les catégories s'y trouvent et contiennent les a
     Ajoutez de nouveaux articles ou rattachez des articles existants à chaque catégorie.
   </Step>
   <Step title="Attachez les taxes">
-    Les taxes ajoutées au niveau du catalogue se propagent à tous ses articles. Ajoutez une taxe à un article précis pour remplacer ce comportement.
+    Les taxes ajoutées au niveau du catalogue se propagent à tous ses articles. Ajoutez une taxe à un article précis pour remplacer ce comportement. Quand un article sort d'un catalogue, ou que le catalogue est supprimé, l'article garde celles de ces taxes qu'applique un autre catalogue dont il fait encore partie.
   </Step>
   <Step title="Assignez-le aux appareils">
-    Utilisez **Assign to devices** pour choisir les terminaux qui utilisent ce catalogue. Un terminal utilise un seul catalogue à la fois.
+    Utilisez **Assign to devices**, depuis la liste des catalogues ou depuis le catalogue lui-même, pour choisir les terminaux qui utilisent ce catalogue. Un terminal utilise un seul catalogue à la fois : un terminal qui affiche déjà un autre catalogue est listé avec le nom de ce catalogue, alors retirez-le d'abord de celui-ci.
   </Step>
 </Steps>
+
+## Vue caisse
+
+Ouvrez un catalogue et passez **View** de **HQ view** à **POS view** pour voir le catalogue tel qu'il s'affiche sur une caisse, et l'organiser à cet endroit.
+
+| Contrôle | Ce qu'il fait |
+|---|---|
+| **Devices** | La disposition de caisse à afficher. Les terminaux qui utilisent ce catalogue sont listés à la taille d'écran qu'ils transmettent. Si aucun ne l'utilise encore, les modèles d'appareils de l'entreprise sont affichés, et sans aucun appareil, tous les modèles sur lesquels la caisse fonctionne. **Other** couvre les écrans portrait, portrait large et paysage. |
+| **Arrange** | Glissez les onglets de catégorie et les tuiles pour les réordonner, ajoutez ou retirez des catégories, ajoutez des produits, et touchez une tuile pour la modifier, y compris son étiquette (la couleur de la tuile) et **Show in Featured**. **Featured** est toujours le premier onglet. |
+| **Try it** | Touchez les tuiles pour composer une commande comme le ferait le personnel. Rien n'est enregistré ni facturé. La taxe vient des taxes de chaque produit, et les rabais et les frais ne sont pas inclus. Enregistrez d'abord vos modifications pour l'utiliser. |
+| **Display size** | Affiche l'appareil plus grand ou plus petit. **Default size** le remet à sa taille. |
+
+La disposition s'enregistre d'un coup avec **Save**. Quitter sans enregistrer l'annule, et le panneau de produit demande d'enregistrer d'abord, car il enregistre immédiatement. Retirer une catégorie, ou un produit d'un onglet, demande la permission **Delete Catalogs**.
+
+<Note>
+  Un terminal transmet sa taille d'écran et son modèle quand il se connecte avec cette version de Taliup POS. Une caisse déjà ouverte affiche la nouvelle disposition une fois que le personnel tire vers le bas sur ses articles, ou à la prochaine ouverture de Caisse.
+</Note>
 
 ## Ordre des articles dans une catégorie
 
