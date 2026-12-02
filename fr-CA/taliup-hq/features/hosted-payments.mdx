@@ -420,15 +420,17 @@ Les webhooks livrent une notification signée serveur à serveur lorsqu'un paiem
 
 ```json
 {
+  "id": "evt_...",
   "event": "payment.captured",
   "merchant_site_id": "hpm_...",
   "transaction_id": "...",
-  "amount": 49.99,
+  "amount": "49.99",
   "currency": "USD",
-  "status": "captured",
+  "status": "CAPTURED",
   "card_type": "VISA",
   "card_number_masked": "411111XXXXXX1111",
   "reference": "ORDER-123",
+  "token": "...",
   "timestamp": "2026-06-16T18:00:00Z"
 }
 ```
