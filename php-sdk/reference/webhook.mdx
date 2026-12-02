@@ -69,9 +69,9 @@ try {
 
 // Safe to process the event
 $reference = $event['reference'];  // Your order ID
-$status    = $event['status'];     // 'approved', 'declined', etc.
+$eventId   = $event['id'];         // Same on every retry of this event
 
-if ($status === 'approved') {
+if ($event['event'] === 'payment.captured') {
     // Mark the order as paid in your database
 }
 
@@ -139,15 +139,17 @@ Below is a representative payload sent by Taliup after a payment is captured:
 
 ```json
 {
+    "id":                 "evt_3f0c2a6e-8a1b-4d7e-9c55-2b1f0e7d9a10",
     "event":              "payment.captured",
     "merchant_site_id":   "your_merchant_site_id",
     "transaction_id":     "abc123",
     "amount":             "49.99",
     "currency":           "CAD",
-    "status":             "approved",
+    "status":             "CAPTURED",
     "card_type":          "VISA",
     "card_number_masked": "41**********1111",
     "reference":          "ORDER-10029",
+    "token":              "the session token from createCheckoutUrl()",
     "timestamp":          "2026-05-14T18:00:00+00:00"
 }
 ```

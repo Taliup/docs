@@ -156,9 +156,9 @@ This guide walks you through a complete payment flow using the Taliup PHP SDK. B
     }
 
     $reference = $event['reference'];  // the order ID you passed to createCheckoutUrl()
-    $status    = $event['status'];     // 'approved', 'declined', etc.
+    $eventId   = $event['id'];         // Same on every retry of this event
 
-    if ($status === 'approved') {
+    if ($event['event'] === 'payment.captured') {
         // mark the order as paid in your database
     }
 
@@ -181,7 +181,7 @@ This guide walks you through a complete payment flow using the Taliup PHP SDK. B
         "transaction_id":     "abc123",
         "amount":             "49.99",
         "currency":           "CAD",
-        "status":             "approved",
+        "status":             "CAPTURED",
         "card_type":          "VISA",
         "card_number_masked": "41**********1111",
         "reference":          "ORDER-10029",
@@ -207,7 +207,7 @@ This guide walks you through a complete payment flow using the Taliup PHP SDK. B
         exit;
     }
 
-    $status = $result['status']; // 'approved', 'declined', etc.
+    $approved = $result['approved']; // true when the payment went through
     ```
 
     <Note>

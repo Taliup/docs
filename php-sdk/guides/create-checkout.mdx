@@ -154,7 +154,7 @@ The Taliup PHP SDK lets you generate a secure, hosted payment page in just a few
     ```
 
     <Warning>
-      Do not fulfil orders based solely on the `redirect_url` callback. A redirect to that URL means the payment flow ended, not that the payment was approved. Always wait for a webhook event with `status === 'approved'` before marking an order as paid.
+      Do not fulfil orders based solely on the `redirect_url` callback. A redirect to that URL means the payment flow ended, not that the payment was approved. Always wait for a `payment.captured` webhook, or confirm with `verifyTransaction()`, before marking an order as paid.
     </Warning>
   </Step>
 </Steps>

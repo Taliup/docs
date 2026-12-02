@@ -177,6 +177,54 @@ Verifies the status of a previously created transaction. Use this to confirm a p
 
 **Endpoint:** `POST /hosted-payments/verify-transaction`
 
+#### Parameters
+
+Pass one of `token` or `transaction_id`.
+
+<ParamField body="token" type="string">
+  The session token returned by `createCheckoutUrl()`. Works even when you never received a transaction ID, for example when the customer closed the checkout page before being redirected.
+</ParamField>
+
+<ParamField body="transaction_id" type="string">
+  The transaction ID from the webhook or the redirect back to your site.
+</ParamField>
+
+#### Response
+
+<ResponseField name="approved" type="bool">
+  `true` when the payment went through. This is the field to act on.
+</ResponseField>
+
+<ResponseField name="session_status" type="string">
+  Only when you pass a `token`. `completed` (the customer finished checkout), `open` (not paid yet, still payable) or `expired` (not paid, no longer payable).
+</ResponseField>
+
+<ResponseField name="token" type="string">
+  Only when you pass a `token`: the same token, echoed back.
+</ResponseField>
+
+<ResponseField name="transaction_id" type="string | null">
+  The transaction ID, or `null` when nothing has been charged on the session.
+</ResponseField>
+
+<ResponseField name="amount" type="float | null">
+  The amount charged, including any surcharge.
+</ResponseField>
+
+<ResponseField name="status" type="string | null">
+  The processor's status for the sale. For Elavon: `OPN` or `PEN` (approved, not yet settled) or `STL` (settled).
+</ResponseField>
+
+<ResponseField name="result_code" type="string | null">
+  The processor's result code, when it returns one.
+</ResponseField>
+
+<ResponseField name="result_message" type="string | null">
+  The processor's result message, when it returns one.
+</ResponseField>
+
+An unknown `token` returns `404`.
+
 #### Example
 
 ```php
@@ -188,6 +236,12 @@ try {
     $result = $client->hostedPayments()->verifyTransaction([
         'token' => $sessionToken, // token returned by createCheckoutUrl
     ]);
+
+    if ($result['approved']) {
+        // Mark the order as paid
+    } elseif (($result['session_status'] ?? null) === 'expired') {
+        // The customer never paid; create a new checkout session if they try again
+    }
 } catch (ApiException $e) {
     echo $e->getMessage();
 }
