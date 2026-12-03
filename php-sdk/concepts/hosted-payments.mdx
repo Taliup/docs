@@ -98,6 +98,7 @@ try {
 |---|---|---|
 | `checkout_url` | string | The hosted payment page URL. Redirect your customer here. |
 | `token` | string | The session token for this checkout. |
+| `donation` | bool | `true` when the checkout was created as a charity donation. |
 | `expires_at` | string | ISO 8601 timestamp when the session expires. |
 
 ## Request parameters
@@ -138,6 +139,14 @@ try {
 
 <ParamField body="email" type="string">
   Customer's email address. Used for receipts and pre-populating the hosted payment form.
+</ParamField>
+
+<ParamField body="send_receipt" type="bool">
+  Whether to email the customer a receipt. If you leave it out, the hosted payment page asks the customer.
+</ParamField>
+
+<ParamField body="donation" type="bool">
+  Charities only. Set to `true` to send the donation tax receipt (with its `DON-` receipt number) instead of a purchase receipt. Requires `first_name`, `last_name` and `email` unless `send_receipt` is `false`, because the receipt carries the donor's legal name. Returns `422` if the business is not a charity, or if its charity number and registered address are not complete in Taliup HQ. See [Charity donation tax receipts](/taliup-hq/features/hosted-payments#charity-donation-tax-receipts).
 </ParamField>
 
 ### Optional — line items

@@ -149,7 +149,9 @@ flowchart LR
 | `reference` | Recommended | Your order or invoice ID — passed through to the transaction record. |
 | `redirect_url` | Recommended | Where to send the customer after a successful payment. Max 2048 chars. |
 | `cancel_url` | Recommended | Where to send the customer if they cancel. Max 2048 chars. |
-| `first_name` / `last_name` / `email` | Optional | Pre-fills the checkout form for a smoother customer experience. |
+| `first_name` / `last_name` / `email` | Optional | Pre-fills the checkout form for a smoother customer experience. Required for a donation unless `send_receipt` is `false`. |
+| `send_receipt` | Optional | `true` or `false`: whether to email the customer a receipt. If left out, the payment page asks the customer. |
+| `donation` | Optional | Charities only. `true` sends the donation tax receipt instead of a purchase receipt. See [Charity donation tax receipts](#charity-donation-tax-receipts). |
 | `webhook_url` | Optional | Receive a signed POST to your server when the payment captures. See [Webhooks](#webhooks). |
 | `expires_in_minutes` | Optional | 5–60. Defaults vary by configuration. |
 
@@ -216,7 +218,7 @@ A customer visits a Taliup-hosted landing page (or clicks an embedded button on 
 
 ### Charity donation tax receipts
 
-If the entity industry is **Charity**, the open-amount donation page can send a tax-compliant electronic receipt (English, French, or Spanish).
+If the entity industry is **Charity**, the open-amount donation page can send a tax-compliant electronic receipt (English, French, or Spanish). So can a Direct integration checkout created with `donation: true`.
 
 Before the donation page works, open **Settings** → **Business details** and complete:
 
@@ -228,7 +230,7 @@ Before the donation page works, open **Settings** → **Business details** and c
   ![Business details settings for a charity with the Address card and the Charity card showing Charity number and Tax ID](/images/taliup-hq/charity-details.png)
 </Frame>
 
-Incomplete charity details block the open-amount donation landing page and initiate call. The **Pay buttons** tab then shows **Donations are not open yet**. Fixed-amount checkout and Direct integration still work.
+Incomplete charity details block the open-amount donation landing page and initiate call. The **Pay buttons** tab then shows **Donations are not open yet**. Fixed-amount checkout and Direct integration still work, except that a Direct integration request with `donation: true` is refused until the details are complete.
 
 <Warning>
   Do not enable Charity and share the open-amount `/pay/{merchant_site_id}` URL until the **Charity number** and the address are complete. Donors will otherwise see an error instead of the payment page.
@@ -253,7 +255,7 @@ After a charity donation is captured, you can open the same tax receipt from **T
 If sending fails, the dialog stays open and shows an error so you can retry. The receipt number on the preview may be blank.
 
 <Note>
-  **View receipt** and **Send receipt** appear only for Charity donations taken on the open-amount hosted page. Older donations do not show these actions.
+  **View receipt** and **Send receipt** appear only for Charity donations taken on the open-amount hosted page or through Direct integration with `donation: true`. Older donations do not show these actions.
 </Note>
 
 ### Embed snippet

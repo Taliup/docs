@@ -149,7 +149,9 @@ flowchart LR
 | `reference` | Recommandé | Votre ID de commande ou de facture — transmis à l'enregistrement de transaction. |
 | `redirect_url` | Recommandé | Où envoyer le client après un paiement réussi. Max 2048 caractères. |
 | `cancel_url` | Recommandé | Où envoyer le client s'il annule. Max 2048 caractères. |
-| `first_name` / `last_name` / `email` | Facultatif | Préremplit le formulaire pour une expérience plus fluide. |
+| `first_name` / `last_name` / `email` | Facultatif | Préremplit le formulaire pour une expérience plus fluide. Obligatoires pour un don, sauf si `send_receipt` vaut `false`. |
+| `send_receipt` | Facultatif | `true` ou `false` : envoyer ou non un reçu par courriel au client. S'il est omis, la page de paiement le demande au client. |
+| `donation` | Facultatif | Organismes de bienfaisance seulement. `true` envoie le reçu fiscal de don au lieu d'un reçu d'achat. Voir [Reçus fiscaux de don (organismes de bienfaisance)](#reçus-fiscaux-de-don-organismes-de-bienfaisance). |
 | `webhook_url` | Facultatif | Recevoir un POST signé lorsque le paiement est capturé. Voir [Webhooks](#webhooks). |
 | `expires_in_minutes` | Facultatif | 5–60. Les défauts varient selon la configuration. |
 
@@ -216,7 +218,7 @@ Le client visite une page d'accueil Taliup (ou clique un bouton intégré), sais
 
 ### Reçus fiscaux de don (organismes de bienfaisance)
 
-Si l'industrie de l'entité est **Charity**, la page de don à montant libre peut envoyer un reçu électronique conforme (anglais, français ou espagnol).
+Si l'industrie de l'entité est **Charity**, la page de don à montant libre peut envoyer un reçu électronique conforme (anglais, français ou espagnol). Un paiement par intégration directe créé avec `donation: true` le peut aussi.
 
 Avant que la page de don fonctionne, ouvrez **Paramètres** → **Détails de l’entreprise** et remplissez :
 
@@ -228,7 +230,7 @@ Avant que la page de don fonctionne, ouvrez **Paramètres** → **Détails de l�
   ![Paramètres Détails de l’entreprise d'un organisme de bienfaisance avec la carte Adresse et la carte Organisme de bienfaisance montrant le numéro d’organisme de bienfaisance et le numéro fiscal](/images/taliup-hq/charity-details.png)
 </Frame>
 
-Des détails de bienfaisance incomplets bloquent la page d'accueil de don à montant libre et l'appel d'initiation. L'onglet **Boutons de paiement** affiche alors **Les dons ne sont pas encore ouverts**. Le paiement à montant fixe et l'intégration directe fonctionnent toujours.
+Des détails de bienfaisance incomplets bloquent la page d'accueil de don à montant libre et l'appel d'initiation. L'onglet **Boutons de paiement** affiche alors **Les dons ne sont pas encore ouverts**. Le paiement à montant fixe et l'intégration directe fonctionnent toujours, sauf qu'une requête d'intégration directe avec `donation: true` est refusée tant que les détails ne sont pas complets.
 
 <Warning>
   N'activez pas Charity et ne partagez pas l'URL `/pay/{merchant_site_id}` tant que le **Numéro d’organisme de bienfaisance** et l'adresse ne sont pas complets. Sinon les donateurs verront une erreur au lieu de la page de paiement.
@@ -253,7 +255,7 @@ Après la capture d'un don d'un organisme de bienfaisance, vous pouvez ouvrir le
 Si l'envoi échoue, la fenêtre reste ouverte et affiche une erreur afin que vous puissiez réessayer. Le numéro de reçu sur l'aperçu peut être vide.
 
 <Note>
-  **Voir le reçu** et **Envoyer le reçu** apparaissent uniquement pour les dons Charity effectués sur la page à montant libre. Les dons plus anciens n'affichent pas ces actions.
+  **Voir le reçu** et **Envoyer le reçu** apparaissent uniquement pour les dons Charity effectués sur la page à montant libre ou par intégration directe avec `donation: true`. Les dons plus anciens n'affichent pas ces actions.
 </Note>
 
 ### Code à intégrer
