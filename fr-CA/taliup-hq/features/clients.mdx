@@ -7,30 +7,114 @@ keywords: ["ajouter un client", "historique du client", "restaurer un client sup
 
 **Clients** conserve les dossiers clients que vous pouvez associer aux factures, à Link to Pay, aux rendez-vous Calendrier et aux paiements du Terminal virtuel.
 
-Ouvrez **Clients** dans la barre latérale marchande pour commencer.
+Dans le menu latéral, ouvrez **Clientèle** → **Clients** pour commencer.
+
+<Frame caption="La liste Clients avec la recherche, le tri et les boutons Importer, Exporter et Ajouter un client.">
+  ![Page Clients avec le sous-titre « Toutes les personnes qui ont réservé, acheté ou été ajoutées », les boutons Importer, Exporter et Ajouter un client, une zone de recherche et le menu Trier, et une liste de clients avec les colonnes Client, Téléphone, Visites et Dépensé](/images/taliup-hq/clients/list.png)
+</Frame>
 
 ---
 
 ## Avant de commencer
 
-- La fonction **Clients** doit être activée sur le plan de l'entité. Demandez à votre admin ISO de l'activer dans [Plans et fonctionnalités](/fr-CA/taliup-hq/onboarding/plans-features) si vous ne voyez pas **Clients** dans la barre latérale.
-- Il faut **View Clients** pour ouvrir **Clients**. Créer, modifier et restaurer des clients demandent **Manage Clients**. Supprimer un client demande **Delete Clients**.
+La fonction **Clients** doit être activée sur le plan de l'entité. Demandez à votre admin ISO de l'activer dans [Plans et fonctionnalités](/fr-CA/taliup-hq/onboarding/plans-features) si vous ne voyez pas **Clients** sous **Clientèle** dans le menu latéral.
+
+| Pour | Permission |
+|---|---|
+| Voir la liste des clients et les profils | **View Clients** |
+| Ajouter ou modifier des clients, des notes, des alertes et des étiquettes, et restaurer un client supprimé | **Manage Clients** |
+| Supprimer des clients | **Delete Clients** |
+
+---
+
+## Trouver un client
+
+La liste affiche le nom et le courriel de chaque client, son téléphone, ses **Visites** et le montant **Dépensé**. Une icône d'avertissement à côté d'un nom indique que le client a une alerte d'allergie ou médicale.
+
+- **Rechercher par nom, courriel ou téléphone** filtre la liste.
+- **Trier** la classe par **Plus récents**, **Plus de visites** ou **Dépenses les plus élevées**. Lorsque la fidélité est active, vous pouvez aussi trier par **Plus de points fidélité**, et une colonne **Points** s'affiche.
+- **Réinitialiser** efface la recherche et le tri.
 
 ---
 
 ## Créer un client
 
-1. Ouvrez **Clients** dans la barre latérale du portail marchand et sélectionnez **Ajouter un client**.
-2. Entrez le prénom, le nom et le courriel du client. Vous pouvez aussi saisir son téléphone, son adresse, le nom de son entreprise et une note.
-3. Sélectionnez **Ajouter un client** pour enregistrer le dossier.
+<Steps>
+  <Step title="Ouvrir Ajouter un client">
+    Dans **Clients**, cliquez sur **Ajouter un client**.
+  </Step>
+  <Step title="Saisir les détails">
+    Remplissez **Prénom**, **Nom** et **Courriel**. Le **Téléphone**, le **Nom de l'entreprise**, l'adresse et la **Note** sont facultatifs. Sous **Trouver l'adresse**, choisissez une correspondance pour remplir les champs d'adresse, ou saisissez-les vous-même.
+  </Step>
+  <Step title="Enregistrer">
+    Cliquez sur **Ajouter un client** au bas de la page. Le profil du nouveau client s'ouvre.
+  </Step>
+</Steps>
 
-Vous pouvez aussi sélectionner **Nouveau client** en créant une facture, en configurant un paiement récurrent ou en prenant un paiement au terminal virtuel. Pour une réservation dans le calendrier, sélectionnez **Créer un nouveau client**. Si vous saisissez le courriel d’un client supprimé, vous pouvez restaurer son dossier à partir de ces formulaires.
+Vous pouvez aussi ajouter un client sans quitter une facture, un paiement récurrent ou un paiement du Terminal virtuel : cliquez sur **Nouveau client** à côté de la recherche client. Dans une réservation du Calendrier, cliquez sur **Créer un nouveau client**. Si vous saisissez le courriel d’un client supprimé, vous pouvez restaurer son dossier à partir de ces formulaires.
 
-## Historique du client
+Le **Courriel** est obligatoire. Taliup l'utilise pour retrouver le client plus tard et pour envoyer factures ou reçus.
 
-Sélectionnez un client dans la liste pour ouvrir son dossier dans un panneau. Vous y trouverez ses coordonnées, sa note et ses paiements récents. Avec **Manage Clients**, vous pouvez ajouter ou modifier la note. Si votre entreprise dispose du **Calendrier**, le panneau affiche aussi les rendez-vous. La section **Factures et lien de paiement** apparaît lorsque le client a des factures ou des liens de paiement à afficher.
+<Tip>
+  La **Note** sert aux renseignements généraux, comme la façon dont le client préfère être joint. Les allergies et les tests cutanés vont dans les **Alertes** du profil client, pour que le personnel les voie à la réservation.
+</Tip>
 
-Sélectionnez **Voir le profil** pour ouvrir le dossier complet ou **Modifier** pour changer les renseignements. Le profil affiche les transactions si votre forfait comprend l’historique des clients. L’historique des rendez-vous exige aussi le calendrier. Lorsque la fidélité est activée, l’onglet de fidélité affiche les points des membres inscrits.
+---
+
+## Détails du client
+
+Cliquez sur un client dans la liste pour ouvrir un panneau sans quitter la page. Il affiche :
+
+| Section | Contenu |
+|---|---|
+| **Coordonnées** | Courriel, téléphone et adresse |
+| **Note** | Ajouter ou mettre à jour une note |
+| **Rendez-vous** | Les rendez-vous récents et leur statut. Affiché lorsque Calendrier est sur le plan |
+| **Paiements récents** | Source, mode, date et montant |
+| **Factures et lien de paiement** | Affiché lorsque le client en a |
+
+Les alertes s'affichent en haut du panneau. Cliquez sur **Voir le profil** pour le dossier complet, ou sur **Modifier** pour changer les détails.
+
+### Profil du client
+
+Le profil affiche le nom du client, depuis quand il est client, sa dernière visite et ses étiquettes. Les totaux **Visites** et **Dépensé** sont à droite, ainsi que les **Points** pour les membres du programme de fidélité. Cliquez sur **+ Étiquette** pour ajouter une étiquette.
+
+La colonne de gauche contient les coordonnées, la **Note** et les **Alertes** (allergie, médical, test cutané, préférence ou autre). Les alertes et les notes de traitement sont chiffrées et visibles seulement par le personnel.
+
+Le menu **Plus d'actions** à côté de **Modifier** propose **Nouveau rendez-vous**, **Nouvelle facture**, **Envoyer la carte de fidélité** et **Supprimer**, selon votre plan et vos permissions.
+
+<Frame caption="Un profil client avec les totaux en haut, les coordonnées et les alertes à gauche, et un onglet pour chaque fonction du plan.">
+  ![Profil client affichant le nom du client, la date depuis laquelle il est client, ses étiquettes, les totaux Visites et Dépensé, les boutons Modifier et Plus d'actions, les coordonnées et la Note à gauche, et des onglets comme Transactions, Rendez-vous, Factures et Portefeuille](/images/taliup-hq/clients/profile.png)
+</Frame>
+
+Les onglets dépendent des fonctions de votre plan :
+
+| Onglet | Contenu | Affiché lorsque |
+|---|---|---|
+| **Transactions** | Les paiements du client | Le plan a **Transaction History** |
+| **Rendez-vous** | Les rendez-vous à venir et passés | Le plan a **Transaction History** et **Calendar** |
+| **Factures** | Les factures et les liens de paiement | Le plan a **Invoicing** ou **Link To Pay** |
+| **Notes de traitement** | Les notes et photos de chaque visite | Le plan a **Calendar**, et vous avez **Manage Clients** |
+| **Formulaires** | Les formulaires du client | Le plan a **Forms**, et vous avez **Manage Clients**. Voir [Formulaires](/fr-CA/taliup-hq/features/forms) |
+| **Portefeuille** | Ce que le client peut utiliser chez vous : crédit client, [abonnements](/fr-CA/taliup-hq/features/memberships) et [forfaits](/fr-CA/taliup-hq/features/packages) avec les visites restantes | Toujours |
+| **Cartes-cadeaux** | Les cartes-cadeaux du client | Le plan a **Gift Cards** |
+| **Fidélité** | Points accumulés, échangés et ajustés. Voir [Fidélité](/fr-CA/taliup-hq/features/loyalty) | Le plan a **Loyalty** et le client est membre |
+| **Recommandations** | Qui a recommandé le client et les amis qu'il a recommandés. Voir [Parrainages](/fr-CA/taliup-hq/features/referrals) | Le plan a **Referrals** |
+| **Marketing** | La date de naissance du client et son consentement aux courriels et aux textos. Voir [Marketing](/fr-CA/taliup-hq/features/marketing) | Le plan a **Marketing** |
+| **Avis** | Les évaluations du client. Voir [Avis](/fr-CA/taliup-hq/features/reviews) | Le plan a **Reviews**, et vous avez **View Reviews** |
+
+Les cartes enregistrées s'affichent dans la colonne de gauche.
+
+---
+
+## Importer et exporter des clients
+
+Lorsque le plan a **Bulk Import/Export**, la liste Clients affiche **Exporter**, et **Importer** pour les personnes qui ont **Manage Clients**.
+
+- **Importer** ouvre **Importer des clients**. Cliquez sur **Télécharger le modèle (.xlsx)**, remplissez un client par ligne, puis téléversez le fichier. Un client dont le courriel est déjà dans votre liste est mis à jour. Les lignes sans courriel sont ignorées. Cliquez sur **Télécharger les lignes ignorées** pour les corriger et les importer de nouveau.
+- **Exporter** télécharge votre liste de clients dans un tableur.
+
+---
 
 ## Restaurer un client supprimé
 
@@ -38,13 +122,13 @@ Supprimer un client masque le dossier. Cela ne retire pas définitivement son hi
 
 Si vous créez de nouveau un client avec le **même courriel** sur la même entité, Taliup trouve le dossier précédent et vous demande de le restaurer.
 
-<Frame caption="Confirmation Restore previous client après réutilisation d'un courriel supprimé.">
-  ![Fenêtre Restore previous client pour Ava Bennett avec les boutons Cancel et Restore](/images/taliup-hq/clients/restore-confirm.png)
+<Frame caption="Confirmation Restaurer le client précédent ? après réutilisation d'un courriel supprimé.">
+  ![Fenêtre Restaurer le client précédent ? sur la page Ajouter un client, nommant le client supprimé, avec les boutons Annuler et Restaurer](/images/taliup-hq/clients/restore-confirm.png)
 </Frame>
 
 <Steps>
   <Step title="Ajouter le client de nouveau">
-    Dans **Clients**, sélectionnez **Ajouter un client** et entrez le courriel du dossier supprimé.
+    Utilisez **Clients** → **Ajouter un client**, **Nouveau client** depuis une facture, un paiement récurrent ou le Terminal virtuel, ou **Créer un nouveau client** dans une réservation du Calendrier. Saisissez le même courriel que le client supprimé.
   </Step>
   <Step title="Confirmer la restauration">
     Lorsque Taliup trouve une correspondance, il affiche **Restaurer le client précédent ?** Le message nomme le client précédent et explique que la restauration réutilise son dossier et ramène factures, rendez-vous, paiements et autre historique.
@@ -70,9 +154,11 @@ Un client **actif** avec ce courriel ne peut toujours pas être dupliqué. Taliu
 
 ## Supprimer un client
 
-Depuis la liste Clients ou la page de détail, cliquez sur **Supprimer** et confirmez l'avertissement.
+Dans la liste Clients, ouvrez le menu **Plus d'actions** sur la ligne du client et cliquez sur **Supprimer**. Dans le profil client, utilisez **Plus d'actions** → **Supprimer**. Confirmez avec **Supprimer**.
 
-Le client disparaît de la liste. Le recréer avec le même courriel démarre le flux de restauration ci-dessus.
+Le client disparaît de la liste. Ses visites et paiements restent dans vos rapports. Si le client est membre du programme de fidélité, le supprimer met fin à son adhésion et retire ses points. Ses cartes-cadeaux continuent de fonctionner.
+
+Le recréer avec le même courriel démarre le flux de restauration ci-dessus.
 
 ---
 

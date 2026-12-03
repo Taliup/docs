@@ -52,12 +52,29 @@ A catalog is a container. Categories sit inside it and hold items, and the same 
     Add new items or attach existing ones to each category.
   </Step>
   <Step title="Attach taxes">
-    Beside **Taxes**, select **Change**, choose the taxes and select **Save taxes**. Catalog taxes apply to products in the catalog. To exempt a product from those taxes, turn on **Tax exempt** on its product page.
+    Beside **Taxes**, select **Change**, choose the taxes and select **Save taxes**. Catalog taxes apply to products in the catalog. To exempt a product from those taxes, turn on **Tax exempt** on its product page. When a product comes out of a catalog, or the catalog is deleted, the product keeps any of those taxes that another catalog it's still in applies.
   </Step>
   <Step title="Assign it to devices">
-    In the catalog list, open the menu on the catalog row and select **Assign to devices**. Choose the location and select **Assign** beside the terminal. A terminal uses one catalog at a time.
+    In the catalog list, open the menu on the catalog row and select **Assign to devices**. Inside a catalog, the **Assign to devices** button is next to **View**. Choose the location and select **Assign** beside the terminal. A terminal uses one catalog at a time: a terminal that already uses another catalog is listed with that catalog's name, so remove it there first.
   </Step>
 </Steps>
+
+## POS view
+
+Open a catalog and switch **View** from **HQ view** to **POS view** to see the catalog the way it shows on a register, and arrange it there.
+
+| Control | What it does |
+|---|---|
+| **Devices** | The register layout to show. Terminals that use this catalog are listed at the screen size they report. If none uses it yet, the business's own device models are shown, and with no devices at all, every model the register runs on. **Other** covers portrait, wide portrait and landscape screens. |
+| **Arrange** | Drag category tabs and tiles to reorder them, add or remove categories, add products, and tap a tile to edit it, including its tag (the tile's colour) and **Show in Featured**. **Featured** is always the first tab. |
+| **Try it** | Tap tiles to build an order the way staff would. Nothing is saved or charged. Tax comes from each product's own taxes, and discounts and fees aren't included. Save your changes first to use it. |
+| **Display size** | Shows the device larger or smaller. **Default size** puts it back. |
+
+The arrangement saves in one go with **Save**. Leaving without saving discards it, and the product drawer asks you to save first because it saves right away. Removing a category, or a product from a tab, needs the **Delete Catalogs** permission.
+
+<Note>
+  A terminal reports its screen size and model when it signs in on this release of Taliup POS. A register that's already open shows the new arrangement after staff pull down on its items, or the next time Register opens.
+</Note>
 
 ## Item order inside a category
 

@@ -26,9 +26,20 @@ The **Permissions** tab controls which Taliup HQ pages and actions are available
 
 Permissions are assigned to the entity's **Admin** role, not to individual users. Every Taliup HQ user who holds the Admin role on this entity gets the role's current permission set. When you save, all of them are updated together.
 
-This tab edits only the Admin role. The merchant manages its other HQ roles in **Web users** → **User Roles & Permissions**, which needs the **Manage Web Users** permission. POS employee permissions are separate; see [Employees](/taliup-hq/merchant/employees).
+This tab edits only the Admin role. POS employee permissions are separate; see [POS roles and permissions](/taliup-hq/features/employees#pos-roles-and-permissions).
 
 A permission opens a page only when the merchant's plan also includes the matching feature. For example, **View Invoices** shows **Invoices** only with the **Invoicing** feature.
+
+### Other web user roles
+
+Merchants can give people less access than Admin. In Taliup HQ, they go to **Web users** → **Roles and permissions**, which needs the **Manage Web Users** permission.
+
+- The **Permissions** tab turns permissions on or off for a role. A role can only get permissions the Admin role has on this page.
+- The Admin role is locked there: it always has every permission set here.
+
+### AI Assistant permissions
+
+**Use AI Assistant** (ask the AI Assistant in Taliup HQ and see your own conversations) and **Review AI Assistant** (read every AI Assistant conversation of the business, read-only) are not on this tab. The merchant's Admin role has both. For its other roles, the merchant sets them in **Web users** → **Roles and permissions**, in the **AI Assistant** group: every role has **Use AI Assistant** by default. See [AI Assistant](/taliup-hq/merchant/assistant).
 
 ## Header bar
 

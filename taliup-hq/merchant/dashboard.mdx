@@ -2,37 +2,182 @@
 title: Dashboard
 sidebarTitle: Dashboard
 description: "Read sales, product rankings and employee tips on the Taliup HQ dashboard, select a period and see who gets credit for a sale."
-keywords: ["HQ dashboard", "today's sales", "top products", "employee performance", "employee tips", "sales chart"]
+keywords: ["HQ dashboard", "today's sales", "top products", "employee performance", "employee tips", "sales chart", "today's appointments"]
 applies_to:
   audience: merchant
   product: hq
 ---
 
-The home page of Taliup HQ shows your business’s sales in its configured time zone. Open **Overview** for business and product figures or **Staff** for employee figures. The tabs appear when you have access to both sections.
+The Dashboard is the home screen for every merchant in Taliup HQ. Open it any time from **Home** at the top of the side menu. It greets you by name and gives you an at-a-glance view of today's appointments, sales, top products, and how each employee is doing — all scoped to your location and timezone.
 
-## Before you start
+<Frame caption="The Dashboard Overview tab with the sales tiles, the Sales over time chart, and the Breakdown card.">
+  ![Dashboard greeting the signed-in user, with Overview and Staff tabs. The Sales section shows the Day, Week, Month, and Year period picker, four tiles for Gross sales, Net sales, Tips, and Authorizations, the Sales over time chart, and the Breakdown card on the right.](/images/taliup-hq/dashboard-sales.png)
+</Frame>
 
-- Sales totals and the chart require **View Transactions** and **View Business Analytics**.
-- Product rankings require **View Transactions**.
-- The **Staff** section requires **View Employees** and **View Business Analytics**.
+The dashboard has two tabs: **Overview** and **Staff**. Click **Help** at the top right to open help for this page.
 
-**Shortcuts** links to the FAQ and the pages you can access, such as products, taxes and timesheets. If a business type is set, Calendar is enabled and you have **View Appointments**, **Today’s appointments** shows the day’s bookings.
+---
 
-## Review sales
+## What you see
 
-1. In **Overview**, select **Day**, **Week**, **Month** or **Year**. Use the arrows or date picker to change the period.
-2. Read **Gross sales**, **Net sales**, **Tips** and **Authorizations** for that period. Gross sales includes taxes and tips. Authorizations shows pre-authorized payments.
-3. Use **Sales over time** to see the hourly, daily or monthly totals. A day compares with the same weekday last week. Weeks, months and years compare with the preceding period.
-4. Read **Breakdown** to see the types of payments, refunds, voids, taxes and other amounts behind the totals.
+Each section only appears for people allowed to see it:
 
-For individual payments, open [Transactions](/taliup-hq/merchant/transactions).
+| Section | Needs |
+|---|---|
+| **Today's appointments** | A salon, spa, or clinic business with Calendar on the plan, and the **View Appointments** permission |
+| **Sales** tiles, chart, and **Breakdown** | **View Transactions** and **View Business Analytics** |
+| **Top products** and **Best sellers** | **View Transactions** |
+| **Staff** tab | **View Employees** and **View Business Analytics** |
 
-## Find your best-selling products
+**Shortcuts** shows for everyone. Someone with none of these permissions sees a welcome message and the shortcuts.
 
-**Top products** ranks products by units sold since the business started recording sales. Select a product to see its sales by month for the current year. **Best sellers** shows the top ten by units sold. These rankings cover all dates, even when you change the sales chart’s period.
+---
 
-## Review employee sales and tips
+## Overview tab
 
-On **Staff**, use **Dates** to select a preset or enter a start and end date. **Sales by employee** shows each employee’s sales count, amount, tips and average ticket. Use **Show everyone** to include employees with no sales in the period. Select an employee to see their monthly sales for the last 12 months.
+### Today's appointments
 
-When a sale has a **Helped by** employee, its sales and tips count toward that employee. Otherwise they count toward the employee who took payment. The same attribution applies to the employee filter on the Tips report. See [Helped by](/taliup-pos/register/helped-by) and [Reports](/taliup-hq/merchant/reports).
+Salons, spas, and clinics see today's appointments at the top of the page. The panel refreshes every minute, so statuses stay current through the day.
+
+The tiles count what is **Booked today**, **Done**, and **Still to come**, the **Expected** revenue, and appointments in the **Next 7 days**. Below them, each appointment shows its time, client, service, and staff member, with badges such as **Deposit paid**, **Awaiting payment**, **Confirmed**, **Upcoming**, **In progress**, **Done**, **Cancelled**, or **No-show**.
+
+- Click **Open calendar** to go to the [Calendar](/taliup-hq/features/calendar).
+- Click a client's name to open their profile.
+
+### Sales tiles
+
+The **Sales** section covers payments taken in the period you choose, in your business's time zone. Four tiles sit at the top:
+
+<Frame caption="The period picker and the four sales tiles: Gross sales, Net sales, Tips, and Authorizations.">
+  ![Sales section with the Day, Week, Month, and Year buttons, previous and next arrows, and a date picker, above four tiles: Gross sales (Incl. taxes and tips), Net sales with the transaction count, Tips (Tips received), and Authorizations with the transaction count](/images/taliup-hq/dashboard-kpi-cards.png)
+</Frame>
+
+| Tile | What it shows |
+|---|---|
+| **Gross sales** | Total revenue including taxes and tips |
+| **Net sales** | Revenue after refunds and voids, plus the transaction count |
+| **Tips** | Total tips received in the period |
+| **Authorizations** | Pre-authorized (open tab) total and transaction count |
+
+### Choose the period
+
+The dashboard opens on today. Use the period picker on the right of the **Sales** heading:
+
+| Button | Period | Chart shows |
+|---|---|---|
+| **Day** | One day | Gross sales by hour |
+| **Week** | Sunday to Saturday | Gross sales by day |
+| **Month** | One calendar month | Gross sales by day |
+| **Year** | One calendar year | Gross sales by month |
+
+Use the arrows to step back or forward one period, or click the date to pick a day, week, month, or year. You cannot go past the current period. When you are looking at an earlier period, click **Today**, **This week**, **This month**, or **This year** to come back.
+
+The tiles, chart, and **Breakdown** all refresh together, without reloading the page.
+
+### Sales over time
+
+The **Sales over time** chart plots gross sales across the period. Hover over the chart to see the exact amount.
+
+<Frame caption="The Sales over time chart, with the previous period beside it and the change between the two.">
+  ![Sales over time card showing gross sales as bars across the period, a muted series for the previous period, a green or red badge with the percentage change, and the Bars and Area style buttons](/images/taliup-hq/dashboard-sales-performance.png)
+</Frame>
+
+- The chart compares each period with the one before: a day with the same weekday last week, and a week, month, or year with the previous one. The earlier period shows muted beside the current one.
+- The badge at the top shows the change, for example **+12% vs last week**. For a period still in progress, it compares up to the same point in the period.
+- For a single day, the chart only shows the hours around your sales.
+- Use the two buttons at the top right to switch between **Bars** and **Area**. Your browser remembers your choice.
+
+### Breakdown
+
+The **Breakdown** card is a detailed financial summary of the period, with a **Count** and an **Amount** for each line.
+
+<Frame caption="The Breakdown card, with sales and refunds by payment method, then voids, the net total, tips, taxes, and authorizations.">
+  ![Breakdown card with Count and Amount columns. Gross sales (Incl. taxes and tips) split into Cash, Credit cards, and Debit cards, followed by Refunds, Voids, Net total, Tips, Taxes, and Authorizations](/images/taliup-hq/dashboard-summary.png)
+</Frame>
+
+| Line | Description |
+|---|---|
+| **Gross sales** | All completed transactions, including taxes and tips |
+| — ACH | Bank transfer sales (shown when applicable) |
+| — Cash | Cash sales |
+| — Gift cards | Gift card sales (shown when you sell gift cards, or when any were used in the period) |
+| — Other | Sales tendered as **Other** at the terminal (shown when applicable) |
+| — Credit cards | Credit card sales. Click to open the split by card type (Visa, Mastercard, Amex, and so on) |
+| — Debit cards | Debit card sales. Click to open the split by card type |
+| — EBT | EBT sales (shown for businesses that accept EBT) |
+| **Refunds** | Refunded transactions (negative values), split by the same payment methods |
+| **Payouts** | Cash payouts recorded at the terminal (shown when there are any) |
+| **Voids** | Voided transactions (negative values) |
+| **Net total** | Gross sales minus refunds, payouts, and voids |
+| **Tips** | Total tips collected |
+| **Taxes** | Total taxes collected. Click to open the amount for each tax |
+| **Surcharges** | Total surcharge collected (shown when surcharging is on) |
+| **Dual pricing markup** | Total dual pricing markup (shown when dual pricing is on) |
+| **Authorizations** | Open pre-authorized amounts not yet captured |
+
+### Top products
+
+The **Top products** card lists your 20 best-selling products of all time, ranked by units sold. Custom products are not included.
+
+<Frame caption="The Top products card, with one product opened to show its sales this year by month.">
+  ![Top products card with numbered rows showing each product's name and price, Units sold, and Sales. One row is open, showing a line chart titled with the current year and its sales by month.](/images/taliup-hq/dashboard-top-products.png)
+</Frame>
+
+| Column | Description |
+|---|---|
+| **Product** | Product name and unit price |
+| **Units sold** | Total quantity sold |
+| **Sales** | Total revenue from this product |
+| **In stock** | Current inventory count. Shown for retail businesses that track inventory |
+
+Click a product to open a chart of its sales this year, by month. Click it again to close the chart.
+
+### Best sellers
+
+The **Best sellers** card shows your top 10 products of all time by units sold, as a bar chart with the number sold at the end of each bar.
+
+<Frame caption="The Best sellers card showing the top 10 products by units sold.">
+  ![Best sellers card titled 'All time, top 10 by units sold', with a horizontal bar for each product and the number of units sold at the end of each bar](/images/taliup-hq/dashboard-sales-distribution.png)
+</Frame>
+
+### Shortcuts
+
+The **Shortcuts** card gives one-click access to **Products**, **Taxes**, **Timesheets**, **Settings**, and **FAQs**. Products, Taxes, Timesheets, and Settings only show when you can open that page from the side menu.
+
+---
+
+## Staff tab
+
+The **Staff** tab shows **Sales by employee**: each employee's sales, tips, and average ticket over the dates you choose.
+
+<Frame caption="The Staff tab with the Sales by employee table and its date picker.">
+  ![Staff tab showing the Sales by employee card with a Show everyone switch and a date picker. The table lists employees with Employee, Sales, Sales amount, Tips, and Average ticket columns, a bar behind each sales amount, and a Total row at the bottom.](/images/taliup-hq/dashboard-employees.png)
+</Frame>
+
+| Column | Description |
+|---|---|
+| **Employee** | Employee name |
+| **Sales** | Number of transactions attributed to this employee |
+| **Sales amount** | Revenue from this employee's transactions, after refunds and voids. The bar compares it with your busiest employee |
+| **Tips** | Total tips received by this employee |
+| **Average ticket** | Average transaction value |
+
+- The table opens on today. Click the date to pick **Today**, **Yesterday**, **This week**, **Last week**, **This month**, or **Last month**, or set your own **From** and **To** dates and click **Apply**.
+- Employees are listed busiest first. Turn on **Show everyone** to also list employees with no sales in those dates.
+- When more than one employee is listed, a **Total** row sums the table.
+
+A sale with a [Helped by](/taliup-pos/register/helped-by) employee counts for that employee: its sales, amount, and tip. Without one, it counts for the employee who took the payment. The **Tips** report's employee filter follows the same rule. See [Reports](/taliup-hq/merchant/reports).
+
+### One employee's sales
+
+Click an employee to open their numbers in a side panel: **Sales**, **Sales amount**, **Tips**, and **Average ticket** for the chosen dates, and a **Last 12 months** chart of their sales each month.
+
+<Frame caption="An employee's panel with their totals for the chosen dates and their sales over the last 12 months.">
+  ![Side panel for one employee showing four tiles for Sales, Sales amount, Tips, and Average ticket, and a Last 12 months bar chart of their sales each month](/images/taliup-hq/dashboard-employee-performance.png)
+</Frame>
+
+---
+
+## Data scope
+
+All dashboard figures are scoped to your merchant entity and calculated in your entity's configured **timezone**. Days, weeks, months, and years all follow this timezone, so sales that occur near midnight are attributed to the correct local business day. **Top products** and **Best sellers** cover all time, not the period you picked.

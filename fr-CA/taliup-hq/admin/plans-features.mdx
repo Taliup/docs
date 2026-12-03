@@ -95,6 +95,17 @@ Fonctions disponibles :
 | Recurring Payments | Paiements clients planifiés avec un lien de paiement hébergé. Exige Hosted Payment Solution et Clients. |
 | Table Management | Disposition et gestion des tables. |
 | Quickbooks | Intégration QuickBooks. |
+| AI Assistant | L'Assistant IA dans Taliup POS et Taliup HQ. Sur un plan de base, choisissez le niveau que le plan comprend. Non offert sur les Add-on Plans. Voir [Niveau de l'Assistant IA](#niveau-de-lassistant-ia). |
+
+<Note>
+  Un plan peut inclure **Web-SRM** ou des paiements en ligne, pas les deux. Activer Web-SRM désactive et verrouille Virtual Terminal, Invoicing, Link To Pay, Ecommerce, Hosted Payment Solution, Recurring Payments, Memberships, Online Booking Payments et Pay by QR. Un plan qui a les deux ne peut pas être enregistré. Voir [Paiements en ligne et MEV-WEB](/fr-CA/taliup-hq/onboarding/web-srm#paiements-en-ligne-et-mev-web).
+</Note>
+
+### Niveau de l'Assistant IA
+
+Quand un plan de base comprend **AI Assistant**, **Niveau d'Assistant IA compris** s'affiche dans les détails du plan, sous **Selected features**. Ce champ est obligatoire : choisissez l'un des niveaux actifs de l'ISO. Les marchands de ce plan obtiennent ce niveau sans l'acheter. Si l'ISO n'a aucun niveau actif, le champ indique **Cet ISO n'a aucun niveau d'Assistant IA actif.**
+
+Les Add-on Plans (ensembles) ne peuvent pas comprendre l'Assistant IA; il n'y est donc pas listé. Les marchands achètent un niveau depuis la page Assistant IA. Voir [Assistant IA (admin)](/fr-CA/taliup-hq/admin/ai-assistant).
 
 ### Software subscription
 
@@ -134,6 +145,8 @@ Le formulaire est identique à la création, avec ces différences :
   Enregistrer des changements de fonctions affecte chaque entité actuellement assignée. Les fonctions ajoutées sont accordées immédiatement; les fonctions retirées sont révoquées immédiatement (sauf celles que l'entité a via un abonnement add-on).
 </Warning>
 
+Quand le niveau d'Assistant IA compris dans un plan change, ou qu'un plan est assigné à un marchand, les marchands qui paient un module Assistant IA du même niveau ou d'un niveau inférieur cessent d'être facturés pour ce module. Ils le gardent jusqu'à la fin de la période payée. Un marchand qui paie un niveau supérieur garde le module et son prix.
+
 Cliquez sur **Save Changes**.
 
 ---
@@ -143,6 +156,8 @@ Cliquez sur **Save Changes**.
 Cliquez sur l'**icône Copy** pour ouvrir Copy Plan. Sélectionnez un ou plusieurs ISO cibles (Ctrl/Cmd pour multi-sélection) et cliquez sur **Copy**.
 
 La copie est un clone profond — nom, type, industries, fonctions et prix. Si un plan du même nom existe déjà, la copie est renommée avec `(copy)` ou `(copy 2)`.
+
+Un plan enregistré avec Web-SRM et des paiements en ligne ne peut pas être copié tant que vous ne l'avez pas modifié pour retirer l'un des deux.
 
 <Note>
   Vous ne pouvez copier que vers des ISO de votre hiérarchie descendante. Pas vers un ISO parent ni un ISO non lié.

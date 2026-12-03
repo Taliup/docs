@@ -23,9 +23,20 @@ L'onglet **Permissions** contrôle quelles pages et actions Taliup HQ sont dispo
 
 Les permissions sont attribuées au rôle **Admin** de l'entité, pas aux utilisateurs individuels. Chaque utilisateur Taliup HQ qui a le rôle Admin sur cette entité reçoit l'ensemble actuel du rôle. À l'enregistrement, tous sont mis à jour ensemble.
 
-Cet onglet ne modifie que le rôle Admin. Le marchand gère ses autres rôles HQ dans **Utilisateurs web** → **Rôles et autorisations des utilisateurs**, ce qui demande la permission **Manage Web Users**. Les permissions des employés PDV sont distinctes; consultez [Employés](/fr-CA/taliup-hq/merchant/employees).
+Cet onglet ne modifie que le rôle Admin. Les permissions des employés PDV sont distinctes; consultez [Rôles et permissions PDV](/fr-CA/taliup-hq/features/employees#rôles-et-permissions-pdv).
 
 Une permission n'ouvre une page que si le forfait du marchand comprend aussi la fonctionnalité correspondante. Par exemple, **View Invoices** n'affiche **Factures** qu'avec la fonctionnalité **Invoicing**.
+
+### Autres rôles d'utilisateurs web
+
+Les marchands peuvent donner moins d'accès que le rôle Admin. Dans Taliup HQ, ils vont dans **Utilisateurs web** → **Rôles et permissions**, ce qui demande la permission **Manage Web Users**.
+
+- L'onglet **Permissions** active ou désactive des permissions pour un rôle. Un rôle ne peut recevoir que les permissions que le rôle Admin a sur cette page.
+- Le rôle Admin y est verrouillé : il a toujours toutes les permissions réglées ici.
+
+### Permissions de l'Assistant IA
+
+**Use AI Assistant** (poser des questions à l'Assistant IA dans Taliup HQ et voir ses propres conversations) et **Review AI Assistant** (lire toutes les conversations de l'Assistant IA de l'entreprise, en lecture seule) ne figurent pas dans cet onglet. Le rôle Admin du marchand a les deux. Pour ses autres rôles, le marchand les règle dans **Utilisateurs web** → **Rôles et permissions**, dans le groupe **AI Assistant** : tous les rôles ont **Use AI Assistant** par défaut. Voir [Assistant IA](/fr-CA/taliup-hq/merchant/assistant).
 
 ## Barre d'en-tête
 

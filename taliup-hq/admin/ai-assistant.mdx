@@ -1,0 +1,98 @@
+---
+title: "AI Assistant (admin)"
+sidebarTitle: "AI Assistant"
+description: "Set up the AI Assistant for Taliup or a partner: settings, tiers, usage and cost, conversations, feedback and the change log, plus each merchant's tier."
+icon: "wand-magic-sparkles"
+---
+
+The **AI Assistant** page in the HQ admin area sets how the AI Assistant works for merchants: whether it is offered, the tiers and their prices, the free trial and the usage limits. It also shows usage and cost, merchants' conversations, feedback and a change log. Merchants see their side on the [AI Assistant](/taliup-hq/merchant/assistant) page.
+
+## Access
+
+- The admin role needs the **AI Assistant** permission (see [Role Management](/taliup-hq/admin/role-management)). **Super Admin** and **ISO Admin** roles have it by default.
+- Taliup's Super Admins see every merchant. A partner (ISO) administrator sees their own ISO and its sub-ISOs only.
+- Open **AI Assistant** in the admin side menu.
+
+## Scope and inheritance
+
+**Settings** and **Tiers** apply to a scope that you pick at the top of the page under **Scope**: **Taliup** or a partner. Values inherit from Taliup to a parent partner to its partners. Each setting shows where its value comes from, for example *On, from Taliup*. **Use inherited** (or **Use default** at the Taliup scope) removes the value set here once you save.
+
+When you save, you can give a **Reason**. It is kept in the change log. Leaving with unsaved changes asks **Discard unsaved changes?**.
+
+## Tabs
+
+| Tab | What it holds |
+|---|---|
+| **Settings** | How the assistant works in this scope |
+| **Tiers** | The tiers merchants can have, with their monthly price |
+| **Usage and cost** | Questions, answers, model tokens and cost by month |
+| **Conversations** | Merchants' conversations, read-only |
+| **Feedback** | How merchants rate answers, and their comments |
+| **Changes** | The change log |
+
+## Settings
+
+| Group | Setting | What it does |
+|---|---|---|
+| **Availability** | **AI Assistant** | Master switch. Off hides the AI Assistant from every merchant in the scope |
+| | **Answers count toward the allowance** | Off lets merchants keep asking after they reach their monthly allowance |
+| | **Model** | The approved model that answers questions |
+| **Free trial** | **Offer a free trial** | Merchant Admins can start it once, from the AI Assistant page |
+| | **Trial length (days)** | From 1 to 90 days |
+| | **Trial tier** | One of the scope's active tiers |
+| **Usage** | **Near-limit notice** | The share of the allowance at which merchants are told they are close to it |
+| | **Monthly cost ceiling per merchant** | Taliup scope only. In US dollars. Questions stop for the rest of the month once a merchant reaches it |
+| **Support contact** | **Support email**, **Support phone** | Shown to merchants when the AI Assistant can't help. The phone is optional |
+
+Out of the box, the free trial is not offered and, once offered, lasts 15 days on **Plus**. The near-limit notice starts at 80% of the allowance.
+
+## Tiers
+
+Every tier includes help questions, the assistant's only capability today. The built-in tiers are **Basic** (100 questions a month), **Plus** (500) and **Pro** (1,500), with monthly add-on prices in the merchant's billing currency.
+
+- A partner uses the tiers it inherits until you select **Customize for this scope**. **Restore inheritance** removes the scope's own tiers.
+- **Add tier** and **Edit** set the **Name**, **Key** (lowercase letters, numbers and underscores; it can't be changed later), **Rank** (higher ranks are better tiers), **Monthly add-on price** and what the tier **Includes**.
+- **Deactivate** stops merchants from choosing a tier. Plans, add-ons, adjustments and trials that already use it keep it.
+- Price changes apply to new purchases.
+
+## Usage and cost
+
+Pick a **Month** and a partner. The tab shows **Questions**, **Answers**, **Counted answers**, **Model tokens**, **Cost (USD)** and **Active merchants**, then **By partner** and **By merchant**. A merchant's tier and allowance are as of today, even for a past month. **Export CSV** downloads every merchant.
+
+## Conversations and feedback
+
+- **Conversations** lists merchants' conversations, removed ones included. Filter by **Merchant ID**, entry point and date. A conversation opens read-only; ratings and comments aren't shown there.
+- **Feedback** shows **Answers**, **Rated answers** and the **Helpful share** for a period, **By month, entry point and language**, and the **Comments** left with unhelpful answers. **Open conversation** opens the conversation of a comment.
+
+## Changes
+
+**Changes** lists changes to settings, tiers, plan tiers, adjustments, trials and billing, newest first, with **When**, **Change**, **Scope** and **By**. **Details** shows what was recorded.
+
+## A merchant's AI Assistant
+
+On a merchant's management page, the **AI Assistant** tab (with the **AI Assistant** permission) shows:
+
+- **Availability**, the current tier and its **Tier sources**: **Plan**, **Add-on**, **Adjustment** or **Free trial**, with their dates.
+- **Questions this month** and the date the count resets.
+- **Free trial**: whether it is offered, running or used. **Free trial offer** offers or withholds the trial for this merchant only, or follows its partner's setting.
+- **Adjustments**: **Add adjustment** gives the merchant a **Tier** or **Extra questions** for a period, from **Starts** to **Ends** (or **No end date**). A **Reason** is required and kept in the change log. **End now** stops an adjustment right away.
+
+Merchants see an adjustment as a tier *added by your service provider*.
+
+The merchant's **Settings** → **Plan & Features** tab no longer turns the AI Assistant on or off. It says access comes from plan tiers, add-ons and adjustments, with **Manage in the AI Assistant tab**. Admins without the **AI Assistant** permission see **Managed by Taliup.**
+
+## Plans
+
+A base plan that includes the AI Assistant must say which tier it includes, in **Included AI Assistant tier**. Merchants on the plan get that tier without buying it. Add-on bundles can't include the AI Assistant: merchants buy it from its own page. See [Plans & Features](/taliup-hq/admin/plans-features).
+
+## View As
+
+When you **View As** a merchant, the AI Assistant answers as the account you entered: its permissions and its conversations.
+
+## Related
+
+- [AI Assistant for merchants](/taliup-hq/merchant/assistant)
+- [AI assistant on Taliup POS](/taliup-pos/help/assistant)
+- [Plans & Features](/taliup-hq/admin/plans-features)
+- [Entities](/taliup-hq/admin/entities)
+- [Role Management](/taliup-hq/admin/role-management)

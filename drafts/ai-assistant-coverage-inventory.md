@@ -1,14 +1,16 @@
 # AI assistant docs coverage inventory
 
 Engineering checklist for Phase 1 P2 (plan Part A). Not published (drafts/ is in .mintignore) and not part of the
-assistant's knowledge base, which reads only tagged pages. Updated 2026-11-18.
+assistant's knowledge base, which reads only tagged pages. Updated 2026-12-03 (late November release rows, AI Assistant Phase 2 pages).
+
+TODO: add the AI Assistant Phase 2 changelog entry (tiers, monthly allowance, trial, buying, history, review) once its shipping release and channel versions are known, and set `since` on the Phase 2 pages if the whole page is new in that release.
 
 - **Released?** `app main` = merged to the app's origin/main; `YYYY-MM release` = in that changelog; `HQ feature/ai-assistant` =
   checked against the integration branch (production release unconfirmed). Branch presence alone does not establish a shipment.
   `release branch only` = awaiting release confirmation.
 - **Verification**: `code-checked` = written or reviewed against the code; an explicit device note identifies workflows also exercised on hardware. `not checked` = gap not researched yet.
 
-Counts: covered 88, partial 0, missing 0, deferred-unreleased 6, total 94 (2026-11-17, after the batch A/B pages).
+Counts: covered 95, partial 1, missing 0, deferred-unreleased 0, total 96 (2026-12-03, after the late November release and the AI Assistant Phase 2 pages).
 
 | Area | Workflow | Product | Released? | Doc path(s) | Status | Verification |
 |---|---|---|---|---|---|---|
@@ -22,7 +24,7 @@ Counts: covered 88, partial 0, missing 0, deferred-unreleased 6, total 94 (2026-
 | Getting started | Working offline | App | app main | taliup-pos/offline | covered | code-checked |
 | Getting started | Permissions reference | App | app main | taliup-pos/permissions | covered | code-checked |
 | Help | Support contacts, troubleshooting | App | n/a | taliup-pos/help/support, taliup-pos/help/troubleshooting | covered | code-checked |
-| Help | AI assistant | App | ships with Phase 1 | taliup-pos/help/assistant | covered | A920Pro walkthroughs below |
+| Help | AI assistant: ask, history, remove, rate, suggestions, page buttons, monthly allowance, privacy (Phase 2) | App | app main, release not yet known | taliup-pos/help/assistant | covered | code-checked against the App strings and screens; Phase 1 A920Pro walkthroughs below |
 | Register | Open Sale (custom amount) | App | app main | taliup-pos/register/open-sale | covered | code-checked |
 | Register | Add items, scan, weighable items | App | app main | taliup-pos/register/add-items, taliup-pos/register/scale-barcodes | covered | code-checked |
 | Register | Cart: items, guests, save, attach client | App | app main | taliup-pos/register/cart | covered | code-checked |
@@ -39,9 +41,9 @@ Counts: covered 88, partial 0, missing 0, deferred-unreleased 6, total 94 (2026-
 | Register | Helped by | App | 2026-11 release | taliup-pos/register/helped-by | covered | code-checked |
 | Register | Print individual bills, move/split items between guests | App | app main | taliup-pos/register/guests-and-bills | covered | code-checked |
 | Register | Open Sale Only mode | App | app main | taliup-pos/register/open-sale-only | covered | code-checked |
-| Register | Pay by QR | App | release branch only | - | deferred-unreleased | code-checked |
-| Register | Sell packages, use package/membership visits | App | release branch only | - | deferred-unreleased | code-checked |
-| Register | Appointment checkout with online deposit | App | release branch only | - | deferred-unreleased | code-checked |
+| Register | Pay by QR | App | 2026-11-late release | taliup-pos/register/pay-by-qr | covered | code-checked |
+| Register | Memberships at the register; sell packages and use package visits | App | 2026-11-late release | taliup-pos/register/packages-and-memberships (memberships only), taliup-hq/features/packages | partial | code-checked; the POS page has no packages section yet |
+| Register | Appointment checkout with online deposit | App | 2026-11-late release | taliup-pos/calendar/appointments | covered | code-checked |
 | Tables | Floor overview, table orders, move/split/merge, floor plan editing | App | app main | taliup-pos/tables | covered | code-checked |
 | Menu / Catalog | Products, services, attributes, categories, featured, taxes, discounts, fees, inventory | App | app main | taliup-pos/catalog/* | covered | code-checked |
 | Orders | Find, reopen or cancel an order, act on past orders, sync sales to QuickBooks | App | app main | taliup-pos/orders/* | covered | code-checked |
@@ -53,9 +55,9 @@ Counts: covered 88, partial 0, missing 0, deferred-unreleased 6, total 94 (2026-
 | Clients | Client record details (history, notes, favorites) | App | app main | taliup-pos/clients/client-record | covered | code-checked |
 | Link to Pay | Create, send and manage payment links and invoices | App | app main | taliup-pos/link-to-pay/* | covered | code-checked |
 | Calendar | Views, create, edit, delete appointments | App | app main | taliup-pos/calendar/* | covered | code-checked |
-| Calendar | Appointment cancel, no-show, deposits, payment links | App | release branch only | - | deferred-unreleased | code-checked |
+| Calendar | Appointment cancel, no-show, deposits, payment links | App | 2026-11-late release | taliup-pos/calendar/appointments | covered | code-checked |
 | Analytics | Analytics overview and share | App | app main | taliup-pos/analytics | covered | code-checked |
-| Packages / Memberships | Packages and Memberships sections | App | release branch only | - | deferred-unreleased | code-checked |
+| Packages / Memberships | Packages and Memberships sections | App | 2026-11-late release | taliup-pos/register/packages-and-memberships | covered | code-checked (Memberships section; the Packages tile is listed on taliup-pos/home-screen) |
 | Settings | General, device, printers, employees, Tools tiles | App | app main | taliup-pos/settings/* | covered | code-checked |
 | Settings | Customer-facing display setup | App | app main | taliup-pos/register/customer-display | covered | code-checked |
 | WEB-SRM | Enrolment, billing, cancel/correct, offline, employees, user report, settings, switch to live | App | 2026-08 release | taliup-pos/web-srm/* | covered | code-checked |
@@ -87,23 +89,25 @@ Counts: covered 88, partial 0, missing 0, deferred-unreleased 6, total 94 (2026-
 | HQ customers | Clients | HQ | HQ feature/ai-assistant | taliup-hq/features/clients | covered | code-checked, EN and fr-CA local list and creation form |
 | HQ customers | Loyalty | HQ | 2026-11 release | taliup-hq/features/loyalty | covered | code-checked |
 | HQ customers | Gift cards | HQ | 2026-11 release | taliup-hq/features/gift-cards | covered | code-checked |
-| HQ customers | Memberships, Packages | HQ | not on HQ master | - | deferred-unreleased | code-checked |
-| HQ marketing | Campaigns, reviews, referrals | HQ | HQ feature/ai-assistant | taliup-hq/merchant/marketing/{campaigns,reviews,referrals} | covered | code-checked |
-| HQ appointments | Calendar in HQ | HQ | HQ feature/ai-assistant (mixed with unreleased cancel/no-show/deposit UI) | taliup-hq/merchant/appointments/calendar (released parts only) | covered | code-checked |
-| HQ appointments | Waitlist, forms, inbox, online booking settings | HQ | HQ feature/ai-assistant | taliup-hq/merchant/appointments/{waitlist,forms,inbox}, taliup-hq/merchant/settings/calendar | covered | code-checked |
-| HQ team | Employees and POS roles, linked HQ accounts | HQ | HQ feature/ai-assistant | taliup-hq/merchant/employees | covered | code-checked, employee list and add form checked in local HQ |
-| HQ team | Timesheets | HQ | HQ feature/ai-assistant | taliup-hq/merchant/timesheets | covered | code-checked |
-| HQ team | Employee scheduling | HQ | HQ feature/ai-assistant | taliup-hq/merchant/schedule | covered | code-checked |
-| HQ team | Pay runs and commissions | HQ | HQ feature/ai-assistant | taliup-hq/merchant/pay-runs | covered | code-checked |
+| HQ customers | Memberships, Packages | HQ | 2026-11-late release | taliup-hq/features/memberships, taliup-hq/features/packages | covered | code-checked |
+| HQ marketing | Campaigns, reviews, referrals | HQ | HQ feature/ai-assistant | taliup-hq/features/{marketing,reviews,referrals} | covered | code-checked |
+| HQ appointments | Calendar in HQ | HQ | HQ feature/ai-assistant (mixed with unreleased cancel/no-show/deposit UI) | taliup-hq/features/calendar | covered | code-checked |
+| HQ appointments | Waitlist, forms, inbox, online booking settings | HQ | HQ feature/ai-assistant | taliup-hq/features/{waitlist,forms,calendar-settings,online-booking}, taliup-hq/merchant/appointments/inbox | covered | code-checked |
+| HQ team | Employees and POS roles, linked HQ accounts | HQ | HQ feature/ai-assistant | taliup-hq/features/employees | covered | code-checked, employee list and add form checked in local HQ |
+| HQ team | Timesheets | HQ | HQ feature/ai-assistant | taliup-hq/features/timesheets | covered | code-checked |
+| HQ team | Employee scheduling | HQ | HQ feature/ai-assistant | taliup-hq/features/staff-schedule | covered | code-checked |
+| HQ team | Pay runs and commissions | HQ | HQ feature/ai-assistant | taliup-hq/features/payroll | covered | code-checked |
 | HQ team | HQ web users: invite, roles | HQ | HQ feature/ai-assistant | taliup-hq/merchant/web-users | covered | code-checked |
 | HQ integrations | QuickBooks sync and settings | HQ | HQ feature/ai-assistant | taliup-hq/merchant/quickbooks | covered | code-checked |
 | HQ billing | Add-on marketplace | HQ | HQ feature/ai-assistant | taliup-hq/merchant/marketplace | covered | eligible and ineligible plans checked in local HQ |
 | HQ billing | Subscription settings | HQ | HQ feature/ai-assistant | taliup-hq/merchant/settings/subscription | covered | code-checked |
+| HQ AI Assistant | Ask in HQ, My conversations, All conversations (review), tier and usage, trial, buy or upgrade, plan coverage, cancel, privacy (Phase 2) | HQ | HQ feature/ai-assistant, release not yet known | taliup-hq/merchant/assistant (also taliup-hq/merchant/marketplace, taliup-hq/merchant/settings/subscription, taliup-hq/merchant/web-users, taliup-hq/manage/permissions) | covered | code-checked against HQ assistant strings, pages and routes |
+| HQ admin | AI Assistant admin area, merchant AI Assistant tab, plan tier, admin permission (Phase 2) | HQ | HQ feature/ai-assistant, release not yet known | taliup-hq/admin/ai-assistant (untagged), taliup-hq/admin/{plans-features,entities,role-management} | covered | code-checked; admin pages stay out of the knowledge base |
 | HQ settings | Business details, hours of operation, receipts | HQ | HQ feature/ai-assistant | taliup-hq/merchant/settings/business | covered | code-checked |
 | HQ settings | Payments (tips, tip adjustment, open-sale taxes, dual pricing, surcharge) | HQ | HQ feature/ai-assistant | taliup-hq/merchant/settings/payments | covered | code-checked, tip controls checked in local HQ |
 | HQ settings | Brand hub | HQ | HQ feature/ai-assistant | taliup-hq/merchant/brand-hub | covered | code-checked |
 | HQ settings | Devices (terminal settings) | HQ | HQ feature/ai-assistant | taliup-hq/merchant/settings/devices | covered | code-checked |
-| HQ settings | Calendar, invoice and recurring payment settings | HQ | HQ feature/ai-assistant | taliup-hq/merchant/settings/calendar, taliup-hq/features/invoicing, taliup-hq/features/recurring-payments | covered | code-checked |
+| HQ settings | Calendar, invoice and recurring payment settings | HQ | HQ feature/ai-assistant | taliup-hq/features/calendar-settings, taliup-hq/features/invoicing, taliup-hq/features/recurring-payments | covered | code-checked |
 | HQ settings | WEB-SRM settings in HQ | HQ | 2026-08 release | taliup-hq/merchant/settings/web-srm | covered | code-checked |
 | HQ settings | Your profile (user settings) | HQ | HQ feature/ai-assistant | taliup-hq/merchant/profile | covered | code-checked |
 

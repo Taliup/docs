@@ -71,7 +71,7 @@ applies_to:
     any: ["Manage Clients"]   # at least one, when supplied
     all: []                   # every permission, when supplied
   channels: [pax, poynt, elys, aione, castles, paynuity]
-  since: "2026-11"            # release page (changelog/YYYY-MM) that introduced the capability
+  since: "2026-11"            # release page slug (YYYY-MM or YYYY-MM-late) that introduced the capability
 ```
 
 - **audience** — who the page is for. Tag `taliup-pos/**` (except the hidden device pages),
@@ -92,9 +92,10 @@ applies_to:
   employee to an HQ account). Omit the key when the whole page has no common permission requirement.
 - **channels** — `pax` (the `nuvei` and `elavon` flavors of both `:app` and `:app-pax`), `poynt`, `elys`,
   `aione` (the `external` flavor), `castles`, `paynuity`. Omit the key when the page applies to every channel.
-- **since** — the release page (`changelog/YYYY-MM`) that introduced the capability. Omit it when no
-  release introduction is recorded; never invent a date. A page covering capabilities from several releases
-  gets no `since`; put the release beside each capability in the text instead.
+- **since** — the slug of the release page that introduced the capability: `YYYY-MM` for `changelog/YYYY-MM`,
+  or `YYYY-MM-late` for a second release in the same month (`changelog/YYYY-MM-late`). The English release page
+  must exist. Omit it when no release introduction is recorded; never invent a date. A page covering capabilities
+  from several releases gets no `since`; put the release beside each capability in the text instead.
 
 Rules:
 
@@ -131,9 +132,10 @@ Write every Settings path the same way: Home → **Settings** → section → co
   **General** / **WEB-SRM** tabs are present; landscape uses the section navigation on the left. Explain this
   once, on `taliup-pos/settings/index`, and link to it rather than repeating it.
 - In Open Sale Only, the entry path is **Options** → **Open Settings**, then the same section and control.
-- Register hides the auto-settlement Settings entry on every channel. A linked HQ account with **Manage Settings**
-  can ask the assistant for the enabled status returned by HQ Business settings. Refer schedule changes to support.
-  Closing a batch in the app is a separate task.
+- Register hides the auto-settlement Settings entry on every channel, and no Taliup HQ merchant screen shows or
+  changes automatic settlement. Say that Taliup sets up whether batches settle automatically at a set time, and that
+  support can confirm or change it (link `taliup-pos/help/support`). Never say the assistant can report whether it is
+  on. Closing a batch in the app is a separate task.
 
 ### Support contacts
 
@@ -148,11 +150,37 @@ live in one place.
 - Public audience: ISOs/partners, CS, and merchants — avoid internal-only secrets (demo passcodes → “ask your ISO or partner”)
 - Document released features only. A feature is released when it has shipped in the app or is live in
   Taliup HQ; its presence on a development or release branch is not proof. Features still waiting for
-  release (appointment cancel/no-show/deposits/payment links, Packages, Memberships) get their pages with
-  their release.
+  release get their pages with their release. Appointment cancel, no-show, deposits and payment links,
+  Packages, Memberships and Pay by QR shipped in the late November 2026 release
+  (`changelog/2026-11-late`).
 - Still deferred: hardware pairing expansion and per-processor settlement internals. WEB-SRM, closing a
   batch, tips, dual pricing and surcharge are documented where employees use them.
 - Home tile **Calendar** maps to docs under `taliup-pos/calendar` (not a separate “Scheduling” product tab)
+
+### The AI Assistant
+
+- Three pages cover it: `taliup-pos/help/assistant` (asking in Taliup POS; tagged with `ai_assistant` and the
+  appUser permission **Use AI Assistant**), `taliup-hq/merchant/assistant` (asking in Taliup HQ, history, review,
+  tiers, trial, buying, cancelling; tagged `audience: merchant`, `product: hq` with **no** feature or permission,
+  because it also serves merchants who don't have a tier yet) and `taliup-hq/admin/ai-assistant` (the admin area;
+  untagged, like every admin page). Phase 2 (tiers, history, review) was written before its release was known:
+  add the changelog entry and any `since` once it ships.
+- Rights: **Use AI Assistant** exists twice, as a POS permission (every POS role by default; **Owner** always) and
+  as an HQ permission (every web user role by default; **Admin** always). **Review AI Assistant** (HQ, Admin by
+  default) reads every conversation of the business, read-only. Starting the trial and buying a tier need the HQ
+  **Admin** role (buying also a plan that allows add-ons); cancelling needs **Manage Subscriptions**. The admin
+  area needs the admin permission **AI Assistant**.
+- Identities: an employee's Taliup POS sign-in and a Taliup HQ account are separate, each with its own
+  conversations, even when the employee is linked to the account. A linked account only makes guidance more
+  accurate; it never widens what the asker sees. The assistant answers for the product in use and says where
+  tasks of the other product are done.
+- Privacy wording: the app and Taliup HQ show the processing statement HQ sends; write "currently Claude through
+  Amazon Bedrock, processed in Canada" and don't name a model version. Conversations are kept one year (content
+  older than 365 days is deleted daily from the live database; backups may keep it until they expire). They can
+  be read by the person, people at the business with **Review AI Assistant**, Taliup and the partner's
+  administrators. Removing a conversation only hides it from the person's list.
+- Tier names, allowances and prices can be changed by Taliup and partners. On merchant pages, refer to "the tiers
+  and prices shown on the AI Assistant page"; the built-in defaults (Basic, Plus, Pro) belong on the admin page.
 - Existing `taliup-pos/devices/**` pages are hidden from nav but kept for URL compatibility. Move
   instructions that are still relevant into the maintained guides; do not add new content there.
 
@@ -163,12 +191,16 @@ live in one place.
 - Device and provider names are fine in `applies_to`, in availability tables and in instructions where the
   hardware changes the task ("On Poynt, …").
 - List every page in `docs.json` in both language trees. Under the site's indexing settings a page that is
-  not in `docs.json` is hidden and left out of search.
+  not in `docs.json` is hidden and left out of search. Current exceptions, left out of navigation on purpose:
+  `taliup-hq/features/{forms,marketing,packages,referrals,reviews,waitlist}` and
+  `taliup-pos/register/offers-and-credit`. Their URLs are published, so they still carry `applies_to`.
 
 ## Changelog
 
 **One page per release**, named `changelog/YYYY-MM.mdx` (and `fr-CA/changelog/YYYY-MM.mdx`),
-listed newest-first in the `Releases` / `Versions` group in `docs.json`. Mintlify's
+listed newest-first in the `Releases` / `Versions` group in `docs.json`. A second release in the same month
+is named `changelog/YYYY-MM-late.mdx` (and `fr-CA/changelog/YYYY-MM-late.mdx`), with a label and title such as
+"Late November 2026" ("Fin novembre 2026" in French). Mintlify's
 `pages` array only accepts page file paths, so a page per release is what puts each
 one in the left sidebar. `changelog/index.mdx` is the overview — the explainer plus a
 table linking to each release; add a row when you add a release.
@@ -233,6 +265,7 @@ distribution channel:
   | `Paynuity` | `paynuity` | `:app`, `paynuity` flavor |
   | `PAX (Nuvei, Elavon) 2.x` | `pax` | `:app-pax`, `nuvei` / `elavon` flavors |
   | `PAX (Nuvei, Elavon) 1.x` | `pax` | `:app`, `nuvei` / `elavon` flavors |
+  | `PAX (Nuvei, Elavon)` | `pax` | Used when a release lists a single PAX row. Keep the version as published; don't infer a second binary release |
   | `Taliup HQ` | — | Taliup HQ release (not an app channel) |
 
 - PAX ships two binaries with separate version lines, so each gets its own row.
@@ -253,8 +286,8 @@ Detailed per-release guides for QA and CS stay in `internal/` with
 For every app or Taliup HQ release that changes what merchants can do:
 
 1. Update the affected feature pages (and add pages for new tasks), with conditions at the point of use.
-2. Set `since` on pages whose whole capability is new in this release; otherwise note the release beside
-   the capability.
+2. Set `since` (`YYYY-MM` or `YYYY-MM-late`, the release page's slug) on pages whose whole capability is new
+   in this release; otherwise note the release beside the capability.
 3. Add the release to the changelog page and `changelog/index`, and fill the availability table with the
    confirmed channel versions and dates.
 4. Update English and fr-CA together, including `docs.json` for new pages in both trees.

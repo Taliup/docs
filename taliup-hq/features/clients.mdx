@@ -14,30 +14,114 @@ applies_to:
 
 **Clients** stores customer records you can attach to invoices, Link to Pay, Calendar appointments, and Virtual Terminal payments.
 
-Open **Clients** in the merchant sidebar to get started.
+In the side menu, open **Customers** → **Clients** to get started.
+
+<Frame caption="The Clients list with search, sort, and the Import, Export, and Add client buttons.">
+  ![Clients page with the subtitle 'Everyone who has booked, bought or been added', Import, Export, and Add client buttons, a search box and Sort menu, and a list of clients with Client, Phone, Visits, and Spent columns](/images/taliup-hq/clients/list.png)
+</Frame>
 
 ---
 
 ## Before you start
 
-- The **Clients** feature must be enabled on the entity plan. Ask your ISO admin to enable it in [Plans & Features](/taliup-hq/onboarding/plans-features) if you do not see **Clients** in the sidebar.
-- You need **View Clients** to open **Clients**. Creating, editing and restoring clients need **Manage Clients**. Deleting a client needs **Delete Clients**.
+The **Clients** feature must be enabled on the entity plan. Ask your ISO admin to enable it in [Plans & Features](/taliup-hq/onboarding/plans-features) if you do not see **Clients** under **Customers** in the side menu.
+
+| To | Permission |
+|---|---|
+| See the client list and profiles | **View Clients** |
+| Add or edit clients, notes, alerts, and tags, and restore a deleted client | **Manage Clients** |
+| Delete clients | **Delete Clients** |
+
+---
+
+## Find a client
+
+The list shows each client's name and email, phone, **Visits**, and **Spent**. A warning icon next to a name means the client has an allergy or medical alert.
+
+- **Search by name, email or phone** filters the list.
+- **Sort** orders it by **Newest first**, **Most visits**, or **Highest spend**. When Loyalty is active, you can also sort by **Most loyalty points**, and a **Points** column appears.
+- **Reset** clears the search and sort.
 
 ---
 
 ## Create a client
 
-1. Open **Clients** in the merchant sidebar and select **Add client**.
-2. Enter the client’s first name, last name and email. You can also enter their phone, address, business name and a note.
-3. Select **Add client** to save the record.
+<Steps>
+  <Step title="Open Add client">
+    In **Clients**, click **Add client**.
+  </Step>
+  <Step title="Enter details">
+    Fill in **First name**, **Last name**, and **Email**. **Phone**, **Business name**, the address, and the **Note** are optional. Under **Find the address**, pick a match to fill in the address fields, or type them yourself.
+  </Step>
+  <Step title="Save">
+    Click **Add client** at the bottom of the page. The new client's profile opens.
+  </Step>
+</Steps>
 
-You can also select **New client** while creating an invoice, setting up a recurring payment or taking a Virtual Terminal payment. In a calendar booking, select **Create New Client**. When you enter the email of a deleted client, you can restore their record from these forms.
+You can also add a client without leaving an invoice, a recurring payment or a Virtual Terminal payment: click **New client** next to the client search. In a Calendar booking, click **Create New Client**. When you enter the email of a deleted client, you can restore their record from these forms.
 
-## Client history
+**Email** is required. Taliup uses it to find the customer later and to send invoices or receipts.
 
-Select a client in the list to open their details. The panel shows their contact information, note and recent payments. With **Manage Clients**, you can add or edit the note. If your business has **Calendar**, the panel also shows appointments. **Invoices & Link to Pay** appears when the client has invoices or payment links to show.
+<Tip>
+  The **Note** is for general information, like how the client prefers to be contacted. Allergies and patch tests go in **Alerts** on the client's profile, so staff see them when booking.
+</Tip>
 
-Select **View profile** for the full record or **Edit** to change their details. The profile shows transaction history when your plan includes client history. Appointment history also requires Calendar. For enrolled members, the **Loyalty** tab shows their points when Loyalty is active.
+---
+
+## Client details
+
+Click a client in the list to open a panel without leaving the page. It shows:
+
+| Section | What it contains |
+|---|---|
+| **Contact** | Email, phone, and address |
+| **Note** | Add or update a note |
+| **Appointments** | Recent appointments and their status. Shown when Calendar is on the plan |
+| **Recent Payments** | Source, method, date, and amount |
+| **Invoices & Link to Pay** | Shown when the client has any |
+
+Alerts appear at the top of the panel. Click **View profile** for the full record, or **Edit** to change details.
+
+### Client profile
+
+The profile shows the client's name, when they became a client, their last visit, and their tags. Totals for **Visits** and **Spent** sit on the right, plus **Points** for loyalty members. Click **+ Tag** to add a tag.
+
+The left column holds the contact details, the **Note**, and **Alerts** (allergy, medical, patch test, preference, or other). Alerts and treatment notes are encrypted and only shown to staff.
+
+The **More actions** menu next to **Edit** has **New appointment**, **New invoice**, **Send loyalty card**, and **Delete**, depending on your plan and permissions.
+
+<Frame caption="A client profile with the totals on top, contact details and alerts on the left, and a tab for each feature on the plan.">
+  ![Client profile showing the client's name, client-since date, tags, Visits and Spent totals, Edit and More actions buttons, the contact details and Note on the left, and tabs such as Transactions, Appointments, Invoices, and Wallet](/images/taliup-hq/clients/profile.png)
+</Frame>
+
+The tabs depend on the features on your plan:
+
+| Tab | What it shows | Shown when |
+|---|---|---|
+| **Transactions** | The client's payments | The plan has **Transaction History** |
+| **Appointments** | Upcoming and past appointments | The plan has **Transaction History** and **Calendar** |
+| **Invoices** | Invoices and payment links | The plan has **Invoicing** or **Link To Pay** |
+| **Treatment notes** | Notes and photos from each visit | The plan has **Calendar**, and you have **Manage Clients** |
+| **Forms** | The client's forms | The plan has **Forms**, and you have **Manage Clients**. See [Forms](/taliup-hq/features/forms) |
+| **Wallet** | What the client can redeem: client credit, [memberships](/taliup-hq/features/memberships) and [packages](/taliup-hq/features/packages) with the visits left | Always |
+| **Gift cards** | The client's gift cards | The plan has **Gift Cards** |
+| **Loyalty** | Points earned, redeemed, and adjusted. See [Loyalty](/taliup-hq/features/loyalty) | The plan has **Loyalty** and the client is a member |
+| **Referrals** | Who referred the client and the friends they referred. See [Referrals](/taliup-hq/features/referrals) | The plan has **Referrals** |
+| **Marketing** | The client's birthday and email and text message consent. See [Marketing](/taliup-hq/features/marketing) | The plan has **Marketing** |
+| **Reviews** | The client's ratings. See [Reviews](/taliup-hq/features/reviews) | The plan has **Reviews**, and you have **View Reviews** |
+
+Cards on file show in the left column.
+
+---
+
+## Import and export clients
+
+When the plan has **Bulk Import/Export**, the Clients list shows **Export**, and **Import** for people with **Manage Clients**.
+
+- **Import** opens **Import clients**. Click **Download template (.xlsx)**, fill in one client per row, and upload the file. A client whose email is already on your list is updated. Rows without an email are skipped. Click **Download skipped rows** to fix them and import them again.
+- **Export** downloads your client list as a spreadsheet.
+
+---
 
 ## Restore a deleted client
 
@@ -46,12 +130,12 @@ Deleting a client hides the record. It does not permanently remove their history
 If you create a client again with the **same email** on the same entity, Taliup finds the previous record and asks you to restore it.
 
 <Frame caption="Restore previous client confirmation after reusing a deleted email.">
-  ![Restore previous client modal for Ava Bennett with Cancel and Restore buttons](/images/taliup-hq/clients/restore-confirm.png)
+  ![Restore previous client? dialog over the Add client page, naming the deleted client, with Cancel and Restore buttons](/images/taliup-hq/clients/restore-confirm.png)
 </Frame>
 
 <Steps>
   <Step title="Add the client again">
-    In **Clients**, select **Add client** and enter the email from the deleted record.
+    Use **Clients** → **Add client**, **New client** from an invoice, a recurring payment or Virtual Terminal, or **Create New Client** in a Calendar booking. Enter the same email as the deleted client.
   </Step>
   <Step title="Confirm the restore">
     When Taliup finds a match, it shows **Restore previous client?** The message names the previous client and explains that restoring reuses their record and brings back invoices, appointments, payments, and other history.
@@ -77,9 +161,11 @@ An **active** client with that email still cannot be duplicated. Taliup shows a 
 
 ## Delete a client
 
-From the Clients list or the client detail page, click **Delete** and confirm the warning.
+In the Clients list, open the **More actions** menu on the client's row and click **Delete**. On the client profile, use **More actions** → **Delete**. Confirm with **Delete**.
 
-The client disappears from the list. Recreating them with the same email starts the restore flow above.
+The client disappears from the list. Their visits and payments stay in your reports. If the client is a loyalty member, deleting them ends the membership and removes their points. Gift cards they hold keep working.
+
+Recreating them with the same email starts the restore flow above.
 
 ---
 

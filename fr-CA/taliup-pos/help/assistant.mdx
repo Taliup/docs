@@ -1,18 +1,19 @@
 ---
 title: "Assistant IA"
 sidebarTitle: "Assistant IA"
-description: "Posez vos questions d'utilisation à l'assistant IA de Taliup POS. Voyez ce qu'il peut répondre, ses limites et le traitement de vos conversations."
-keywords: ["assistant IA", "poser une question", "aide dans l'application", "nouvelle conversation", "confidentialité de l'assistant", "assistant hors ligne"]
+description: "Posez vos questions à l'assistant IA de Taliup POS, rouvrez vos conversations, évaluez les réponses et voyez vos questions du mois et leur conservation."
+keywords: ["assistant IA", "poser une question", "historique des conversations", "retirer une conversation", "questions restantes ce mois-ci", "confidentialité de l'assistant", "assistant hors ligne"]
 ---
 
 L'assistant IA répond aux questions sur l'utilisation de Taliup POS et de Taliup HQ, par exemple « Comment rembourser une vente? » ou « Pourquoi je ne vois pas la tuile Tables? ». Il répond à partir de cette documentation et d'un court résumé de la configuration de votre entreprise, de cet appareil et de vos accès d'employé.
 
 ## Avant de commencer
 
-- **AI Assistant** est activé pour votre entreprise dans Taliup HQ. Il n'est pas offert dans le Marketplace. Adressez-vous à votre ISO ou partenaire, ou [joignez le soutien](/fr-CA/taliup-pos/help/support).
+- Votre entreprise a un niveau d'Assistant IA. Ce niveau vient de votre forfait, d'un module acheté dans Taliup HQ, de votre fournisseur ou de Taliup, ou d'un essai gratuit. Un administrateur de votre entreprise peut voir le niveau, et en acheter un ou passer à un niveau supérieur dans Taliup HQ. Voir [Assistant IA dans Taliup HQ](/fr-CA/taliup-hq/merchant/assistant).
+- Votre rôle a la permission **Use AI Assistant**. Tous les rôles PDV l'ont par défaut, et le rôle **Owner** l'a toujours. Dans Taliup HQ, elle se trouve dans le groupe **Assistant IA** des rôles PDV, sous le nom **Utiliser l'Assistant IA**. Voir [Rôles et permissions PDV](/fr-CA/taliup-hq/features/employees#rôles-et-permissions-pdv).
 - L'appareil est en ligne.
 
-Quand AI Assistant est désactivé, Taliup POS n'affiche l'assistant nulle part.
+Sans niveau ni permission, Taliup POS n'affiche l'assistant nulle part.
 
 ## Ouvrir l'assistant
 
@@ -28,7 +29,7 @@ L'assistant s'ouvre en plein écran. Touchez **Retour** pour revenir. Une vente 
 
 <Steps>
   <Step title="Écrire votre question">
-    Écrivez jusqu’à 2 000 caractères dans la zone du bas. Pour envoyer immédiatement une question suggérée, touchez-la et passez à la lecture de la réponse.
+    Écrivez jusqu'à 2 000 caractères dans la zone du bas. Dans une nouvelle conversation, **Essayez de demander** propose des exemples de questions. Touchez-en une pour l'envoyer immédiatement et passer l'étape suivante.
   </Step>
   <Step title="Envoyer">
     Touchez le bouton d'envoi. Un indicateur s'affiche pendant la préparation de la réponse. Certaines réponses prennent plus de temps.
@@ -38,9 +39,36 @@ L'assistant s'ouvre en plein écran. Touchez **Retour** pour revenir. Une vente 
   </Step>
 </Steps>
 
-Posez vos questions en français, en anglais ou en espagnol. L'assistant répond dans la langue de la question.
+Posez vos questions en français, en anglais ou en espagnol. L'assistant répond dans la langue de la question. Sous la zone de question, Taliup POS vous rappelle : **L'IA peut faire des erreurs. Vérifiez les renseignements importants.**
 
-Pour recommencer, touchez **Nouvelle conversation** dans la barre du haut.
+### Après une réponse
+
+- **Questions de suivi** : jusqu'à trois questions suggérées peuvent s'afficher sous une réponse. Touchez-en une pour la poser.
+- **Boutons de page** : quand la réponse porte sur un écran que vous pouvez ouvrir, un bouton l'ouvre, par exemple **Transactions**, **Lien Pour Payer**, **Analytique**, **Calendrier**, **Paramètres** ou **Paramètres de l'imprimante**. Ces boutons ne s'affichent pas en Vente ouverte seulement.
+- **Évaluer la réponse** : touchez **Utile** ou **Pas utile** (les pouces sous la réponse). **Pas utile** ouvre **Qu'est-ce qui n'allait pas?**, où vous pouvez ajouter un **Commentaire (facultatif)** et toucher **Envoyer**. Vous pouvez changer une évaluation plus tard.
+
+Pour recommencer, touchez **Nouvelle conversation** (l'icône de bulle dans la barre du haut).
+
+## Vos conversations
+
+Touchez **Historique des conversations** (l'icône d'horloge dans la barre du haut) pour voir les conversations que vous avez eues dans Taliup POS, des plus récentes aux plus anciennes, avec la première question et la date. Touchez **Afficher plus** pour les plus anciennes.
+
+- Touchez une conversation pour la lire. Vous pouvez continuer à y poser des questions tant que votre entreprise peut en poser.
+- Pour en retirer une, touchez **Retirer** et confirmez **Retirer cette conversation?**. Elle disparaît seulement de votre liste. Les personnes qui peuvent consulter les conversations peuvent encore la lire jusqu'à son expiration (voir [Confidentialité](#confidentialité)).
+
+Votre historique est lié à votre connexion d'employé. Si vous avez aussi un compte Taliup HQ, même lié à votre fiche d'employé, les questions posées dans Taliup HQ restent dans l'historique de Taliup HQ, et vos questions posées dans Taliup POS ne s'y affichent pas.
+
+L'écran redevient vide quand vous touchez **Nouvelle conversation**, quand vous vous connectez (y compris après **Changer d'employé**), quand vous [vous déconnectez depuis votre profil](/fr-CA/taliup-pos/sign-in-and-out#se-déconnecter), ou quand l'application redémarre. Vos conversations précédentes restent dans **Historique des conversations**.
+
+## Questions du mois
+
+Votre entreprise peut poser un nombre de questions par mois qui dépend de son niveau. La ligne sous la barre du haut affiche le niveau, les questions utilisées et la date de remise à zéro, par exemple *Plus · Questions utilisées : 42 / 500 · Renouvellement le 1 janv. 2027*.
+
+- Toute l'entreprise partage le même compteur, dans Taliup POS et dans Taliup HQ.
+- Une question compte une fois qu'elle a reçu une réponse. Une question sans réponse ne compte pas.
+- Le compteur est remis à zéro le 1er de chaque mois, dans le fuseau horaire de votre entreprise.
+
+Quand l'entreprise approche de sa limite, l'assistant affiche **Cette entreprise a presque utilisé toutes ses questions à l'assistant IA pour cette période.** À la limite, il affiche **Cette entreprise a utilisé toutes ses questions à l'assistant IA jusqu'au [date]. Un administrateur peut passer à un forfait supérieur dans Taliup HQ, sous Assistant IA.** Vous ne pouvez plus poser de question jusqu'à la remise à zéro ou jusqu'à ce qu'un administrateur choisisse un niveau supérieur. Vous pouvez toujours lire vos conversations, et le reste de Taliup POS continue de fonctionner.
 
 ## Ce que l'assistant peut et ne peut pas faire
 
@@ -49,29 +77,31 @@ L'assistant explique comment faire les choses. Il ne peut pas les faire à votre
 - Il ne modifie aucun paramètre, n'envoie ni message ni courriel, et ne crée, ne modifie ni ne supprime rien.
 - Il ne voit pas vos ventes, commandes, clients, articles ni rapports.
 - Les paiements, remboursements, annulations, la fermeture de lot, les opérations du lecteur de cartes et les opérations WEB-SRM sont toujours faits par vous, dans Taliup POS ou Taliup HQ. L'assistant peut en expliquer les étapes.
-- Vous pouvez poser des questions sur une fonctionnalité même si elle est désactivée ou qu’il vous manque une autorisation. L’assistant explique les étapes publiques et vous indique à qui demander l’accès.
+- Il répond pour Taliup POS. Pour les tâches qui se font dans Taliup HQ, il vous indique où les faire.
+- Vous pouvez poser des questions sur une fonctionnalité même si elle est désactivée ou qu'il vous manque une permission. L'assistant explique les étapes publiques et vous indique à qui demander l'accès.
 - S'il n'est pas certain, il le dit et vous dirige vers la documentation ou le soutien.
-
-## Quand une conversation est effacée
-
-Taliup POS affiche seulement la conversation en cours. Une nouvelle conversation vide commence quand vous touchez **Nouvelle conversation**, quand vous vous connectez (y compris après **Changer d'employé**), quand vous [vous déconnectez depuis votre profil](/fr-CA/taliup-pos/sign-in-and-out#se-déconnecter), ou quand l'application redémarre. Sur les appareils qui vous déconnectent quand l'écran s'éteint, cela l'efface aussi. L'icône **Se déconnecter** de l'Accueil envoie seulement Taliup POS en arrière-plan : la conversation reste.
 
 ## Hors ligne et erreurs
 
-Si votre session est valide et que l’appareil est hors ligne, **Vous êtes hors ligne. Connectez-vous à Internet pour poser une question.** s’affiche au-dessus de la zone de message. Vous pouvez continuer à utiliser le reste de Taliup POS.
+Si votre session est valide et que l'appareil est hors ligne, **Vous êtes hors ligne. Connectez-vous à Internet pour poser une question.** s'affiche au-dessus de la zone de message. Vous pouvez continuer à utiliser le reste de Taliup POS.
 
-Si vous avez ouvert une session hors ligne sans session en ligne valide, ou si Taliup HQ refuse votre connexion après un changement d’employé, l’assistant affiche **Reconnectez-vous en ligne pour utiliser l'assistant.** Rétablissez la connexion Internet, puis ouvrez une nouvelle session. Si une réponse ne peut pas être préparée, le message en indique la raison. Utilisez **Réessayer** quand l’option est offerte.
+Si vous avez ouvert une session hors ligne sans session en ligne valide, ou si Taliup HQ refuse votre connexion après un changement d'employé, l'assistant affiche **Reconnectez-vous en ligne pour utiliser l'assistant.** Rétablissez la connexion Internet, puis ouvrez une nouvelle session.
 
-Si votre entreprise atteint sa limite mensuelle d'utilisation de l'assistant, l'assistant vous le dit, et vous pourrez reposer votre question le mois suivant.
+Si votre rôle perd **Use AI Assistant** pendant que l'assistant est ouvert, il affiche **Vous n'avez pas la permission d'utiliser l'assistant IA. Demandez l'accès à un administrateur.** Si une réponse ne peut pas être préparée, le message en indique la raison. Utilisez **Réessayer** quand l'option est offerte.
 
 ## Confidentialité
 
-- Vos messages et un résumé limité de votre configuration sont traités par Claude, un modèle d'IA, au moyen d'Amazon Bedrock au Canada. Le résumé ne contient aucun nom d'entreprise, d'emplacement, d'employé ni de client.
-- Taliup HQ conserve les conversations à des fins de traçabilité, de soutien et d'amélioration de la qualité.
-- Chaque jour, Taliup HQ supprime de sa base de données active le contenu des conversations de plus de 90 jours. Les sauvegardes antérieures peuvent encore contenir ces messages jusqu’à leur expiration.
+Touchez **À propos de vos conversations** (l'icône d'information dans la barre du haut) pour lire comment les conversations sont traitées. La même note s'affiche avant votre première question.
+
+- Vos questions et un résumé limité de votre configuration sont traités par un modèle d'IA. Taliup POS indique lequel et où, selon ce que Taliup HQ lui transmet. Actuellement, il s'agit de Claude, au moyen d'Amazon Bedrock, avec un traitement au Canada. Le résumé ne contient aucun nom d'entreprise, d'emplacement, d'employé ni de client.
+- Les conversations sont conservées pendant un an. Chaque jour, Taliup HQ supprime de sa base de données active le contenu des conversations de plus de 365 jours. Les sauvegardes de la base de données peuvent encore le contenir jusqu'à leur expiration. Les statistiques d'utilisation, sans le contenu, sont conservées.
+- Vos conversations peuvent être lues par vous, par les personnes de votre entreprise qui ont la permission **Review AI Assistant** dans Taliup HQ, par Taliup et par les administrateurs de votre fournisseur (votre ISO ou partenaire).
+- Retirer une conversation la masque seulement de votre liste. Les personnes ci-dessus peuvent encore la lire jusqu'à son expiration.
 - N'entrez pas de numéro de carte, de mot de passe, de NIP ni de renseignements personnels dont la question n'a pas besoin.
 
 ## Voir aussi
 
+- [Assistant IA dans Taliup HQ](/fr-CA/taliup-hq/merchant/assistant)
+- [Permissions des employés](/fr-CA/taliup-pos/permissions)
 - [Dépannage](/fr-CA/taliup-pos/help/troubleshooting)
 - [Joindre le soutien](/fr-CA/taliup-pos/help/support)

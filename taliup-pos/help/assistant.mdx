@@ -1,22 +1,26 @@
 ---
 title: "AI assistant"
 sidebarTitle: "AI assistant"
-description: "Ask the Taliup POS AI assistant how to use the app. Learn what it can answer, its limits, and how your conversations are handled."
-keywords: ["AI assistant", "ask a question", "help in the app", "new conversation", "assistant privacy", "assistant offline"]
+description: "Ask the Taliup POS AI assistant how to use Taliup, reopen past conversations, rate answers, and see your monthly questions and how conversations are kept."
+keywords: ["AI assistant", "ask a question", "conversation history", "remove a conversation", "questions left this month", "assistant privacy", "assistant offline"]
 applies_to:
   audience: merchant
   product: pos
   features: [ai_assistant]
+  permissions:
+    guard: appUser
+    any: ["Use AI Assistant"]
 ---
 
 The AI assistant answers questions about using Taliup POS and Taliup HQ, such as "How do I refund a sale?" or "Why can't I see the Tables tile?". It answers from these docs and from a short summary of how your business, this device and your employee access are set up.
 
 ## Before you start
 
-- **AI Assistant** is turned on for your business in Taliup HQ. It is not offered in the Marketplace. Ask your ISO or partner, or [contact support](/taliup-pos/help/support).
+- Your business has an AI Assistant tier. The tier comes from your plan, an add-on bought in Taliup HQ, your provider or Taliup, or a free trial. An administrator of your business can see the tier and buy or upgrade one in Taliup HQ. See [AI Assistant in Taliup HQ](/taliup-hq/merchant/assistant).
+- Your role has the **Use AI Assistant** permission. Every POS role has it by default, and the **Owner** role always has it. In Taliup HQ it is in the **AI Assistant** group of the POS roles, shown as **Use the AI Assistant**. See [POS roles and permissions](/taliup-hq/features/employees#pos-roles-and-permissions).
 - The device is online.
 
-When AI Assistant is off, Taliup POS does not show the assistant anywhere.
+Without a tier or the permission, Taliup POS does not show the assistant anywhere.
 
 ## Open the assistant
 
@@ -32,19 +36,46 @@ The assistant opens full screen. Tap **Back** to return. A sale in progress on t
 
 <Steps>
   <Step title="Type your question">
-    Type up to 2,000 characters in the box at the bottom. To send a suggested question immediately, tap it and skip the next step.
+    Type up to 2,000 characters in the box at the bottom. In a new conversation, **Try asking** shows example questions. Tap one to send it immediately and skip the next step.
   </Step>
   <Step title="Send">
-    Tap the send button. A thinking indicator shows while the answer is prepared. Some answers take longer than others.
+    Tap the send button. **Thinking** shows while the answer is prepared. Some answers take longer than others.
   </Step>
   <Step title="Read the answer">
     The answer appears with the titles of the help articles it used. You can open those articles on [docs.taliuphq.com](https://docs.taliuphq.com/). They do not open on the device.
   </Step>
 </Steps>
 
-Ask in English, French or Spanish. The assistant answers in the language of your question.
+Ask in English, French or Spanish. The assistant answers in the language of your question. Under the question box, Taliup POS reminds you: **AI can make mistakes. Verify important information.**
 
-To start over, tap **New conversation** in the top bar.
+### After an answer
+
+- **Follow-up questions**: up to three suggested questions can show under an answer. Tap one to ask it.
+- **Page buttons**: when the answer is about a screen you can open, a button opens it, such as **Transactions**, **Link To Pay**, **Analytics**, **Calendar**, **Settings** or **Printer Settings**. Page buttons are not shown in Open Sale Only.
+- **Rate the answer**: tap **Helpful** or **Not helpful** (the thumbs under the answer). **Not helpful** opens **What went wrong?**, where you can add a **Comment (optional)** and tap **Send**. You can change a rating later.
+
+To start over, tap **New conversation** (the speech-bubble icon in the top bar).
+
+## Your conversations
+
+Tap **Conversation history** (the clock icon in the top bar) to see the conversations you had in Taliup POS, newest first, with the first question and the date. Tap **Load more** for older ones.
+
+- Tap a conversation to read it. You can keep asking in it while your business can ask questions.
+- To remove one, tap **Remove** on it and confirm **Remove this conversation?**. It disappears from your list only. People who can review conversations can still read it until it expires (see [Privacy](#privacy)).
+
+Your history belongs to your employee sign-in. If you also have a Taliup HQ account, even one linked to your employee, the questions you ask in Taliup HQ stay in Taliup HQ's history, and your Taliup POS questions don't show there.
+
+The screen starts empty again when you tap **New conversation**, sign in (including after **Switch Employee**), [log out from your profile](/taliup-pos/sign-in-and-out#log-out), or when the app restarts. Your earlier conversations stay in **Conversation history**.
+
+## Questions each month
+
+Your business can ask a set number of questions each month, depending on its tier. The line under the top bar shows the tier, the questions used and when the count resets, for example *Plus · Questions used: 42 / 500 · Resets Jan 1, 2027*.
+
+- Everyone at your business shares the same count, in Taliup POS and Taliup HQ.
+- A question counts once it is answered. A question that gets no answer is not counted.
+- The count resets on the 1st of each month, in your business's time zone.
+
+When the business is close to its limit, the assistant shows **This business has almost used its AI Assistant questions for this period.** At the limit, it shows **This business has used all its AI Assistant questions until [date]. An administrator can upgrade in Taliup HQ under AI Assistant.** You can't ask again until the count resets or an administrator chooses a higher tier. You can still read your conversations, and the rest of Taliup POS keeps working.
 
 ## What the assistant can and cannot do
 
@@ -53,29 +84,31 @@ The assistant explains how to do things. It cannot do them for you.
 - It does not change settings, send messages or emails, or create, change or delete anything.
 - It cannot see your sales, orders, clients, items or reports.
 - Payments, refunds, voids, closing a batch, card reader operations and WEB-SRM operations are always done by you, in Taliup POS or Taliup HQ. The assistant can explain the steps.
+- It answers for Taliup POS. For tasks done in Taliup HQ, it tells you where to do them there.
 - You can ask how a feature works even when it is off or you lack a permission. The assistant explains the public steps and who can help you get access.
 - If it is not sure, it says so and points you to the docs or to support.
-
-## When a conversation is cleared
-
-Taliup POS shows only the current conversation. It starts a new, empty conversation when you tap **New conversation**, sign in (including after **Switch Employee**), [log out from your profile](/taliup-pos/sign-in-and-out#log-out), or when the app restarts. On devices that sign you out when the screen turns off, that clears it too. The **Log Out** icon on Home only sends Taliup POS to the background, so the conversation stays.
 
 ## Offline and errors
 
 When your sign-in is valid and the device is offline, **You're offline. Connect to the internet to ask a question.** appears above the message box. You can keep using the rest of Taliup POS.
 
-If you signed in offline without a current online session, or Taliup HQ rejects your sign-in after an employee switch, the assistant shows **Sign in again while online to use the assistant.** Reconnect the device and sign in again. If an answer cannot be prepared, the message shows why. Use **Retry** when it is offered.
+If you signed in offline without a current online session, or Taliup HQ rejects your sign-in after an employee switch, the assistant shows **Sign in again while online to use the assistant.** Reconnect the device and sign in again.
 
-If your business reaches its monthly assistant limit, the assistant tells you, and you can ask again next month.
+If your role loses **Use AI Assistant** while the assistant is open, it shows **You don't have permission to use the AI Assistant. Ask an administrator for access.** If an answer cannot be prepared, the message shows why. Use **Retry** when it is offered.
 
 ## Privacy
 
-- Your messages and a limited summary of your setup are processed by Claude, an AI model, through Amazon Bedrock in Canada. The summary does not include names of your business, locations, employees or clients.
-- Taliup HQ keeps conversations for traceability, support and quality improvement.
-- Each day, Taliup HQ deletes conversation content older than 90 days from its live database. Earlier database backups may still contain those messages until the backups expire.
+Tap **About your conversations** (the information icon in the top bar) to read how conversations are handled. The same note shows before your first question.
+
+- Your questions and a limited summary of your setup are processed by an AI model. Taliup POS shows which one and where, as Taliup HQ reports it. Currently, it is Claude through Amazon Bedrock, processed in Canada. The summary does not include names of your business, locations, employees or clients.
+- Conversations are kept for one year. Each day, Taliup HQ deletes conversation content older than 365 days from its live database. Database backups may still contain it until the backups expire. Usage counts, without the content, are kept.
+- Your conversations can be read by you, by people at your business with the **Review AI Assistant** permission in Taliup HQ, by Taliup, and by your provider's administrators (your ISO or partner).
+- Removing a conversation only hides it from your list. The people above can still read it until it expires.
 - Do not enter card numbers, passwords, PINs or personal information that the question does not need.
 
 ## Related
 
+- [AI Assistant in Taliup HQ](/taliup-hq/merchant/assistant)
+- [Employee permissions](/taliup-pos/permissions)
 - [Troubleshooting](/taliup-pos/help/troubleshooting)
 - [Contact support](/taliup-pos/help/support)

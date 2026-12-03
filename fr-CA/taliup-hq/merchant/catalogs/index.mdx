@@ -45,12 +45,29 @@ Un catalogue est un contenant. Les catégories s'y trouvent et contiennent les a
     Ajoutez de nouveaux articles ou rattachez des articles existants à chaque catégorie.
   </Step>
   <Step title="Attachez les taxes">
-    À côté de **Taxes**, sélectionnez **Modifier**, choisissez les taxes et sélectionnez **Enregistrer les taxes**. Ces taxes s’appliquent aux produits du catalogue. Pour en exempter un produit, activez **Exonéré de taxes** sur sa fiche.
+    À côté de **Taxes**, sélectionnez **Modifier**, choisissez les taxes et sélectionnez **Enregistrer les taxes**. Ces taxes s’appliquent aux produits du catalogue. Pour en exempter un produit, activez **Exonéré de taxes** sur sa fiche. Quand un produit sort d’un catalogue, ou que le catalogue est supprimé, le produit garde celles de ces taxes qu’applique un autre catalogue dont il fait encore partie.
   </Step>
   <Step title="Assignez-le aux appareils">
-    Dans la liste des catalogues, ouvrez le menu de la ligne du catalogue et sélectionnez **Assigner aux appareils**. Choisissez l’emplacement, puis **Assigner** à côté du terminal. Un terminal utilise un seul catalogue à la fois.
+    Dans la liste des catalogues, ouvrez le menu de la ligne du catalogue et sélectionnez **Assigner aux appareils**. Dans un catalogue, le bouton **Assigner aux appareils** est à côté de **Vue**. Choisissez l’emplacement, puis **Assigner** à côté du terminal. Un terminal utilise un seul catalogue à la fois : un terminal qui utilise déjà un autre catalogue est listé avec le nom de ce catalogue, alors retirez-le d’abord de celui-ci.
   </Step>
 </Steps>
+
+## Vue caisse
+
+Ouvrez un catalogue et passez **Vue** de **Vue HQ** à **Vue caisse** pour voir le catalogue tel qu'il s'affiche sur une caisse, et l'organiser à cet endroit.
+
+| Contrôle | Ce qu'il fait |
+|---|---|
+| **Appareils** | La disposition de caisse à afficher. Les terminaux qui utilisent ce catalogue sont listés à la taille d'écran qu'ils transmettent. Si aucun ne l'utilise encore, les modèles d'appareils de l'entreprise sont affichés, et sans aucun appareil, tous les modèles sur lesquels la caisse fonctionne. **Autre** couvre les écrans portrait, portrait large et paysage. |
+| **Organiser** | Glissez les onglets de catégorie et les tuiles pour les réordonner, ajoutez ou retirez des catégories, ajoutez des produits, et touchez une tuile pour la modifier, y compris son étiquette (la couleur de la tuile) et **Afficher dans En vedette**. **En vedette** est toujours le premier onglet. |
+| **Essayer** | Touchez les tuiles pour composer une commande comme le ferait le personnel. Rien n'est enregistré ni facturé. La taxe vient des taxes de chaque produit, et les rabais et les frais ne sont pas inclus. Enregistrez d'abord vos modifications pour l'utiliser. |
+| **Taille d’affichage** | Affiche l'appareil plus grand ou plus petit. **Taille par défaut** le remet à sa taille. |
+
+La disposition s'enregistre d'un coup avec **Enregistrer**. Quitter sans enregistrer l'annule, et le panneau de produit demande d'enregistrer d'abord, car il enregistre immédiatement. Retirer une catégorie, ou un produit d'un onglet, demande la permission **Delete Catalogs**.
+
+<Note>
+  Un terminal transmet sa taille d'écran et son modèle quand il se connecte avec cette version de Taliup POS. Une caisse déjà ouverte affiche la nouvelle disposition une fois que le personnel tire vers le bas sur ses articles, ou à la prochaine ouverture de Caisse.
+</Note>
 
 ## Ordre des articles dans une catégorie
 

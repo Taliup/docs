@@ -1,8 +1,8 @@
 ---
 title: "Invoicing"
 sidebarTitle: "Invoicing"
-description: "Create, send, update and manage invoices in the merchant portal, including restoring a client, resending, stock on delete and email troubleshooting."
-keywords: ["create an invoice", "send an invoice", "edit a sent invoice", "invoice pay link", "invoice email not received", "refund an invoice"]
+description: "Create, send, and track invoices in Taliup HQ: schedule or text them, take payment online, record payments, send reminders, refund, and return stock on delete."
+keywords: ["create an invoice", "send an invoice", "edit a sent invoice", "invoice pay link", "record an invoice payment", "invoice email not received", "refund an invoice"]
 applies_to:
   audience: merchant
   product: hq
@@ -12,9 +12,11 @@ applies_to:
     any: ["View Invoices"]
 ---
 
-Invoicing lets you create professional invoices, email them to clients, optionally include an online payment link, and track payment from Taliup HQ.
+Invoicing lets you bill a client for products, services, or anything else. You send the invoice by email or text, the client can pay it online by card, and Taliup HQ shows what is scheduled, waiting, late, and paid.
 
-Open **Invoices** in the merchant sidebar to get started.
+<Note>
+  Not available to a business with WEB-SRM: online payments don't reach Revenu Québec. See [Online payments and WEB-SRM](/taliup-hq/onboarding/web-srm#online-payments-and-web-srm).
+</Note>
 
 ---
 
@@ -24,70 +26,298 @@ Open **Invoices** in the merchant sidebar to get started.
   <Step title="Invoicing feature enabled">
     The `Invoicing` feature must be enabled on your entity plan. Ask your ISO admin to enable it in [Plans & Features](/taliup-hq/onboarding/plans-features) if you do not see **Invoices** in the sidebar.
   </Step>
-  <Step title="Client with a valid email">
-    Email delivery requires a selected client with a valid email address. You can add a client from the invoice or update their details in **Clients**.
+  <Step title="Client with an email or phone">
+    **Send now** goes out by email, so the client needs an email address. A scheduled invoice can go by email, by text, or both. You can add a client from the invoice or from **Clients**.
   </Step>
   <Step title="Online payments (optional)">
-    To include a **Pay now** link on the invoice, enable **Link To Pay** / online payments for your entity and configure an online payment gateway on the location. If the location has no gateway, customers can still receive the invoice. The **Online payment** switch is disabled.
+    To add a **Pay now** button, the `Link To Pay` feature must be on your plan and the invoice's location must be connected to an online payment gateway. Without a gateway, the invoice still goes out, but the client cannot pay it online.
   </Step>
 </Steps>
 
-You need **View Invoices** to open **Invoices**. Creating, editing and sending invoices need **Manage Invoices**. Deleting an invoice needs **Delete Invoices**.
+## How to get here
+
+Sidebar → **Get paid** → **Invoices**.
+
+| To | Permission |
+|---|---|
+| See invoices and their details | **View Invoices** |
+| Create, edit, send, remind, record a payment, or refund | **Manage Invoices** |
+| Delete an invoice | **Delete Invoices** |
+
+Payment links made on the register are listed separately under **Get paid** → **Link to pay**, with the same list and details panel. See [Link To Pay on Taliup POS](/taliup-pos/link-to-pay/create-and-send).
 
 ---
 
-## Find an invoice
+## Invoices list
 
-Open **Invoices** and search by invoice number, client or email. Use **Status** or **Client** to narrow the list. Select a row to see the invoice, payments and actions available for its status.
+The top of the page sums up your invoices in four tiles: **Scheduled**, **Awaiting payment**, **Overdue**, and **Paid**, each with a count and a total. Click a tile to show only those invoices.
+
+<Frame caption="The Invoices page with status tiles, search, and the invoice list.">
+  ![Invoices page with Scheduled, Awaiting payment, Overdue, and Paid tiles, a search box and Status filter, and a list of invoices with number, client, due date, status, and total](/images/taliup-hq/invoicing/invoices-empty.png)
+</Frame>
+
+- Click **New invoice** to open the editor.
+- Search by number, client, or email, or pick a **Status**. **Reset** clears the filters.
+- The **Due** column shows **On receipt** or the due date. While an invoice waits for payment, it also shows **Due today**, **Due in X days**, or **X days late**.
+- Click a row to open its details. Use the **⋮** menu on a row for quick actions.
+
+Before your first invoice, the page shows **No invoices yet** with a **New invoice** button.
+
+### Statuses
+
+| Status | Meaning |
+|---|---|
+| **Draft** | Saved but not sent. The client does not see it |
+| **Scheduled** | Goes out automatically on its send date |
+| **Awaiting payment** | Sent and not paid yet |
+| **Overdue** | Past its due date and not paid |
+| **Paid** | Paid in full |
+| **Refunded** | The payment was refunded |
+| **Canceled** | Canceled. There is nothing to pay |
+
+### Invoice details
+
+Click a row to open the invoice in a side panel. It shows the **Total**, when it is due (or **Paid on**), **Details** such as the location and how it was sent, the **Client**, **Items** with totals, **Payments**, and **Activity**.
+
+The main button at the bottom changes with the status:
+
+| Status | Main action |
+|---|---|
+| **Scheduled** | **Send now** |
+| **Awaiting payment** | **Send again** |
+| **Overdue** | **Send reminder** |
+| **Paid** | **Refund** |
+
+You can also click **View page** to open the client's payment page, **Edit**, or **Delete**.
+
+---
 
 ## Create an invoice
 
-1. Select **New invoice**. Under **Client**, you can search for an existing customer if you have **View Clients**. If your plan includes Clients and you have **Manage Clients**, select **New client** to add one. If the email belongs to a deleted client, **Restore client** reuses their record and history. See [Clients](/taliup-hq/features/clients#restore-a-deleted-client).
-2. Choose the business location, check the invoice number and enter a summary or message. Select **Add items** for products and services from your catalog, or **Custom item** for a one-off charge. Set quantities and prices, then check discounts, fees, taxes and the total in the preview.
-3. Set when payment is due. To offer online card payment, enable **Online payment**. This requires **Link To Pay** and an online payment gateway at the selected location.
-4. Under **Sending**, choose **Send now** or **Schedule**. Immediate sending requires the client’s email. For a scheduled invoice, choose the send date and delivery channels. **Text message** needs a client phone number.
-5. Review the preview. Select **Save as draft** to finish later, **Send invoice** to send immediately, or **Schedule invoice** to send on the chosen date. When the total is zero, **Save as paid** records the invoice without sending it.
+Click **New invoice**. The editor has the invoice on the left, and a **Summary** of the totals and a live **Preview** on the right.
 
-The preview shows your business logo when one is configured. Taxes come from the catalog items on the invoice. Use **Support message** to tell customers how to reach you in the footer of the invoice email.
+<Frame caption="The New invoice editor with the form on the left and the summary and preview on the right.">
+  ![New invoice page with Client, Details, Items, Payment, and Sending cards on the left, and Summary and Preview on the right](/images/taliup-hq/invoicing/invoice-create.png)
+</Frame>
 
-## Edit a sent invoice
+The bar at the bottom shows the total and the save buttons:
 
-Open the invoice and select **Edit** when available. A draft lets you change the client, location and invoice number. These fields are locked once the invoice is scheduled or sent. On an editable sent invoice, change the items, message or payment details. Select **Save** to keep the changes or **Save and send again** to send the revised invoice. Paid invoices cannot be edited.
+- **Save as draft** keeps the invoice without sending it.
+- **Send invoice** sends it now. When you schedule it, the button reads **Schedule invoice**.
+- **Save as paid** replaces them when the total is $0, for example when a membership covers every item. Nothing is sent.
+
+If you leave with unsaved changes, Taliup asks before discarding them.
+
+### Client
+
+Search clients by name, email, or phone, or click one of your **Frequent clients**. Searching needs the **View Clients** permission.
+
+<Frame caption="The Client card with search, frequent clients, and New client.">
+  ![Client card with a search field for name, email, or phone, a row of frequent client chips, and a New client button](/images/taliup-hq/invoicing/invoice-client-details.png)
+</Frame>
+
+With **Manage Clients**, click **New client** to add someone without leaving the invoice. Enter their **First name**, **Last name**, and **Email**. **Phone**, **Business name**, and **Notes** are optional. Click **Add client** and they are picked for the invoice.
+
+<Frame caption="The New client panel opened from the invoice.">
+  ![New client panel with First name, Last name, Email, Phone, Business name, and Notes fields, and Cancel and Add client buttons](/images/taliup-hq/invoicing/invoice-add-client.png)
+</Frame>
+
+If that email belongs to a client you already deleted, Taliup asks **Restore this client?** instead of creating a duplicate. Click **Restore client** to bring back the record and their history. See [Restore a deleted client](/taliup-hq/features/clients#restore-a-deleted-client).
+
+### Details
+
+<Frame caption="The Details card.">
+  ![Details card with Invoice number, Location, Summary, and Message fields](/images/taliup-hq/invoicing/invoice-details.png)
+</Frame>
+
+| Field | Description |
+|---|---|
+| **Invoice number** | Filled in with the next number. You can change it while the invoice is a draft. |
+| **Location** | The business location for the invoice. Its online payment gateway takes the client's payment. |
+| **Summary** | Optional. What the invoice is for, in a few words. |
+| **Message** | Shown at the top of the invoice. |
+
+### Items
+
+<Frame caption="The Items card with invoice lines, discounts, and fees.">
+  ![Items card listing items with quantity, price each, and amount, with Custom item and Add items buttons, and Add discount and Add fee links](/images/taliup-hq/invoicing/invoice-items.png)
+</Frame>
+
+- **Add items** opens your catalog. Search by name or SKU, tick the products and services you want, and click **Add**.
+- **Custom item** adds a one-off line that is not in your catalog, with a name, price, and optional description.
+- On each line, change the **Quantity**. Items priced at the time of sale also take a price. Use the line's **⋮** menu to add a note or remove the line.
+- If an item needs options, the line shows **Choose options**.
+- **Add discount** and **Add fee** take an amount or a percentage, before or after tax. Pick one of yours or create a new one.
+
+Taxes come from each item's taxes in your catalog.
+
+<Frame caption="The Add items panel for picking products from the catalog.">
+  ![Add items panel with a Search by name or SKU field and a list of catalog products with checkboxes and prices](/images/taliup-hq/invoicing/invoice-add-items.png)
+</Frame>
+
+#### Memberships
+
+Invoices can use the visits and discounts a client's membership gives. When the client has a membership that covers an item, the line offers **Use visit**. Member discounts are added for you. See [Memberships](/taliup-hq/features/memberships).
+
+### Payment
+
+<Frame caption="The Payment card with the due date and online payment.">
+  ![Payment card with Due set to On receipt or By a date, and an Online payment switch](/images/taliup-hq/invoicing/invoice-payment-details.png)
+</Frame>
+
+| Setting | Description |
+|---|---|
+| **Due** | **On receipt**, or **By a date** with a due date. |
+| **Online payment** | Adds a **Pay now** button so the client can pay by card. Shown when `Link To Pay` is on your plan. |
+
+If the location is not connected to an online payment gateway, the switch stays off and Taliup shows **This location can't take online payments yet**.
+
+### Sending
+
+<Frame caption="The Sending card with when to send, email, text, reply-to, and support message.">
+  ![Sending card with When to send set to Send now or Schedule, Email and Text message switches, Reply-to email, and Support message](/images/taliup-hq/invoicing/invoice-communication.png)
+</Frame>
+
+| Setting | Description |
+|---|---|
+| **When to send** | **Send now**, or **Schedule** to send it automatically on a **Send date**. |
+| **Email** | Emails the invoice to the client. Always on for **Send now**. |
+| **Text message** | Texts the pay link to the client's phone. Needs a phone number on the client. |
+| **Reply-to email** | Where client replies go. Set it in [Invoice settings](#invoice-settings). If it is not set, click **Set up**. |
+| **Support message** | Shown at the end of the invoice email, for example how to reach you. |
+
+### Summary and preview
+
+The **Summary** shows the subtotal, discounts, fees, taxes, and total. The **Preview** below it updates as you edit, so you can check the message, items, and totals before you send.
+
+If your business has a logo in **Settings** → **Business details**, it appears on the preview and on downloaded invoice and receipt PDFs.
+
+<Frame caption="The live invoice preview.">
+  ![Invoice preview with the business logo and address, Bill to client details, invoice number, issued and due dates, message, items, totals, and a Pay now button](/images/taliup-hq/invoicing/invoice-preview.png)
+</Frame>
+
+---
+
+## Edit an invoice
+
+Open the invoice and click **Edit**, or use **Edit** in the row's **⋮** menu. You can edit an invoice until it is paid.
+
+| Status | What you can do |
+|---|---|
+| **Draft** | Edit everything. Click **Save draft**, or send or schedule it. |
+| **Scheduled** | Edit everything except the client, number, and location. Click **Save**, or **Move to drafts** to stop it from going out. |
+| **Awaiting payment** or **Overdue** | Edit the items, message, due date, and payment settings. Click **Save**, or **Save and send again** to send the updated invoice. |
+| **Paid**, **Refunded**, or **Canceled** | Cannot be edited. An invoice with a payment on it cannot be edited either. |
+
+<Frame caption="Editing a sent invoice. The bar shows Save and Save and send again.">
+  ![Invoice editor for a sent invoice with its status, a locked client, and Save and Save and send again buttons in the bottom bar](/images/taliup-hq/invoicing/invoice-update-and-resend.png)
+</Frame>
+
+Once an invoice is scheduled or sent, its client, number, and location stay as they are.
+
+---
+
+## Send, remind, and record payments
+
+Use the details panel or the row's **⋮** menu.
+
+- **Send now** sends a scheduled invoice right away. **Send again** resends one that is awaiting payment.
+- **Send reminder** emails a reminder for an overdue invoice. You can change the **Email subject** first. To send reminders automatically, turn on past-due reminders in [Invoice settings](#invoice-settings).
+- **Record payment** records a payment you took outside Taliup. Enter the **Amount**, choose **Paid by** (**Cash**, **Cheque**, or **Other**), and add optional **Notes**. Turn on **Send a receipt** to email the client a receipt.
+
+---
 
 ## Invoice settings
 
-Open **Settings** → **Invoices** (in the **Features** section). This needs the **Manage Settings** permission. Select **Save changes** when you are done.
+Settings → **Features** → **Invoices**. You need **Manage Settings**.
 
-| Setting | What it does |
+<Frame caption="Invoice settings with Emails, Reminders, and Deleting an invoice.">
+  ![Invoice settings page with Reply-to email under Emails, the past-due reminder switch under Reminders, and Put its items back in stock set to Always or Ask each time under Deleting an invoice](/images/taliup-hq/invoicing/invoice-settings-inventory.png)
+</Frame>
+
+| Setting | Description |
 |---|---|
-| **Reply-to email** | Customers' replies to invoice emails go here. Empty: your business email. |
-| **Remind customers when an invoice is past due** | Sends one reminder email after the due date. Set **Send it after**, in days. |
-| **Put its items back in stock** (under **Deleting an invoice**) | **Always** returns tracked items to stock automatically when you delete an unpaid invoice. With **Ask each time**, choose whether to put the items back in stock in the deletion dialog. |
+| **Reply-to email** | Where client replies to invoice emails go. When empty, replies go to your business email. |
+| **Remind customers when an invoice is past due** | Sends one reminder email after the due date. Set how many days after in **Send it after**. |
+| **Put its items back in stock** | **Always**, or **Ask each time** you delete an invoice. Only for items you track stock for. |
 
-Draft and paid invoice deletes do not return stock.
+### Return stock when you delete an invoice
+
+When your business tracks inventory, deleting a scheduled, sent, overdue, or canceled invoice can put its items back in stock.
+
+- With **Always**, the delete dialog tells you the items go back in stock.
+- With **Ask each time**, tick **Put its items back in stock** in the delete dialog.
+
+<Frame caption="The delete invoice dialog.">
+  ![Delete invoice dialog saying it is removed for good and its pay page stops working, with Cancel and Delete buttons](/images/taliup-hq/invoicing/invoice-return-stock.png)
+</Frame>
+
+Deleting a draft or a paid invoice does not return stock. A deleted invoice's pay page stops working.
 
 ---
 
 ## Customer payment page
 
-The link in the invoice opens the customer’s copy, including the items, dates and amount due. When online payment is available, the customer can pay by card. Use **Download invoice** for a copy of an unpaid invoice or **Download receipt** after payment.
+When the client opens the invoice from the email or text, they see the invoice number and status, the amount due, the issued and due dates, who it is from and billed to, the message, and the items.
+
+- With online payment on, they click **Pay now** and enter their card under **Pay by card**.
+- **Download invoice** saves a PDF while it is unpaid. Once it is paid, the page shows **Paid** with **Download receipt**.
+
+To see what your client sees, open the invoice in Taliup HQ and click **View page**.
+
+<Frame caption="The customer-facing invoice payment page.">
+  ![Invoice payment page showing the invoice number, status, amount due, issued and due dates, From and Billed to, items and totals, with Pay now and Download invoice buttons](/images/taliup-hq/invoicing/invoice-payment-page.png)
+</Frame>
+
+<Tip>
+  Invoice emails do not attach a PDF. If a client needs a file copy, ask them to use **Download invoice** or **Download receipt** on the payment page.
+</Tip>
+
+---
 
 ## Refunds
 
-With **Manage Invoices**, open a paid invoice that offers **Refund**. Review the invoice number and amount in the confirmation dialog. You can enter a **Reason**. Select **Refund** to confirm. A card refund goes back to the card.
+You can refund a paid invoice from its details panel or the row's **⋮** menu.
+
+<Frame caption="The refund dialog.">
+  ![Refund dialog saying the amount goes back to the client and card payments are refunded to the card, with an optional Reason field and Cancel and Refund buttons](/images/taliup-hq/invoicing/invoice-refund-confirm.png)
+</Frame>
+
+1. Click **Refund**.
+2. Enter an optional **Reason**.
+3. Click **Refund** to confirm, or **Cancel**.
+
+The full amount goes back to the client. Card payments are refunded to the card.
+
+---
 
 ## Invoice email conditions
 
-For immediate delivery, select a client with a valid email and choose **Send now**. For scheduled email, choose **Schedule**, set the date and turn on **Email**. HQ sends the invoice when that date arrives. A blocked address can prevent delivery. The **Reply-to email** in [Invoice settings](#invoice-settings) controls where customer replies go.
+An invoice email is sent only when all of the following are true:
+
+| Condition | What to check |
+|---|---|
+| Email is on | **Sending** → **Email** is on |
+| Client has a valid email | A client is picked and their record has an email |
+| Timing is ready | **Send now** was chosen, or the scheduled **Send date** has been reached |
+| The total is more than $0 | Add an item. A $0 invoice is saved as paid and not sent |
+| Address can receive mail | Taliup is not blocked from delivering to that address (you see a clear error if send is blocked) |
+| Reply-to (optional) | If Invoice settings include a reply-to address, client replies go there |
+
+<Info>
+  **Send now** always needs a client email. If the client has none, add their email, or schedule the invoice to go by text.
+</Info>
+
+---
 
 ## Troubleshooting
 
 ### Customer says they did not receive the invoice
 
-1. Confirm the client email spelling on the invoice / client record.
+1. Confirm the client email spelling on the client record.
 2. Ask the customer to check **Junk** / **Spam**.
 3. On Outlook / Hotmail, ask whether junk filtering is set to trust only Safe senders. If so, they should mark the message **It's not junk** and add the sender to Safe senders.
-4. Under **Sending**, check **Email** and the send date.
+4. Open the invoice and check **Activity** to see when and how it was sent. Use **Send again** if needed.
 
 ### Merchant sees a delivery / suppressed email error
 
@@ -100,13 +330,22 @@ Do not keep resending to an address that has already failed hard delivery.
 
 ### Online pay link is missing
 
-1. In the invoice editor, confirm **Online payment** is enabled.
-2. Confirm your plan includes Link to Pay / online payment features and that the location has an online payment gateway configured.
+1. Edit the invoice and confirm **Payment** → **Online payment** is on.
+2. If you see **This location can't take online payments yet**, the location has no online payment gateway. Contact Taliup to set one up.
+3. If you do not see **Online payment** at all, ask your ISO admin to turn on `Link To Pay` for your plan.
 
 ### Customer needs a PDF
 
-On the customer payment page, use **Download invoice** before payment or **Download receipt** after payment. The invoice email is designed to stand alone without a PDF attachment.
+Ask them to use **Download invoice** or **Download receipt** on the payment page. The invoice email is designed to stand alone without a PDF attachment.
 
 ### Wrong reply destination
 
-Update **Reply-to email** in [Invoice settings](#invoice-settings) so customer replies go to the correct mailbox.
+Update **Reply-to email** in [Invoice settings](#invoice-settings) so client replies go to the right mailbox.
+
+---
+
+## Related
+
+- [Clients](/taliup-hq/features/clients)
+- [Memberships](/taliup-hq/features/memberships)
+- [Link To Pay on Taliup POS](/taliup-pos/link-to-pay/create-and-send)

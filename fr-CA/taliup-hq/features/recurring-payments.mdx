@@ -1,117 +1,368 @@
 ---
 title: "Paiements récurrents"
 sidebarTitle: "Paiements récurrents"
-description: "Créer des accords, envoyer un lien de paiement hébergé et encaisser des paiements clients planifiés depuis le portail marchand."
-keywords: ["paiements récurrents", "abonnements", "relancer un prélèvement", "essai gratuit", "paiement en retard", "client sans courriel"]
+description: "Créer des forfaits récurrents, envoyer un lien de configuration sécurisé et encaisser des paiements clients planifiés depuis le portail marchand."
+keywords: ["paiements récurrents", "abonnements", "relancer un prélèvement manqué", "essai gratuit", "paiement en retard", "client sans courriel", "facturation des abonnements"]
 ---
 
-Les paiements récurrents permettent de facturer un client selon un calendrier. Vous créez un accord dans Taliup HQ, envoyez un lien de paiement hébergé, et le client autorise sa carte. Ensuite, Elavon Converge prélève la carte selon la fréquence choisie.
+Les paiements récurrents permettent de facturer un client selon un calendrier. Vous créez un forfait dans Taliup HQ, le client reçoit un lien sécurisé pour enregistrer sa carte, et Elavon Converge prélève la carte selon le calendrier choisi.
 
-Ouvrez **Paiements récurrents** dans le menu du portail marchand.
+Ouvrez **Paiements reçus** → **Paiements récurrents** dans le menu latéral.
+
+<Frame caption="La liste des paiements récurrents avec les totaux, les onglets, la recherche et les lignes de forfait.">
+  ![Liste des paiements récurrents avec les tuiles Récurrent mensuel, Encaissé 30 derniers jours, Prochain prélèvement et À vérifier, les onglets Tous, À vérifier, Actifs, En attente de configuration et Fermés, une zone de recherche et des lignes de forfait avec client, montant et fréquence, statut et prochain prélèvement](/images/taliup-hq/recurring-payments/list.png)
+</Frame>
+
+<Note>
+  Les [abonnements](/fr-CA/taliup-hq/features/memberships) sont facturés par les paiements récurrents. Chaque inscription à un abonnement crée un forfait sur cette page, et les courriels au client sont formulés comme l'abonnement.
+</Note>
+
+<Note>
+  Non offert à une entreprise avec MEV-WEB : les paiements en ligne n'atteignent pas Revenu Québec. Voir [Paiements en ligne et MEV-WEB](/fr-CA/taliup-hq/onboarding/web-srm#paiements-en-ligne-et-mev-web).
+</Note>
 
 ---
 
 ## Avant de commencer
 
-- Votre forfait doit comprendre **Paiements récurrents**, qui active également les paiements hébergés et les clients. Demandez à votre partenaire de vérifier le forfait si la fonctionnalité est absente.
-- Au moins un emplacement doit disposer d’une passerelle de paiement en ligne **Elavon Converge** active. Sinon, la liste indique **Elavon Converge requis**. Voir [Emplacements](/fr-CA/taliup-hq/onboarding/locations).
-- Choisissez un [client](/fr-CA/taliup-hq/features/clients). Avec un courriel valide, il peut recevoir l’invitation par courriel. Si son dossier ne contient pas de courriel, vous pouvez lui transmettre le lien vous-même après la création du forfait.
-- Il faut **View Recurring Payments** pour consulter les forfaits et **Manage Recurring Payments** pour en créer un, le suspendre, le reprendre, l’annuler, renvoyer une invitation ou relancer un prélèvement.
+<Steps>
+  <Step title="Fonction Recurring Payments activée">
+    La fonction **Recurring Payments** doit être activée sur le plan de l'entité. L'activer active aussi **Hosted Payment Solution** et **Clients**. Demandez à votre admin ISO de l'activer dans [Plans et fonctionnalités](/fr-CA/taliup-hq/onboarding/plans-features) si vous ne voyez pas **Paiements récurrents** dans le menu latéral.
+  </Step>
+  <Step title="Permissions">
+    **View Recurring Payments** permet de voir les forfaits. **Manage Recurring Payments** permet de créer des forfaits et de les renvoyer, relancer, mettre en pause, reprendre ou annuler. Les paramètres exigent **Manage Settings**.
+  </Step>
+  <Step title="Elavon Converge sur un emplacement">
+    Au moins un emplacement doit avoir une passerelle en ligne **Elavon Converge** active. Les emplacements sur d'autres processeurs restent disponibles pour le reste. Voir [Emplacements](/fr-CA/taliup-hq/onboarding/locations).
+  </Step>
+</Steps>
+
+Si Converge est manquant, la page affiche **Elavon Converge requis** et vous ne pouvez pas créer de forfaits.
+
+---
 
 ## Fonctionnement
 
 ```mermaid
 flowchart LR
-  create["Vous créez un accord"]
-  invite["Le client reçoit un lien de paiement"]
-  enroll["Le client autorise la carte"]
+  create["Vous créez un forfait"]
+  invite["Le client reçoit un lien de configuration"]
+  enroll["Le client enregistre sa carte"]
   bill["Converge prélève selon le calendrier"]
-  manage["Vous gérez l'accord dans HQ"]
+  manage["Vous gérez le forfait dans HQ"]
 
   create --> invite --> enroll --> bill --> manage
 ```
 
-- Si le premier prélèvement est aujourd'hui et qu'il n'y a pas d'essai, le paiement encaisse ce cycle et démarre le calendrier.
-- Si le premier prélèvement est plus tard, ou si vous offrez un essai gratuit, le paiement enregistre seulement la carte. Les prélèvements commencent à la date du premier prélèvement.
+- Si le premier prélèvement est **Au paiement**, la carte est prélevée pour le premier cycle quand le client l'enregistre, et le calendrier démarre.
+- Si le premier prélèvement est **À une date**, ou si vous offrez un **Essai gratuit**, le client enregistre seulement sa carte. Les prélèvements commencent à la date du premier prélèvement.
 - Les cycles suivants sont encaissés par Converge. Taliup HQ synchronise le statut, la prochaine date et l'historique.
 
 ---
 
-## Retrouver un forfait
+## Liste des forfaits
 
-L’onglet **Tous** regroupe les forfaits actifs et ceux en attente de configuration. **À vérifier** s’ouvre en premier lorsqu’un forfait nécessite votre attention, par exemple après un refus ou à l’expiration du lien de configuration. Recherchez un nom, un courriel ou un montant. Sélectionnez une ligne pour ouvrir le forfait. Son menu propose **Copier le lien de configuration** tant que l’invitation est valide, ou **Copier le lien de gestion** après l’inscription du client.
+S'il n'y a encore aucun forfait, la page affiche **Aucun paiement récurrent pour l'instant** et un bouton **Nouveau forfait**.
+
+Utilisez **Nouveau forfait** une fois Converge disponible. Utilisez **Paramètres** pour les valeurs par défaut des nouveaux forfaits.
+
+Les tuiles du haut affichent :
+
+| Tuile | Ce qu'elle affiche |
+|---|---|
+| **Récurrent mensuel** | Ce que vos forfaits actifs rapportent par mois |
+| **Encaissé, 30 derniers jours** | Le total prélevé au cours des 30 derniers jours, et le nombre de prélèvements |
+| **Prochain prélèvement** | La date, le montant et le client du prochain prélèvement prévu |
+| **À vérifier** | Les forfaits à examiner. Cliquez sur la tuile pour ouvrir cet onglet |
+
+Onglets :
+
+| Onglet | Contenu |
+|---|---|
+| **Tous** | Forfaits actifs et forfaits en attente de configuration |
+| **À vérifier** | En retard, période de grâce, en pause, lien de configuration expiré ou carte bientôt expirée |
+| **Actifs** | Forfaits qui facturent, y compris les forfaits planifiés et les essais gratuits |
+| **En attente de configuration** | En attente que le client enregistre sa carte |
+| **Fermés** | Terminés, annulés ou configuration échouée |
+
+Recherchez par nom de client, courriel ou montant (`100` ou `100 $`). Les résultats se mettent à jour pendant la saisie. **Réinitialiser** efface la recherche et garde l'onglet en cours.
+
+Chaque ligne affiche le client, le montant et la fréquence, le statut (avec toute alerte, comme **Carte bientôt expirée**) et le prochain prélèvement. Cliquez sur une ligne pour ouvrir le forfait. Le menu de la ligne propose **Ouvrir le forfait**, plus **Copier le lien de configuration** (en attente de configuration) ou **Copier le lien de gestion** (après la configuration).
+
+Si quelque chose est à vérifier, la liste s'ouvre sur **À vérifier**.
+
+---
 
 ## Créer un forfait
 
-1. Dans **Paiements récurrents**, sélectionnez **Nouveau forfait**. Choisissez un client existant ou, avec **Manage Clients**, sélectionnez **Nouveau client**. Si le courriel appartient à un client supprimé, vous pouvez restaurer son dossier. Si plusieurs emplacements disposent de Converge, choisissez celui qui percevra les paiements.
-2. Sélectionnez **Ajouter des articles** pour choisir des produits ou services, ou **Article personnalisé** pour un article hors catalogue. Indiquez les quantités et les options requises. Les articles du catalogue conservent leurs taxes. Pour un article personnalisé, vous choisissez les taxes.
-3. Choisissez **Quotidien**, **Hebdomadaire**, **Aux 2 semaines**, **Mensuel** ou **Annuel**. Pour le premier prélèvement, choisissez **Au paiement** pour encaisser lorsque le client enregistre sa carte, **À une date** pour commencer plus tard ou **Essai gratuit** pour un essai de 1 à 90 jours. Indiquez une date de fin si les prélèvements doivent s’arrêter à une date précise.
-4. Vérifiez le montant **Par prélèvement** et l’option **Permettre au client d'annuler**. Sélectionnez **Créer le forfait**. HQ envoie un lien de configuration à usage unique si le client a un courriel. Sinon, dans la liste des forfaits, sélectionnez **Copier le lien de configuration** et transmettez-le au client.
+<Frame caption="La page Nouveau forfait avec le client, les articles, le calendrier, la configuration par le client et le résumé.">
+  ![Page Nouveau forfait avec un client choisi, un article personnalisé, la fréquence Mensuel, Essai gratuit comme premier prélèvement, À l'annulation comme fin, l'interrupteur Permettre au client d'annuler, et le Résumé avec Sous-total, taxes et Par prélèvement](/images/taliup-hq/recurring-payments/create.png)
+</Frame>
+
+<Steps>
+  <Step title="Ouvrir Nouveau forfait">
+    Dans **Paiements récurrents**, cliquez sur **Nouveau forfait**.
+  </Step>
+  <Step title="Choisir le client et l'emplacement">
+    Cherchez un client, choisissez-en un dans **Clients récents**, ou, avec **Manage Clients**, cliquez sur **Nouveau client** pour en ajouter un. Si ce courriel appartient à un client supprimé, Taliup demande **Restaurer ce client?** Voir [Restaurer un client supprimé](/fr-CA/taliup-hq/features/clients#restaurer-un-client-supprimé).
+  </Step>
+  <Step title="Ajouter des articles">
+    Cliquez sur **Ajouter des articles** pour choisir des produits et services de votre catalogue, ou sur **Article personnalisé** pour tout ce qui n'y est pas. Réglez les quantités et les options. Les articles du catalogue gardent leurs propres taxes. Un article personnalisé prend les taxes que vous cochez.
+  </Step>
+  <Step title="Régler le calendrier">
+    Choisissez la fréquence, le moment du premier prélèvement et la fin du forfait.
+  </Step>
+  <Step title="Créer le forfait">
+    Vérifiez le total **Par prélèvement**, puis cliquez sur **Créer le forfait**. Taliup envoie au client un lien sécurisé pour enregistrer sa carte.
+  </Step>
+</Steps>
+
+### Client
+
+| Paramètre | Description |
+|---|---|
+| **Client** | Obligatoire. Le lien de configuration est envoyé au courriel du client. |
+| **Emplacement** | L'emplacement dont le compte Elavon Converge reçoit les prélèvements. Affiché lorsque plus d'un emplacement a une passerelle Converge active. |
+
+Si le client n'a pas de courriel, la page affiche **Ce client n'a pas de courriel**. Aucun courriel n'est envoyé. Après avoir créé le forfait, copiez son lien de configuration et envoyez-le vous-même au client.
+
+### Articles
+
+**Ajouter des articles** ouvre votre catalogue. Les articles avec options exigent **Choisir les options** avant de pouvoir créer le forfait. Pour les articles dont le prix est saisi à la vente, vous entrez le prix.
+
+**Article personnalisé** ajoute un article ponctuel avec un **Nom**, un **Prix** et ses propres **Taxes**. Utilisez le menu de la ligne pour modifier ou retirer un article.
+
+Vous ne pouvez pas modifier les articles ni le calendrier après la création du forfait. Créez un nouveau forfait s'il doit changer.
+
+### Calendrier
+
+| Paramètre | Description |
+|---|---|
+| **Fréquence** | **Quotidien**, **Hebdomadaire**, **Aux 2 semaines**, **Mensuel** ou **Annuel**. Chaque prélèvement a lieu au début de sa période. La valeur par défaut des paramètres est choisie d'abord. |
+| **Premier prélèvement** | **Au paiement** prélève la carte quand le client l'enregistre. **À une date** enregistre la carte maintenant et la prélève à la date choisie. **Essai gratuit** enregistre la carte maintenant et la prélève après l'essai. |
+| **Durée de l'essai gratuit** | Affichée avec **Essai gratuit**. 1 à 90 jours. L'indication montre la date du premier prélèvement. |
+| **Fin** | **À l'annulation** facture jusqu'à ce que vous ou le client annuliez. **À une date** arrête les prélèvements après la **Date de fin**. |
+
+### Configuration par le client
+
+Cette carte explique le courriel de configuration et la durée de validité du lien (7 jours par défaut; modifiable dans les paramètres).
+
+| Paramètre | Description |
+|---|---|
+| **Permettre au client d'annuler** | Si activé, le client peut annuler à partir de son lien de gestion. Vous pouvez toujours annuler depuis HQ. Valeur par défaut tirée des paramètres. |
+
+### Résumé
+
+Le résumé affiche le sous-total, chaque taxe et le total **Par prélèvement**, ainsi que la fréquence, le premier prélèvement et la fin du forfait. **Par prélèvement** est le montant que Converge prélève à chaque cycle.
+
+---
 
 ## Après la création
 
-**En attente de configuration** signifie que le client doit encore ouvrir le lien et autoriser les prélèvements sur sa carte. Avec **Manage Recurring Payments**, vous pouvez sélectionner **Renvoyer le courriel de configuration** si le lien est valide et que le client a un courriel. Si le lien expire, annulez le forfait en attente et créez-en un nouveau.
+Le forfait commence **En attente de configuration**.
 
-Si le premier prélèvement est prévu plus tard, le statut peut être **Planifié** ou **Essai gratuit** une fois la carte enregistrée. Lorsque la facturation commence, consultez l’historique des prélèvements. Le lien de gestion permet au client de consulter les paiements, de changer de carte et d’annuler si vous l’y autorisez.
+<Frame caption="La page d'un forfait avec ses totaux, l'historique des prélèvements, les articles, les détails et les liens du client.">
+  ![Page d'un forfait actif avec les tuiles Par prélèvement, Prochain prélèvement, Encaissé et Fin, une chronologie Historique des prélèvements avec un prélèvement payé et le prochain prélèvement, la carte Articles, la carte Détails avec emplacement, fréquence et carte, et la carte Liens du client avec le lien de gestion](/images/taliup-hq/recurring-payments/show.png)
+</Frame>
+
+La page du forfait affiche :
+
+- Les tuiles **Par prélèvement**, **Prochain prélèvement** (ou **Fin de l'essai gratuit**), **Encaissé** et **Fin**.
+- **Historique des prélèvements** : la création du forfait, chaque prélèvement avec son statut et le prochain prélèvement.
+- **Articles** avec le sous-total, les taxes et le total par prélèvement.
+- **Détails** : le client, l'emplacement, la fréquence, le premier et le dernier prélèvement, la carte enregistrée et son expiration, et la date de création ou d'annulation.
+- **Liens du client** : le **Lien de configuration** avant la configuration, et le **Lien de gestion** après.
+
+| Action | Quand elle apparaît |
+|---|---|
+| **Renvoyer le courriel de configuration** | En attente de configuration, le lien est encore valide et le client a un courriel |
+| **Copier le lien de configuration** / **Copier le lien de gestion** | Dans **Plus d'actions** : le lien de configuration avant la configuration, ou le lien de gestion après |
+| **Annuler le forfait** | Dans **Plus d'actions** : arrête une configuration en attente, ou les prélèvements futurs d'un forfait en cours |
+
+Le lien de configuration fonctionne une fois et expire après la période prévue. Un lien expiré ne peut pas être renvoyé. Le forfait affiche **Le lien de configuration a expiré**. Annulez-le et créez un nouveau forfait si le client doit encore configurer sa carte.
+
+Une fois la carte enregistrée par le client :
+
+- Un prélèvement apparaît sous **Historique des prélèvements** si le premier prélèvement est **Au paiement**. Avec **À une date** ou un **Essai gratuit**, la carte est enregistrée et rien n'est prélevé pour l'instant. Le statut affiche **Planifié** ou **Essai gratuit** jusqu'au premier prélèvement.
+- Le statut passe à **Actif**.
+- Le **Lien de gestion** apparaît. Il n'expire pas. Les clients l'utilisent pour voir leurs prélèvements, mettre à jour leur carte et annuler si vous l'avez autorisé.
+
+Si le client annule, ou si vous annulez depuis HQ, le forfait affiche **Annulé** et qui a annulé : **Par le client**, **Par votre entreprise** ou le nom de la personne qui l'a annulé, ou **Automatiquement**.
+
+---
 
 ## Statuts
 
 | Statut | Signification |
 |---|---|
-| **En attente de configuration** | Le client doit encore autoriser les prélèvements sur sa carte. |
-| **Planifié** ou **Essai gratuit** | La carte est enregistrée. Le premier prélèvement est prévu plus tard. |
-| **Actif** | Les prélèvements suivent le calendrier. |
-| **En retard** ou **Période de grâce** | Un paiement a été manqué. Pendant la période de grâce, le processeur accorde un délai pour le percevoir. |
-| **En pause** | Les prélèvements sont suspendus jusqu’à la reprise du forfait. |
-| **Terminé** | Le calendrier de prélèvements est arrivé à sa fin. |
-| **Annulé** | Les prélèvements ont cessé. Le détail du forfait indique qui l’a annulé. |
-| **Configuration échouée** | L’inscription a échoué. Le forfait se trouve dans l’onglet **Fermés**. |
+| **En attente de configuration** | En attente que le client enregistre sa carte |
+| **Planifié** | La carte est enregistrée et le premier prélèvement est à une date ultérieure |
+| **Essai gratuit** | La carte est enregistrée et l'essai gratuit est en cours |
+| **Actif** | Le calendrier est en cours |
+| **En retard** | Un prélèvement prévu a échoué. Le calendrier est toujours enregistré |
+| **Période de grâce** | Converge est dans sa fenêtre de nouvelles tentatives après un échec |
+| **En pause** | Vous avez mis le forfait en pause. Les prélèvements futurs sont arrêtés |
+| **Terminé** | La date de fin est atteinte |
+| **Annulé** | Vous ou le client avez annulé. Les prélèvements passés restent capturés |
+| **Configuration échouée** | Le forfait n'a pas pu être configuré avec Converge. Le client a besoin d'un nouveau forfait |
 
-## Relancer un prélèvement manqué
+---
 
-Avec **Manage Recurring Payments**, vous pouvez **Relancer le prélèvement** sur un forfait déjà configuré qui est **En retard** ou en **Période de grâce**. Le motif du refus s’affiche lorsque le processeur le fournit.
+## Relancer le prélèvement
 
-1. Si le client doit changer de carte, transmettez-lui son lien de gestion. La mise à jour de la carte laisse le paiement manqué à percevoir.
-2. Ouvrez le forfait, sélectionnez **Relancer le prélèvement**, puis vérifiez le montant et la carte indiqués.
-3. Si un autre prélèvement est prévu, vérifiez **Sauter le prélèvement du** et la date affichée. L’option est activée par défaut si la date est demain ou avant. Désactivez-la pour conserver ce prélèvement. Sélectionnez **Relancer le prélèvement** pour confirmer le paiement immédiat.
+**Relancer le prélèvement** apparaît seulement sur les forfaits **En retard** ou en **Période de grâce** qui ont déjà un calendrier Converge.
 
-Si le paiement est approuvé, le client reçoit un reçu lorsqu’un courriel est disponible. Le forfait peut rester **En retard** si la prochaine échéance est déjà arrivée. Si le paiement est refusé, le montant demeure dû.
+Il encaisse un paiement manqué maintenant. Il n'attend pas la prochaine date prévue. Il n'est pas disponible sur **Actif**.
 
-## Suspendre, reprendre ou annuler
+<Steps>
+  <Step title="Ouvrir le forfait">
+    Ouvrez un forfait **En retard** ou en **Période de grâce**.
+  </Step>
+  <Step title="Relancer le prélèvement">
+    Cliquez sur **Relancer le prélèvement**. Vérifiez le montant et les quatre derniers chiffres de la carte.
+  </Step>
+  <Step title="Sauter le prochain prélèvement prévu">
+    L'interrupteur **Sauter le prélèvement du {date}** est activé par défaut lorsque cette date est aujourd'hui ou demain. Laissez-le activé si vous ne voulez pas que Converge prélève de nouveau à cette date. Désactivez-le si vous voulez que le cycle régulier ait lieu. Cliquez ensuite sur **Relancer le prélèvement** dans la fenêtre.
+  </Step>
+</Steps>
 
-- Dans **Plus d'actions**, sélectionnez **Mettre en pause** pour suspendre les prélèvements d’un forfait actif, en retard ou en période de grâce. Sélectionnez **Reprendre** sur un forfait en pause pour rétablir les prélèvements.
-- Sélectionnez **Plus d'actions** → **Annuler le forfait**, puis confirmez pour arrêter définitivement les prélèvements futurs. Les paiements déjà encaissés sont conservés. L’annulation d’un forfait en attente désactive son lien de configuration.
-- Pour modifier le montant, la fréquence ou les dates après l’inscription, annulez le forfait existant au besoin et créez-en un nouveau. Le client pourra ainsi autoriser les nouvelles conditions.
+Si la carte est approuvée, Taliup affiche **Le paiement manqué a été prélevé.** Le statut revient à **Actif** si la prochaine date Converge est dans le futur. Il peut rester **En retard** si cette date est encore aujourd'hui ou passée.
+
+Si la carte est refusée, le forfait reste en retard. Le client et le marchand reçoivent des courriels de refus. Réessayez après une mise à jour de carte, ou au prochain essai prévu.
+
+Le reçu d'un prélèvement relancé indique au client qu'il s'agit d'un paiement manqué encaissé aujourd'hui. Les reçus des cycles réguliers nomment plutôt la période facturée.
+
+---
+
+## Quand un prélèvement est refusé
+
+Un avis rouge sur le forfait indique **Le dernier prélèvement a été refusé**. Il explique la raison et peut inclure la réponse du processeur.
+
+Taliup vous envoie un courriel, ainsi qu'au client. Le client peut ouvrir le lien de gestion et cliquer sur **Mettre à jour le mode de paiement**. Mettre à jour la carte n'encaisse pas le paiement manqué.
+
+<Frame caption="Un forfait en retard après la mise à jour de la carte par le client. Relancer le prélèvement est disponible.">
+  ![Forfait en retard avec l'avis Le dernier prélèvement a été refusé, un avis bleu Le client a mis sa carte à jour avec la date, et le bouton Relancer le prélèvement](/images/taliup-hq/recurring-payments/card-updated.png)
+</Frame>
+
+Après la mise à jour de la carte, un avis bleu affiche **Le client a mis sa carte à jour** et la date. Si le forfait est encore en retard, il vous rappelle de relancer le prélèvement.
+
+L'avis reste jusqu'à ce que :
+
+- le statut redevienne **Actif**, ou
+- un prélèvement réussi soit encaissé à la mise à jour de la carte ou après (**Relancer le prélèvement** ou la prochaine vente prévue)
+
+---
+
+## Pause, reprise et annulation
+
+| Action | Effet |
+|---|---|
+| **Mettre en pause** | Dans **Plus d'actions** sur les forfaits Actifs, En retard et en Période de grâce. Converge arrête les prélèvements futurs jusqu'à la reprise. |
+| **Reprendre** | Sur les forfaits En pause. Les prélèvements prévus reprennent à partir de la prochaine date de prélèvement. |
+| **Annuler le forfait** | Dans **Plus d'actions**. Arrête les prélèvements futurs. Les prélèvements passés ne sont pas remboursés. Sur un forfait en attente de configuration, désactive seulement le lien de configuration. |
+
+Chacune de ces actions demande une confirmation. **Retour** ferme la fenêtre sans changement.
+
+Les clients peuvent annuler depuis la page de gestion seulement si **Permettre au client d'annuler** est activé pour ce forfait. Ils confirment dans une feuille, puis la page indique qui a annulé.
+
+Vous ne pouvez pas changer le montant, la fréquence ou les dates après la configuration. Cela exige une nouvelle autorisation du client. Créez un nouveau forfait si nécessaire.
+
+---
 
 ## Paramètres
 
-Ouvrez **Paramètres** → **Paiements récurrents** (dans la section **Fonctionnalités**), ou choisissez **Paramètres** dans la liste des paiements récurrents. Il faut la permission **Manage Settings**.
+Dans la liste des paiements récurrents, cliquez sur **Paramètres**. Vous pouvez aussi ouvrir **Paramètres** → **Paiements récurrents**.
 
-| Réglage | Description |
+<Frame caption="Les paramètres des paiements récurrents pour les clients et les liens d'inscription.">
+  ![Paramètres des paiements récurrents avec la carte Clients (Permettre aux clients d’annuler désactivé, Avertir les clients 60 jours) et la carte Liens d’inscription (Les liens expirent après 7 jours, Fréquence de facturation Mensuel)](/images/taliup-hq/recurring-payments/settings.png)
+</Frame>
+
+| Paramètre | Description |
 |---|---|
-| **Permettre aux clients d’annuler** | Les clients peuvent annuler à partir du lien de leurs courriels. Valeur par défaut des nouveaux accords; vous pouvez encore la changer à la création. |
-| **Les liens expirent après** | Durée de validité du lien d'inscription du premier paiement, de 1 à 90 jours. Un lien expiré ne peut pas être renvoyé. |
-| **Fréquence de facturation** | Choisie d'abord sur un nouvel accord. |
-| **Avertir les clients** | Combien de jours avant l'expiration de leur carte les clients sont avertis (1 à 365). |
+| **Permettre aux clients d’annuler** | Valeur par défaut des nouveaux forfaits. Vous pouvez la changer sur chaque nouveau forfait. Désactivé par défaut. |
+| **Avertir les clients** | Combien de jours avant l'expiration d'une carte le forfait est signalé sous **À vérifier** (1 à 365, 60 par défaut). |
+| **Les liens expirent après** | Durée de validité du lien de configuration (1 à 90 jours, 7 par défaut). Un lien expiré ne peut pas être renvoyé. |
+| **Fréquence de facturation** | La fréquence choisie d'abord dans **Nouveau forfait**. |
 
-Choisissez **Enregistrer**.
+Cliquez sur **Enregistrer**.
 
 ---
 
 ## Ce que voient les clients
 
-Le client ouvre le lien sans avoir à se connecter à Taliup HQ. La page de configuration affiche le montant et le calendrier. Le client peut choisir le français, l’anglais ou l’espagnol du Mexique et doit autoriser les prélèvements. Un paiement dû à l’inscription est perçu immédiatement. Si le premier prélèvement est prévu plus tard ou qu’il y a un essai gratuit, la carte est enregistrée pour la date prévue.
+Les clients ne se connectent pas à Taliup HQ.
 
-Après l’inscription, le lien de gestion demeure valide. Le client peut y consulter ses échéances et ses paiements et sélectionner **Mettre à jour le mode de paiement**. **Annuler le paiement récurrent** apparaît si le forfait autorise l’annulation par le client.
+- **Lien de configuration** — page à usage unique pour payer aujourd'hui, ou pour enregistrer une carte si le premier prélèvement est plus tard ou si un essai est activé. La page suit la langue de l'entité. Les clients peuvent passer à l'anglais, au français ou à l'espagnol du Mexique. Ils doivent cocher **J’autorise {merchant} à débiter ma carte…**
+- **Lien de gestion** — n'expire pas. Les clients voient le calendrier, l'historique et **Mettre à jour le mode de paiement**. **Annuler le paiement récurrent** n'apparaît que si vous l'avez autorisé. Ils confirment dans une feuille, puis peuvent revenir. La page utilise le même sélecteur de langue.
 
-## Courriels et dépannage
+Partagez l'un ou l'autre lien depuis la page du forfait. Le lien de gestion figure aussi dans les courriels au client après la configuration.
 
-- **Invitation introuvable.** Vérifiez l’adresse du client et le dossier des courriels indésirables. Utilisez **Renvoyer le courriel de configuration** pour une invitation valide ou transmettez le lien directement.
-- **Paiement refusé.** HQ peut avertir le marchand et le client par courriel. Si le client doit changer de carte, transmettez le lien de gestion, puis ouvrez le forfait pour relancer le prélèvement. Un paiement approuvé, planifié ou relancé, donne lieu à un reçu lorsqu’un courriel est disponible.
-- **Configuration échouée.** Consultez l’onglet **Fermés**. Si le client souhaite toujours s’inscrire, créez un nouveau forfait et transmettez son lien de configuration.
+---
+
+## Courriels
+
+| Courriel | Moment d'envoi |
+|---|---|
+| Invitation de configuration | À la création du forfait, et quand vous cliquez sur **Renvoyer le courriel de configuration**. Elle indique si le client paie aujourd'hui ou s'il autorise seulement une carte. |
+| Reçu | Après un cycle réussi ou un prélèvement relancé |
+| Paiement refusé | Après l'échec du dernier prélèvement — envoyé à vous et au client |
+
+Les courriels sont envoyés dans la langue de l'entreprise. Pour un abonnement, ils nomment le forfait d'abonnement.
+
+Demandez au client de vérifier les indésirables si l'invitation manque. Confirmez le courriel du client sur le forfait avant de renvoyer.
+
+---
+
+## Dépannage
+
+### Paiements récurrents n'est pas dans le menu latéral
+
+Demandez à votre ISO d'activer **Recurring Payments** sur le plan de l'entité. La fonction exige **Hosted Payment Solution** et **Clients**. Il vous faut aussi la permission **View Recurring Payments**.
+
+### Vous ne pouvez pas créer de forfait
+
+Ajoutez une passerelle Elavon Converge active à au moins un emplacement. Il vous faut aussi la permission **Manage Recurring Payments**.
+
+### Le client n'a pas reçu le courriel de configuration
+
+1. Confirmez le courriel du client sur le forfait.
+2. Demandez-lui de vérifier les indésirables.
+3. Utilisez **Renvoyer le courriel de configuration** si le lien est encore valide, ou **Copier le lien de configuration** et envoyez-le vous-même.
+4. Si le lien a expiré, créez un nouveau forfait.
+
+### Le lien de configuration a expiré ou n'est plus disponible
+
+Le lien de configuration est à usage unique et expire après la période prévue. Créez un nouveau forfait pour obtenir un nouveau lien.
+
+### Le dernier prélèvement a été refusé
+
+Envoyez au client le lien de gestion pour qu'il mette à jour sa carte. Utilisez ensuite **Relancer le prélèvement** si vous devez encaisser le paiement manqué maintenant. La prochaine tentative prévue a toujours lieu, sauf si vous la sautez depuis **Relancer le prélèvement**.
+
+### Relancer le prélèvement est absent
+
+Le forfait doit être **En retard** ou en **Période de grâce**, et la configuration doit déjà avoir créé le calendrier Converge. Les forfaits en attente de configuration et les forfaits actifs n'affichent pas **Relancer le prélèvement**.
+
+### La carte a été mise à jour mais le forfait est encore en retard
+
+Mettre à jour la carte n'encaisse pas le paiement manqué. Utilisez **Relancer le prélèvement**, ou attendez le prochain prélèvement prévu.
+
+### Configuration échouée
+
+Les forfaits **Configuration échouée** se trouvent sous **Fermés**. Le client a besoin d'un nouveau forfait et d'un nouveau lien de configuration.
+
+### Le client veut un autre montant ou une autre fréquence
+
+Vous ne pouvez pas changer le calendrier après la configuration. Annulez le forfait actuel au besoin, puis créez-en un nouveau.
+
+### Le client veut arrêter la facturation
+
+Utilisez **Annuler le forfait**, ou demandez-lui de toucher **Annuler le paiement récurrent** sur la page de gestion si vous l'avez autorisé. Mettez en pause si vous voulez seulement arrêter les prélèvements temporairement.
+
+---
 
 ## Connexe
 
+- [Abonnements](/fr-CA/taliup-hq/features/memberships)
 - [Clients](/fr-CA/taliup-hq/features/clients)
 - [Paiements hébergés](/fr-CA/taliup-hq/features/hosted-payments)
 - [Emplacements](/fr-CA/taliup-hq/onboarding/locations)

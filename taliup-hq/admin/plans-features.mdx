@@ -95,6 +95,17 @@ Available features include:
 | Recurring Payments | Scheduled customer payments with a hosted checkout link. Requires Hosted Payment Solution and Clients. |
 | Table Management | Dine-in table layout and management. |
 | Quickbooks | Quickbooks integration. |
+| AI Assistant | The AI Assistant in Taliup POS and Taliup HQ. On a base plan, choose the tier the plan includes. Not offered on Add-on Plans. See [AI Assistant tier](#ai-assistant-tier). |
+
+<Note>
+  A plan can include **Web-SRM** or online payments, not both. Turning on Web-SRM turns off Virtual Terminal, Invoicing, Link To Pay, Ecommerce, Hosted Payment Solution, Recurring Payments, Memberships, Online Booking Payments and Pay by QR, and locks them. Saving a plan that has both is refused. See [Online payments and WEB-SRM](/taliup-hq/onboarding/web-srm#online-payments-and-web-srm).
+</Note>
+
+### AI Assistant tier
+
+When a base plan includes **AI Assistant**, **Included AI Assistant tier** appears in the plan details, below **Selected features**. It is required: choose one of the ISO's active tiers. Merchants on the plan get that tier without buying it. If the ISO has no active tiers, the field says **This ISO has no active AI Assistant tiers.**
+
+Add-on Plans (bundles) can't include the AI Assistant, so it is not listed on them: merchants buy a tier from the AI Assistant page. See [AI Assistant (admin)](/taliup-hq/admin/ai-assistant).
 
 ### Software subscription
 
@@ -134,6 +145,8 @@ The edit form is identical to the create form with these differences:
   Saving feature changes on an edit affects every entity currently assigned to this plan. Added features are immediately granted to all assigned entities; removed features are immediately revoked (except features the entity holds via an add-on subscription, which are left untouched).
 </Warning>
 
+When a plan's included AI Assistant tier changes, or a merchant is assigned a plan, merchants who pay for an AI Assistant add-on at the same tier or a lower one stop being charged for it. They keep the add-on until the end of the period they paid for. A merchant paying for a higher tier keeps the add-on and its price.
+
 Click **Save Changes** to apply.
 
 ---
@@ -143,6 +156,8 @@ Click **Save Changes** to apply.
 Click the **Copy icon** on any plan card to open the Copy Plan modal. Select one or more target ISOs from the hierarchical list (hold Ctrl/Cmd to multi-select) and click **Copy**.
 
 The copy is a deep clone — it duplicates the plan name, type, industries, all feature assignments, and price. If a plan with the same name already exists in the target ISO, the copy is renamed with a `(copy)` or `(copy 2)` suffix automatically.
+
+A plan saved with both Web-SRM and online payments can't be copied until you edit it and remove one of them.
 
 <Note>
   You can only copy plans to ISOs within your own descendant hierarchy. You cannot copy a plan to a parent ISO or an unrelated ISO.
