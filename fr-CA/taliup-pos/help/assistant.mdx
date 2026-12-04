@@ -43,11 +43,11 @@ Posez vos questions en français, en anglais ou en espagnol. L'assistant répond
 
 ### Après une réponse
 
-- **Questions de suivi** : jusqu'à trois questions suggérées peuvent s'afficher sous une réponse. Touchez-en une pour la poser.
+- **Questions de suivi** : jusqu'à trois questions suggérées, selon votre dernière question, peuvent s'afficher sous la dernière réponse. Touchez-en une pour la poser. Elles se masquent pendant que le clavier est ouvert et reviennent quand vous le fermez.
 - **Boutons de page** : quand la réponse porte sur un écran que vous pouvez ouvrir, un bouton l'ouvre, par exemple **Transactions**, **Lien Pour Payer**, **Analytique**, **Calendrier**, **Paramètres** ou **Paramètres de l'imprimante**. Ces boutons ne s'affichent pas en Vente ouverte seulement.
 - **Évaluer la réponse** : touchez **Utile** ou **Pas utile** (les pouces sous la réponse). **Pas utile** ouvre **Qu'est-ce qui n'allait pas?**, où vous pouvez ajouter un **Commentaire (facultatif)** et toucher **Envoyer**. Vous pouvez changer une évaluation plus tard.
 
-Pour recommencer, touchez **Nouvelle conversation** (l'icône de bulle dans la barre du haut).
+Pour recommencer, touchez **Nouvelle conversation** (l'icône plus dans la barre du haut).
 
 ## Vos conversations
 
@@ -65,10 +65,10 @@ L'écran redevient vide quand vous touchez **Nouvelle conversation**, quand vous
 Votre entreprise peut poser un nombre de questions par mois qui dépend de son niveau. La ligne sous la barre du haut affiche le niveau, les questions utilisées et la date de remise à zéro, par exemple *Plus · Questions utilisées : 42 / 500 · Renouvellement le 1 janv. 2027*.
 
 - Toute l'entreprise partage le même compteur, dans Taliup POS et dans Taliup HQ.
-- Une question compte une fois qu'elle a reçu une réponse. Une question sans réponse ne compte pas.
+- Chaque question compte une fois qu'elle a reçu une réponse, y compris les questions de suivi d'une même conversation. Une question sans réponse ne compte pas.
 - Le compteur est remis à zéro le 1er de chaque mois, dans le fuseau horaire de votre entreprise.
 
-Quand l'entreprise approche de sa limite, l'assistant affiche **Cette entreprise a presque utilisé toutes ses questions à l'assistant IA pour cette période.** À la limite, il affiche **Cette entreprise a utilisé toutes ses questions à l'assistant IA jusqu'au [date]. Un administrateur peut passer à un forfait supérieur dans Taliup HQ, sous Assistant IA.** Vous ne pouvez plus poser de question jusqu'à la remise à zéro ou jusqu'à ce qu'un administrateur choisisse un niveau supérieur. Vous pouvez toujours lire vos conversations, et le reste de Taliup POS continue de fonctionner.
+Quand l'entreprise approche de sa limite, l'assistant affiche **Questions presque épuisées ce mois-ci. Un administrateur peut en ajouter dans Taliup HQ.** À la limite, il affiche **Questions épuisées jusqu'au [date]. Un administrateur peut en ajouter dans Taliup HQ.** Vous ne pouvez plus poser de question jusqu'à la remise à zéro ou jusqu'à ce qu'un administrateur choisisse un niveau supérieur. Vous pouvez toujours lire vos conversations, et le reste de Taliup POS continue de fonctionner.
 
 ## Ce que l'assistant peut et ne peut pas faire
 
@@ -87,13 +87,13 @@ Si votre session est valide et que l'appareil est hors ligne, **Vous êtes hors 
 
 Si vous avez ouvert une session hors ligne sans session en ligne valide, ou si Taliup HQ refuse votre connexion après un changement d'employé, l'assistant affiche **Reconnectez-vous en ligne pour utiliser l'assistant.** Rétablissez la connexion Internet, puis ouvrez une nouvelle session.
 
-Si votre rôle perd **Use AI Assistant** pendant que l'assistant est ouvert, il affiche **Vous n'avez pas la permission d'utiliser l'assistant IA. Demandez l'accès à un administrateur.** Si une réponse ne peut pas être préparée, le message en indique la raison. Utilisez **Réessayer** quand l'option est offerte.
+Si votre rôle perd **Use AI Assistant** pendant que l'assistant est ouvert, il affiche **Vous n'avez pas la permission d'utiliser l'assistant IA. Demandez-la à un administrateur.** Si une réponse ne peut pas être préparée, le message en indique la raison. Utilisez **Réessayer** quand l'option est offerte.
 
 ## Confidentialité
 
-Touchez **À propos de vos conversations** (l'icône d'information dans la barre du haut) pour lire comment les conversations sont traitées. La même note s'affiche avant votre première question.
+Touchez **À propos de vos conversations** (l'icône d'information dans la barre du haut) pour lire comment les conversations sont traitées et comment les questions sont comptées.
 
-- Vos questions et un résumé limité de votre configuration sont traités par un modèle d'IA. Taliup POS indique lequel et où, selon ce que Taliup HQ lui transmet. Actuellement, il s'agit de Claude, au moyen d'Amazon Bedrock, avec un traitement au Canada. Le résumé ne contient aucun nom d'entreprise, d'emplacement, d'employé ni de client.
+- Vos questions et un résumé limité de votre configuration sont traités par un modèle d'IA au Canada et aux États-Unis. Le résumé ne contient aucun nom d'entreprise, d'emplacement, d'employé ni de client.
 - Les conversations sont conservées pendant un an. Chaque jour, Taliup HQ supprime de sa base de données active le contenu des conversations de plus de 365 jours. Les sauvegardes de la base de données peuvent encore le contenir jusqu'à leur expiration. Les statistiques d'utilisation, sans le contenu, sont conservées.
 - Vos conversations peuvent être lues par vous, par les personnes de votre entreprise qui ont la permission **Review AI Assistant** dans Taliup HQ, par Taliup et par les administrateurs de votre fournisseur (votre ISO ou partenaire).
 - Retirer une conversation la masque seulement de votre liste. Les personnes ci-dessus peuvent encore la lire jusqu'à son expiration.

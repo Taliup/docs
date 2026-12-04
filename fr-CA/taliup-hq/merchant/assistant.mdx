@@ -7,7 +7,7 @@ keywords: ["Assistant IA dans HQ", "poser une question à l'Assistant IA", "nive
 
 L'**Assistant IA** répond aux questions sur l'utilisation de Taliup HQ et de Taliup POS, par exemple « Comment rembourser une vente? » ou « Comment donner accès à Taliup HQ à quelqu'un? ». Il répond à partir de cette documentation et d'un court résumé de la configuration de votre entreprise. Il explique comment faire les choses, mais il ne peut pas faire de modifications ni prendre de paiements à votre place.
 
-Votre entreprise a besoin d'un niveau d'Assistant IA. La page **Assistant IA** affiche votre niveau, les questions du mois et vos conversations. C'est aussi là qu'un administrateur essaie, achète un niveau ou passe à un niveau supérieur.
+Votre entreprise a besoin d'un niveau d'Assistant IA. D'ici là, **Poser une question** n'est pas disponible sur la page **Assistant IA**, et la page en indique la raison. La page **Assistant IA** affiche votre niveau, les questions du mois et vos conversations. C'est aussi là qu'un administrateur essaie, achète un niveau ou passe à un niveau supérieur.
 
 ## Avant de commencer
 
@@ -77,7 +77,7 @@ L'onglet **Aperçu** affiche :
 - **D'où vient votre niveau** : chaque source, comme le niveau compris dans votre forfait, votre module, un niveau ajouté par votre fournisseur de services ou l'essai gratuit, avec ses dates. La source qui s'applique affiche **En vigueur**. Votre niveau est le plus élevé d'entre eux.
 - **Niveaux** : les niveaux et les prix offerts à votre entreprise, avec le nombre de questions par mois de chacun. Les prix sont mensuels, dans la devise de facturation de votre entreprise.
 
-Les questions sont comptées par mois civil, dans le fuseau horaire de votre entreprise, et remises à zéro le 1er. Toute l'entreprise partage le même compteur, dans Taliup HQ et dans Taliup POS. Une question compte une fois qu'elle a reçu une réponse. Près de la limite, le panneau affiche **Presque à la limite du mois**. À la limite, il affiche **Les questions du mois sont épuisées** : personne ne peut poser de question jusqu'à la remise à zéro ou jusqu'à ce qu'un administrateur passe à un niveau supérieur. Le reste de Taliup HQ et de Taliup POS continue de fonctionner. Votre fournisseur de services peut aussi ajouter des questions supplémentaires pour une période.
+Les questions sont comptées par mois civil, dans le fuseau horaire de votre entreprise, et remises à zéro le 1er. Toute l'entreprise partage le même compteur, dans Taliup HQ et dans Taliup POS. Chaque question compte une fois qu'elle a reçu une réponse, y compris les questions de suivi d'une même conversation. Une question sans réponse ne compte pas. Près de la limite, le panneau affiche **Presque à la limite du mois**. À la limite, il affiche **Les questions du mois sont épuisées** : personne ne peut poser de question jusqu'à la remise à zéro ou jusqu'à ce qu'un administrateur passe à un niveau supérieur. Le reste de Taliup HQ et de Taliup POS continue de fonctionner. Votre fournisseur de services peut aussi ajouter des questions supplémentaires pour une période.
 
 ## Commencer l'essai gratuit
 
@@ -140,7 +140,7 @@ Vous gardez le niveau jusqu'à la fin de la période payée. L'onglet **Aperçu*
 
 Choisissez **Confidentialité et conservation** dans le panneau pour lire comment les conversations sont traitées.
 
-- Vos questions et un résumé limité de votre configuration sont traités par un modèle d'IA. Le panneau indique lequel et où. Actuellement, il s'agit de Claude, au moyen d'Amazon Bedrock, avec un traitement au Canada. Le résumé ne contient aucun nom d'entreprise, d'emplacement, d'employé ni de client.
+- Vos questions et un résumé limité de votre configuration sont traités par un modèle d'IA au Canada et aux États-Unis. Le résumé ne contient aucun nom d'entreprise, d'emplacement, d'employé ni de client.
 - Les conversations sont conservées pendant un an. Chaque jour, Taliup HQ supprime de sa base de données active le contenu des conversations de plus de 365 jours. Les sauvegardes de la base de données peuvent encore le contenir jusqu'à leur expiration. Les statistiques d'utilisation, sans le contenu, sont conservées.
 - Vos conversations peuvent être lues par vous, par les personnes de votre entreprise qui ont **Review AI Assistant**, par Taliup et par les administrateurs de votre fournisseur de services (votre ISO ou partenaire).
 - Retirer une conversation la masque seulement de votre liste.
