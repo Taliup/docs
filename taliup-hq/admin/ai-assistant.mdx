@@ -72,10 +72,12 @@ Pick a **Month** and a partner. The tab shows **Questions**, **Answers**, **Coun
 
 On a merchant's management page, the **AI Assistant** tab (with the **AI Assistant** permission) shows:
 
-- **Availability**, the current tier and its **Tier sources**: **Plan**, **Add-on**, **Adjustment** or **Free trial**, with their dates.
+- **Availability**: whether the merchant's people can ask questions now. It needs the master switch on at Taliup and the merchant's partners, and a current tier that includes help questions; otherwise it says why (turned off, no tier, or a tier without questions).
+- The current tier and its **Tier sources**: **Plan**, **Add-on**, **Adjustment** or **Free trial**, with their dates. The merchant gets the highest of them.
+- **Changing the tier** shows the merchant's plan, the tier it includes and whether its add-ons are on (only then can the merchant's administrator buy a tier). To change the tier, include a tier in the plan in **Plans and features** (this applies to every merchant on the plan), move the merchant to a plan that includes one or has add-ons on (**Open the merchant's plan and features**), or add an adjustment.
 - **Questions this month** and the date the count resets.
-- **Free trial**: whether it is offered, running or used. **Free trial offer** offers or withholds the trial for this merchant only, or follows its partner's setting.
-- **Adjustments**: **Add adjustment** gives the merchant a **Tier** or **Extra questions** for a period, from **Starts** to **Ends** (or **No end date**). A **Reason** is required and kept in the change log. **End now** stops an adjustment right away.
+- **Free trial**: whether it is offered, running or used. **Free trial offer** offers or withholds the trial for this merchant only, or follows its partner's setting (**Partner's setting**, with the value it gives; it comes from the partner, its parent partners, Taliup or the built-in default, in that order).
+- **Adjustments**: **Add adjustment** gives the merchant a **Tier** or **Extra questions** for a period, from **Starts** to **Ends** (or **No end date**). A **Reason** is required and kept in the change log. **End now** stops an adjustment right away. While in force, a tier adjustment gives the merchant at least that tier, and extra questions are added to its allowance every month. An adjustment doesn't renew after its end date, and it isn't billed.
 
 Merchants see an adjustment as a tier *added by your service provider*.
 

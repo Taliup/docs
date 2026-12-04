@@ -72,10 +72,12 @@ Choisissez un **Mois** et un partenaire. L'onglet affiche **Questions**, **Répo
 
 Dans la page de gestion d'un marchand, l'onglet **Assistant IA** (avec la permission **AI Assistant**) affiche :
 
-- La **Disponibilité**, le niveau actuel et ses **Sources du niveau** : **Forfait**, **Module**, **Ajustement** ou **Essai gratuit**, avec leurs dates.
+- La **Disponibilité** : si les personnes du marchand peuvent poser des questions maintenant. Il faut l'interrupteur général activé chez Taliup et chez les partenaires du marchand, et un niveau actuel qui comprend les questions d'aide; sinon, la raison est indiquée (désactivé, aucun niveau ou niveau sans questions).
+- Le niveau actuel et ses **Sources du niveau** : **Forfait**, **Module**, **Ajustement** ou **Essai gratuit**, avec leurs dates. Le marchand obtient le plus élevé.
+- **Changer de niveau** affiche le forfait du marchand, le niveau qu'il inclut et si ses modules sont activés (c'est seulement alors que l'administrateur du marchand peut acheter un niveau). Pour changer le niveau, incluez un niveau dans le forfait dans **Forfaits et fonctionnalités** (cela s'applique à tous les marchands du forfait), passez le marchand à un forfait qui en inclut un ou dont les modules sont activés (**Ouvrir le forfait et les fonctionnalités du commerçant**), ou ajoutez un ajustement.
 - Les **Questions ce mois-ci** et la date de remise à zéro.
-- L'**Essai gratuit** : s'il est offert, en cours ou utilisé. **Offre d'essai gratuit** offre ou retient l'essai pour ce marchand seulement, ou suit le paramètre de son partenaire.
-- Les **Ajustements** : **Ajouter un ajustement** donne au marchand un **Niveau** ou des **Questions supplémentaires** pour une période, du **Début** à la **Fin** (ou **Sans date de fin**). Une **Raison** est obligatoire et conservée dans le journal des modifications. **Terminer maintenant** arrête un ajustement immédiatement.
+- L'**Essai gratuit** : s'il est offert, en cours ou utilisé. **Offre d'essai gratuit** offre ou retient l'essai pour ce marchand seulement, ou suit le paramètre de son partenaire (**Paramètre du partenaire**, avec la valeur qui en résulte; elle vient du partenaire, de ses partenaires parents, de Taliup ou de la valeur par défaut intégrée, dans cet ordre).
+- Les **Ajustements** : **Ajouter un ajustement** donne au marchand un **Niveau** ou des **Questions supplémentaires** pour une période, du **Début** à la **Fin** (ou **Sans date de fin**). Une **Raison** est obligatoire et conservée dans le journal des modifications. **Terminer maintenant** arrête un ajustement immédiatement. Tant qu'il est en vigueur, un ajustement de niveau donne au marchand au moins ce niveau, et les questions supplémentaires s'ajoutent à son allocation chaque mois. Un ajustement ne se renouvelle pas après sa date de fin et n'est pas facturé.
 
 Les marchands voient un ajustement comme un niveau *ajouté par votre fournisseur de services*.
 
