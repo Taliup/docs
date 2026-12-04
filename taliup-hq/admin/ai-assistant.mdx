@@ -15,7 +15,7 @@ The **AI Assistant** page in the HQ admin area sets how the AI Assistant works f
 
 ## Scope and inheritance
 
-**Settings** and **Tiers** apply to a scope that you pick at the top of the page under **Scope**: **Taliup** or a partner. Values inherit from Taliup to a parent partner to its partners. Each setting shows where its value comes from, for example *On, from Taliup*. **Use inherited** (or **Use default** at the Taliup scope) removes the value set here once you save.
+**Settings** and **Tiers** apply to a scope that you pick at the top of the page under **Scope**: **Taliup** or a partner. Values inherit from Taliup to a parent partner to its partners. A setting whose value comes from a parent scope shows where, for example *On, from Taliup*; one that uses the built-in default shows nothing extra. **Use inherited** (or **Use default** at the Taliup scope) removes the value set here once you save.
 
 When you save, you can give a **Reason**. It is kept in the change log. Leaving with unsaved changes asks **Discard unsaved changes?**.
 
@@ -50,9 +50,9 @@ Out of the box, the free trial is not offered and, once offered, lasts 15 days o
 
 Every tier includes help questions, the assistant's only capability today. The built-in tiers are **Basic** (100 questions a month), **Plus** (500) and **Pro** (1,500), with monthly add-on prices in the merchant's billing currency.
 
-- A partner uses the tiers it inherits until you select **Customize for this scope**. **Restore inheritance** removes the scope's own tiers.
+- A partner uses the tiers it inherits until you select **Customize for this scope**, which copies them into the scope. **Restore inheritance** switches the scope's own tiers off so it uses the inherited ones again. At the Taliup scope, which inherits nothing, the same action is **Reset to defaults** and brings back the built-in tiers.
 - **Add tier** and **Edit** set the **Name**, **Key** (lowercase letters, numbers and underscores; it can't be changed later), **Rank** (higher ranks are better tiers), **Monthly add-on price** and what the tier **Includes**.
-- **Deactivate** stops merchants from choosing a tier. Plans, add-ons, adjustments and trials that already use it keep it.
+- **Deactivate** stops merchants from choosing a tier. Plans, add-ons, adjustments and trials that already use it keep it. **Inactive tiers** lists deactivated tiers with all their details, and **Reactivate** offers one again, provided no active tier has its rank. A partner that inherits its tiers sees the inactive tiers of the scope it inherits from.
 - Price changes apply to new purchases.
 
 ## Usage and cost
@@ -62,7 +62,7 @@ Pick a **Month** and a partner. The tab shows **Questions**, **Answers**, **Coun
 ## Conversations and feedback
 
 - **Conversations** lists merchants' conversations, removed ones included. Filter by **Merchant ID**, entry point and date. A conversation opens read-only; ratings and comments aren't shown there.
-- **Feedback** shows **Answers**, **Rated answers** and the **Helpful share** for a period, **By month, entry point and language**, and the **Comments** left with unhelpful answers. **Open conversation** opens the conversation of a comment.
+- **Feedback** shows **Answers**, **Rated answers** (with the share of answers rated), and **Helpful** and **Not helpful** answers (each with its share of rated answers) for a period, **By month, entry point and language**, and the **Comments** left with unhelpful answers. **Open conversation** opens the conversation of a comment.
 
 ## Changes
 

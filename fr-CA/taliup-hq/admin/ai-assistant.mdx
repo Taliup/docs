@@ -15,7 +15,7 @@ La page **Assistant IA** de la zone d'administration de HQ détermine le fonctio
 
 ## Portée et héritage
 
-Les onglets **Paramètres** et **Niveaux** s'appliquent à une portée que vous choisissez en haut de la page, sous **Portée** : **Taliup** ou un partenaire. Les valeurs sont héritées de Taliup, puis du partenaire parent, puis de ses partenaires. Chaque paramètre indique d'où vient sa valeur, par exemple *Activé, de Taliup*. **Utiliser la valeur héritée** (ou **Utiliser la valeur par défaut** à la portée Taliup) retire la valeur définie ici une fois enregistré.
+Les onglets **Paramètres** et **Niveaux** s'appliquent à une portée que vous choisissez en haut de la page, sous **Portée** : **Taliup** ou un partenaire. Les valeurs sont héritées de Taliup, puis du partenaire parent, puis de ses partenaires. Un paramètre dont la valeur vient d'une portée parente indique laquelle, par exemple *Activé, de Taliup*; un paramètre qui utilise la valeur par défaut intégrée n'affiche rien de plus. **Utiliser la valeur héritée** (ou **Utiliser la valeur par défaut** à la portée Taliup) retire la valeur définie ici une fois enregistré.
 
 À l'enregistrement, vous pouvez donner une **Raison**. Elle est conservée dans le journal des modifications. Quitter avec des modifications non enregistrées demande **Abandonner les modifications non enregistrées?**.
 
@@ -50,9 +50,9 @@ Par défaut, l'essai gratuit n'est pas offert et, une fois offert, dure 15 jours
 
 Chaque niveau comprend les questions d'aide, la seule capacité de l'assistant pour le moment. Les niveaux intégrés sont **Basic** (100 questions par mois), **Plus** (500) et **Pro** (1 500), avec un prix mensuel de module dans la devise de facturation du marchand.
 
-- Un partenaire utilise les niveaux dont il hérite jusqu'à ce que vous choisissiez **Personnaliser pour cette portée**. **Rétablir l'héritage** supprime les niveaux propres à la portée.
+- Un partenaire utilise les niveaux dont il hérite jusqu'à ce que vous choisissiez **Personnaliser pour cette portée**, qui les copie dans la portée. **Rétablir l'héritage** désactive les niveaux propres à la portée pour qu'elle utilise de nouveau les niveaux hérités. À la portée Taliup, qui n'hérite de rien, la même action s'appelle **Rétablir les niveaux par défaut** et ramène les niveaux intégrés.
 - **Ajouter un niveau** et **Modifier** règlent le **Nom**, la **Clé** (lettres minuscules, chiffres et traits de soulignement; elle ne peut pas être changée plus tard), le **Rang** (un rang plus élevé est un meilleur niveau), le **Prix mensuel du module** et ce que le niveau **Comprend**.
-- **Désactiver** empêche les marchands de choisir un niveau. Les forfaits, modules, ajustements et essais qui l'utilisent déjà le gardent.
+- **Désactiver** empêche les marchands de choisir un niveau. Les forfaits, modules, ajustements et essais qui l'utilisent déjà le gardent. **Niveaux inactifs** liste les niveaux désactivés avec tous leurs détails, et **Réactiver** offre de nouveau un niveau, pourvu qu'aucun niveau actif n'ait son rang. Un partenaire qui hérite de ses niveaux voit les niveaux inactifs de la portée dont il hérite.
 - Les changements de prix s'appliquent aux nouveaux achats.
 
 ## Utilisation et coûts
@@ -62,7 +62,7 @@ Choisissez un **Mois** et un partenaire. L'onglet affiche **Questions**, **Répo
 ## Conversations et commentaires
 
 - **Conversations** liste les conversations des marchands, y compris celles qui ont été retirées. Filtrez par **No du commerçant**, point d'entrée et date. Une conversation s'ouvre en lecture seule; les évaluations et les commentaires n'y sont pas affichés.
-- **Commentaires** affiche **Réponses**, **Réponses évaluées** et la **Part jugée utile** pour une période, **Par mois, point d'entrée et langue**, ainsi que les **Commentaires** laissés avec les réponses jugées pas utiles. **Ouvrir la conversation** ouvre la conversation d'un commentaire.
+- **Commentaires** affiche **Réponses**, **Réponses évaluées** (avec la part des réponses évaluées), ainsi que les réponses **Jugées utiles** et **Jugées pas utiles** (chacune avec sa part des réponses évaluées) pour une période, **Par mois, point d'entrée et langue**, ainsi que les **Commentaires** laissés avec les réponses jugées pas utiles. **Ouvrir la conversation** ouvre la conversation d'un commentaire.
 
 ## Modifications
 
