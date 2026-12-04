@@ -91,7 +91,7 @@ Counts: covered 95, partial 1, missing 0, deferred-unreleased 0, total 96 (2026-
 | HQ customers | Gift cards | HQ | 2026-11 release | taliup-hq/features/gift-cards | covered | code-checked |
 | HQ customers | Memberships, Packages | HQ | 2026-11-late release | taliup-hq/features/memberships, taliup-hq/features/packages | covered | code-checked |
 | HQ marketing | Campaigns, reviews, referrals | HQ | HQ feature/ai-assistant | taliup-hq/features/{marketing,reviews,referrals} | covered | code-checked |
-| HQ appointments | Calendar in HQ | HQ | HQ feature/ai-assistant (mixed with unreleased cancel/no-show/deposit UI) | taliup-hq/features/calendar | covered | code-checked |
+| HQ appointments | Calendar in HQ, with cancel/no-show settlement and deposit links | HQ | 2026-11-late release | taliup-hq/features/calendar | covered | code-checked |
 | HQ appointments | Waitlist, forms, inbox, online booking settings | HQ | HQ feature/ai-assistant | taliup-hq/features/{waitlist,forms,calendar-settings,online-booking}, taliup-hq/merchant/appointments/inbox | covered | code-checked |
 | HQ team | Employees and POS roles, linked HQ accounts | HQ | HQ feature/ai-assistant | taliup-hq/features/employees | covered | code-checked, employee list and add form checked in local HQ |
 | HQ team | Timesheets | HQ | HQ feature/ai-assistant | taliup-hq/features/timesheets | covered | code-checked |
@@ -154,17 +154,15 @@ Counts: covered 95, partial 1, missing 0, deferred-unreleased 0, total 96 (2026-
 
 All released workflows in this list now have a page. Still open:
 1. Confirm the remaining UI workflows on the corresponding devices and live HQ screens.
-2. Deferred-unreleased rows (appointment cancel/no-show/deposits/payment links, Packages, Memberships, Pay by QR) get pages
-   with their release; the HQ calendar page must then gain the payment parts it leaves out today.
-3. HQ pages describe the redesigned HQ on feature/ai-assistant and must go live with that HQ release.
+2. HQ pages describe the redesigned HQ on feature/ai-assistant and must go live with that HQ release.
 
 ## Storage and privacy before launch
 
-HQ stores employee conversations in its existing database. The `intelligence_conversations` table records ownership, and `intelligence_runs` holds each question, answer and its limited context. After 90 days a turn drops out of model history. The next successful daily `intelligence:prune` scrubs its content and employee and terminal references. Usage and cost metrics remain.
+HQ stores conversations in its existing database, from employees on Taliup POS and from HQ accounts in Taliup HQ, and keeps the two identities' histories apart. The `intelligence_conversations` table records ownership (employee or HQ account), and `intelligence_runs` holds each question, answer, suggestions, page buttons, rating comment and its limited context. A turn's content is readable for 365 days: at the cutoff it drops out of lists, transcripts, review and model history, and the next successful daily `intelligence:prune` scrubs its content and its employee, HQ account, operator and terminal references. Usage and cost metrics remain. Removing a conversation only hides it from its owner's list; merchant reviewers with **Review AI Assistant** and authorized Taliup and ISO administrators can read it until it expires.
 
 The default HQ log stack sends diagnostics to daily Laravel files under `storage/logs`, the host's syslog and Flare. The daily file channel keeps 14 days. Assistant exception handling and telemetry filters keep conversation text out of these destinations and Nightwatch. Verify the effective destinations, forwarding, retention and filters in the deployed environment.
 
-Before publishing the final employee notice, confirm the production database and replica regions, where backups and copies are held, and when they expire. The 90-day live cleanup does not remove a message from an earlier backup. The production infrastructure settings establish the maximum additional time a backed-up message can remain.
+Before publishing the final employee notice, confirm the production database and replica regions, where backups and copies are held, and when they expire. The 365-day live cleanup does not remove a message from an earlier backup. The production infrastructure settings establish the maximum additional time a backed-up message can remain.
 
 On 2026-11-18 the configured Haiku 5.5 input, output, five-minute cache write and cache read prices matched the published short- and long-context geographic inference rates for Canada (Central) and Canada West (Calgary). [AWS Bedrock pricing](https://aws.amazon.com/bedrock/pricing/)
 
