@@ -174,9 +174,10 @@ live in one place.
   conversations, even when the employee is linked to the account. A linked account only makes guidance more
   accurate; it never widens what the asker sees. The assistant answers for the product in use and says where
   tasks of the other product are done.
-- Privacy wording: the app and Taliup HQ show the processing statement HQ sends; write "processed by an AI model in
-  Canada and the United States" and don't name the model or its provider. Conversations are kept one year (content
-  older than 365 days is deleted daily from the live database; backups may keep it until they expire). They can
+- Privacy wording: the app and Taliup HQ show the processing statement HQ sends. Describe the current model's
+  processing location (currently Canada) separately from possible future locations. Do not name the model or provider.
+  Conversations are kept for one year. Content expires at 365 days and is deleted from the live database by the daily
+  prune. Backups may keep it until they expire. Conversations can
   be read by the person, people at the business with **Review AI Assistant**, Taliup and the partner's
   administrators. Removing a conversation only hides it from the person's list.
 - Tier names, allowances and prices can be changed by Taliup and partners. On merchant pages, refer to "the tiers
