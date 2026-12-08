@@ -24,7 +24,7 @@ Counts: covered 95, partial 1, missing 0, deferred-unreleased 0, total 96 (2026-
 | Getting started | Working offline | App | app main | taliup-pos/offline | covered | code-checked |
 | Getting started | Permissions reference | App | app main | taliup-pos/permissions | covered | code-checked |
 | Help | Support contacts, troubleshooting | App | n/a | taliup-pos/help/support, taliup-pos/help/troubleshooting | covered | code-checked |
-| Help | AI assistant: ask, history, remove, rate, suggestions, page buttons, monthly allowance, privacy (Phase 2) | App | app main, release not yet known | taliup-pos/help/assistant | covered | code-checked against the App strings and screens; Phase 1 A920Pro walkthroughs below |
+| Help | AI assistant: ask, history, remove, rate, suggestions, page buttons, monthly allowance, privacy (Phase 2) | App | App feature/ai-assistant, release not yet known | taliup-pos/help/assistant | covered | code-checked against the App strings and screens; Phase 1 A920Pro walkthroughs below |
 | Register | Open Sale (custom amount) | App | app main | taliup-pos/register/open-sale | covered | code-checked |
 | Register | Add items, scan, weighable items | App | app main | taliup-pos/register/add-items, taliup-pos/register/scale-barcodes | covered | code-checked |
 | Register | Cart: items, guests, save, attach client | App | app main | taliup-pos/register/cart | covered | code-checked |
