@@ -4,7 +4,7 @@ sidebarTitle: "Webhooks"
 description: "Taliup sends a signed POST request to your webhook URL after every payment is captured. Learn how to verify signatures and safely process payment events."
 ---
 
-Webhooks are how Taliup notifies your server when a payment outcome is available. After a payment is captured — whether approved or declined — Taliup sends an HTTP `POST` request to the `webhook_url` you provided when creating the checkout session. The request body contains a JSON payload describing the event, and the `X-Taliup-Signature` header lets you verify that the request genuinely came from Taliup.
+Webhooks are how Taliup notifies your server when a payment outcome is available. After a payment is captured, Taliup sends an HTTP `POST` request to the `webhook_url` you provided when creating the checkout session. The request body contains a JSON payload describing the event, and the `X-Taliup-Signature` header lets you verify that the request genuinely came from Taliup.
 
 ## Webhook payload
 
@@ -12,30 +12,34 @@ Every webhook Taliup sends has the following JSON structure:
 
 ```json
 {
+    "id":                 "evt_3f0c2a6e-8a1b-4d7e-9c55-2b1f0e7d9a10",
     "event":              "payment.captured",
     "merchant_site_id":   "your_merchant_site_id",
     "transaction_id":     "abc123",
     "amount":             "49.99",
     "currency":           "CAD",
-    "status":             "approved",
+    "status":             "CAPTURED",
     "card_type":          "VISA",
     "card_number_masked": "41**********1111",
     "reference":          "ORDER-10029",
+    "token":              "the session token from createCheckoutUrl()",
     "timestamp":          "2026-05-14T18:00:00+00:00"
 }
 ```
 
 | Field | Type | Description |
 |---|---|---|
-| `event` | string | The event type. Currently always `payment.captured`. |
+| `id` | string | Unique event ID, also sent in the `X-Taliup-Event-Id` header. It stays the same when Taliup retries the event, so use it to skip duplicate deliveries. |
+| `event` | string | The event type. For one-off checkouts this is always `payment.captured`: the payment was approved and captured. |
 | `merchant_site_id` | string | Your Merchant Site ID, for confirming the event targets your account. |
 | `transaction_id` | string | Taliup's unique identifier for this transaction. |
 | `amount` | string | The transaction amount as a decimal string (e.g. `"49.99"`). |
 | `currency` | string | The currency code (`CAD` or `USD`). |
-| `status` | string | Payment outcome — see [Status values](#status-values) below. |
+| `status` | string | The transaction's status in Taliup. Always `CAPTURED` for `payment.captured`. |
 | `card_type` | string | Card network (e.g. `VISA`, `MASTERCARD`). |
 | `card_number_masked` | string | Masked card number for display purposes. |
 | `reference` | string | The `reference` value you passed when creating the checkout session. |
+| `token` | string | The session `token` returned by `createCheckoutUrl()`, for matching the event to the checkout session you created. |
 | `timestamp` | string | ISO 8601 timestamp of when the event was created. |
 
 ## Signature verification
@@ -133,14 +137,14 @@ try {
 }
 
 // Step 2: Handle the event
+$eventId       = $event['id'];                 // Same on every retry of this event
 $reference     = $event['reference'];          // Your order ID
-$status        = $event['status'];             // 'approved', 'declined', etc.
 $transactionId = $event['transaction_id'];     // Taliup's transaction ID
 $amount        = $event['amount'];             // e.g. '49.99'
 $currency      = $event['currency'];           // 'CAD' or 'USD'
 
-if ($status === 'approved') {
-    // Mark the order as paid in your database
+if ($event['event'] === 'payment.captured') {
+    // Mark the order as paid in your database (skip it if $eventId was already handled)
     // fulfillOrder($reference, $transactionId);
 }
 
@@ -150,22 +154,19 @@ echo json_encode(['received' => true]);
 ```
 
 <Note>
-  Respond with HTTP `200` as quickly as possible. If your webhook endpoint takes too long to respond, Taliup may retry the delivery. Perform any heavy processing (e.g. sending a confirmation email) asynchronously after acknowledging the webhook.
+  Respond with HTTP `2xx` as quickly as possible. If your endpoint times out or answers with any other status, Taliup retries the delivery. Perform any heavy processing (e.g. sending a confirmation email) asynchronously after acknowledging the webhook.
 </Note>
 
-## Status values
+## Retries
 
-The `status` field in the webhook payload indicates the payment outcome:
+If your endpoint does not answer with a `2xx` status within 10 seconds, Taliup retries the same event up to five more times: after about 30 seconds, 2 minutes, 10 minutes, 30 minutes and 1 hour. Every retry carries the same `id` and the same signed body.
 
-| Status | Description |
-|---|---|
-| `approved` | The payment was authorized and captured successfully. Fulfil the order. |
-| `declined` | The payment was declined by the card issuer. Do not fulfil the order. |
+Declined payments do not send a webhook: the customer stays on the checkout page to try again, or is sent to your `cancel_url`. To check a session that never sent a webhook, call `verifyTransaction()` with its `token`.
 
 ## Idempotency
 
-Taliup may deliver the same webhook more than once in rare retry scenarios. Use the `transaction_id` field as an idempotency key — check whether you have already processed a transaction with that ID before taking action, and skip duplicate deliveries.
+Taliup may deliver the same webhook more than once. Use the `id` field (or the `X-Taliup-Event-Id` header) as an idempotency key — check whether you have already processed an event with that ID before taking action, and skip duplicate deliveries.
 
 <Tip>
-  Store the `transaction_id` in your database when you fulfil an order. Before processing any webhook, query for an existing record with that `transaction_id` and skip the event if one is found.
+  Store the event `id` and the `transaction_id` in your database when you fulfil an order. Before processing any webhook, query for an existing record with that `id` and skip the event if one is found.
 </Tip>
