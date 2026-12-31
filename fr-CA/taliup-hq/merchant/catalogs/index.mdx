@@ -26,14 +26,14 @@ Connectez-vous à Taliup HQ comme le marchand, ou ouvrez le marchand depuis **En
 
 ## Comment un catalogue est bâti
 
-Un catalogue est un contenant. Les catégories s'y trouvent et contiennent les articles, et un même article peut apparaître dans plus d'une catégorie.
+Un catalogue est un contenant. Les catégories s'y trouvent et contiennent les articles, et un même article peut apparaître dans plus d'une catégorie. Une catégorie peut aussi contenir des [sous-catégories](#sous-catégories).
 
 <Steps>
   <Step title="Créez le catalogue">
     Depuis **Catalogs**, cliquez sur **Create Catalog** et donnez-lui un nom.
   </Step>
   <Step title="Ajoutez des catégories">
-    Ouvrez le catalogue et créez les sections que les clients verront. Glissez-les avec **Sort Categories** pour établir l'ordre.
+    Ouvrez le catalogue et créez les sections que les clients verront. Cliquez sur **Réordonner** pour les glisser dans l'ordre voulu.
   </Step>
   <Step title="Ajoutez des articles">
     Ajoutez de nouveaux articles ou rattachez des articles existants à chaque catégorie.
@@ -46,6 +46,33 @@ Un catalogue est un contenant. Les catégories s'y trouvent et contiennent les a
   </Step>
 </Steps>
 
+## Sous-catégories
+
+Divisez une grande catégorie en catégories plus petites, par exemple **Boissons** en **Chaudes** et **Froides**. Un catalogue peut avoir jusqu'à trois niveaux : une catégorie, ses sous-catégories, et leurs sous-catégories. Les articles peuvent aller dans une catégorie de n'importe quel niveau.
+
+| Pour | Faites ceci |
+|---|---|
+| Ajouter une sous-catégorie | Ouvrez la catégorie. Dans la carte **Sous-catégories**, cliquez sur **Nouvelle sous-catégorie**, saisissez un nom, puis cliquez sur **Créer la sous-catégorie**. Le bouton est masqué sur une catégorie de troisième niveau. |
+| Déplacer une catégorie | Ouvrez-la, choisissez une **Catégorie parente**, puis cliquez sur **Enregistrer**. Ses sous-catégories la suivent. Choisissez **Aucune (premier niveau)** pour la sortir de sa catégorie parente. |
+| Réordonner les sous-catégories | Ouvrez la catégorie parente et cliquez sur **Réordonner** dans la carte **Sous-catégories**. Chaque niveau a son propre ordre. |
+| Trouver une sous-catégorie | La page du catalogue liste seulement les catégories de premier niveau. Sa recherche de catégories, affichée dès que le catalogue compte plus de 12 catégories, couvre tous les niveaux. |
+
+**Catégorie parente** liste seulement les endroits où la catégorie peut aller. Une catégorie ne peut pas aller sous elle-même ni sous ses propres sous-catégories, ni à un endroit qui ferait dépasser trois niveaux au catalogue.
+
+Une catégorie affiche seulement ses propres articles. Les articles d'une sous-catégorie n'apparaissent pas aussi dans sa catégorie parente.
+
+### Rabais et frais
+
+Un rabais ou des frais au niveau de l'article sur une catégorie s'appliquent aussi aux articles de ses sous-catégories, à tous les niveaux. Sur la page d'une sous-catégorie, **Appliqué ici** liste ceux qui viennent des catégories au-dessus.
+
+<Warning>
+  Les rabais s'additionnent. Si une catégorie et sa sous-catégorie ont chacune un rabais, les articles de la sous-catégorie reçoivent les deux. Les frais fonctionnent de la même façon. Vérifiez les deux avant de déplacer une catégorie sous une autre.
+</Warning>
+
+### Supprimer une catégorie qui a des sous-catégories
+
+Ses sous-catégories ne sont pas supprimées. Elles montent d'un niveau, avec leurs articles. Les articles propres à la catégorie supprimée en sont retirés mais restent dans la liste de produits, et ses rabais sont supprimés.
+
 ## Vue caisse
 
 Ouvrez un catalogue et passez **View** de **HQ view** à **POS view** pour voir le catalogue tel qu'il s'affiche sur une caisse, et l'organiser à cet endroit.
@@ -57,10 +84,16 @@ Ouvrez un catalogue et passez **View** de **HQ view** à **POS view** pour voir 
 | **Try it** | Touchez les tuiles pour composer une commande comme le ferait le personnel. Rien n'est enregistré ni facturé. La taxe vient des taxes de chaque produit, et les rabais et les frais ne sont pas inclus. Enregistrez d'abord vos modifications pour l'utiliser. |
 | **Display size** | Affiche l'appareil plus grand ou plus petit. **Default size** le remet à sa taille. |
 
+Un onglet avec une flèche a des sous-catégories. Cliquez dessus pour les ouvrir, et utilisez la flèche de retour pour monter d'un niveau. À l'intérieur d'une catégorie, **Sous-catégorie** en ajoute une à la fin de la rangée. Pour ajouter la première, ouvrez la catégorie et cliquez sur **Nouvelle sous-catégorie**.
+
 La disposition s'enregistre d'un coup avec **Save**. Quitter sans enregistrer l'annule, et le panneau de produit demande d'enregistrer d'abord, car il enregistre immédiatement. Retirer une catégorie, ou un produit d'un onglet, demande la permission **Delete Catalogs**.
 
 <Note>
   Un terminal transmet sa taille d'écran et son modèle quand il se connecte avec cette version de Taliup POS. Une caisse déjà ouverte affiche la nouvelle disposition une fois que le personnel tire vers le bas sur ses articles, ou à la prochaine ouverture de Caisse.
+</Note>
+
+<Note>
+  Les caisses sur une ancienne version de Taliup POS affichent toutes les catégories, sous-catégories comprises, comme onglets sur une seule rangée. Mettez l'application à jour pour parcourir par niveau.
 </Note>
 
 ## Ordre des articles dans une catégorie

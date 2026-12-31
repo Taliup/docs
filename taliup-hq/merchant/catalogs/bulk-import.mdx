@@ -60,7 +60,7 @@ In the side menu, open **Catalog** → **Products**, then click **Import**. If t
 | **Product Description** | |
 | **Type** | `Product` or `Service`. Defaults to Product |
 | **Catalog** | Created if it does not exist yet |
-| **Category** | Separate several with commas to put one item in more than one category |
+| **Category** | Separate several with commas to put one item in more than one category. For a subcategory, write its [path](#subcategories), such as `Drinks > Hot` |
 | **Tag** | A tag name, or an ID from the Tags sheet |
 | **Attribute** | Repeated column. Each must already exist, or be defined on the Attributes sheet |
 | **Tax** | Repeated column. Must match an existing tax by name |
@@ -72,6 +72,20 @@ In the side menu, open **Catalog** → **Products**, then click **Import**. If t
 <Note>
   An **Image** must be a public `https` address. The picture is downloaded and re-hosted by Taliup, stored no wider than 1,200 pixels, and fetched in the background after the import finishes — so give it a minute before checking the product. An address that cannot be used is skipped and the product still imports.
 </Note>
+
+#### Subcategories
+
+To put an item in a [subcategory](/taliup-hq/merchant/catalogs/index#subcategories), write the categories above it too, separated by `>`:
+
+| Category cell | Where the item goes |
+|---|---|
+| `Drinks` | **Drinks** |
+| `Drinks > Hot > Coffee` | **Coffee**, inside **Hot**, inside **Drinks** |
+| `Drinks > Hot, Specials` | **Hot** inside **Drinks**, and **Specials** |
+
+- The item goes only in the last category of the path. Any level that doesn't exist yet is created.
+- A name on its own matches a category of that name at any level, a top-level one first. If there is none, it is created at the top level. Write the full path when two subcategories share a name.
+- A path can have up to three levels.
 
 ### Attributes sheet
 
@@ -104,7 +118,7 @@ This is the way to add photos to a catalog you already built: export, paste imag
 
 ## Export the catalog
 
-From the products list, click **Export**. The spreadsheet is prepared in the background, and you get a notification when it is ready to download. You can leave the page in the meantime.
+From the products list, click **Export**. The spreadsheet is prepared in the background, and you get a notification when it is ready to download. You can leave the page in the meantime. Subcategories are written as paths, so you can import the file again as is.
 
 To export option groups and their values, open **Catalog** → **Attributes** and click **Export**. Tick the attributes you want, or **Select all**, then click **Download CSV**. The file is ready to fill in and use with the product import.
 
@@ -118,6 +132,7 @@ The whole upload is applied together or not at all, so a failure leaves the cata
 | Tag not found | The **Tag** column names a tag that does not exist |
 | Product not found | A **Product ID** does not belong to this merchant |
 | A unit is required | **Weighable** is `Yes` but **Unit** is empty |
+| A catalog can have up to 3 levels of categories | A **Category** path is too deep. The message ends with the path |
 
 Fix the spreadsheet and upload again.
 

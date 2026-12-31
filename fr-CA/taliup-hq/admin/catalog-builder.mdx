@@ -148,6 +148,15 @@ Cliquez sur un article pour ouvrir son éditeur. Vous pouvez changer le nom, la 
 
 Glissez la poignée d'une catégorie pour réordonner les sections. Glissez un article d'une catégorie à l'autre pour le déplacer. L'ordre que vous établissez est celui que voit le marchand.
 
+### Imbriquer des catégories
+
+Une ébauche peut contenir des [sous-catégories](/fr-CA/taliup-hq/merchant/catalogs/index#sous-catégories), jusqu'à trois niveaux en tout. Elles sont en retrait sous leur catégorie parente. Dans un chiffrier, elles viennent d'un chemin dans la colonne **Category**, par exemple `Boissons > Chaudes`.
+
+- Pour déplacer une catégorie réglée à **Create new**, choisissez une autre **Catégorie parente** sur sa ligne, ou **Premier niveau**. La liste offre seulement les endroits qui respectent les trois niveaux.
+- Une catégorie réglée à **Link existing** ou **Update existing** reste où elle se trouve déjà dans le catalogue du marchand. Si c'est à l'intérieur d'une autre catégorie, la ligne l'indique, par exemple **Dans Boissons**.
+- Si vous ignorez ou retirez une catégorie, ses sous-catégories montent d'un niveau.
+- Glisser change seulement l'ordre. Une sous-catégorie reste toujours sous sa catégorie parente.
+
 #### Photos des articles
 
 Collez une adresse web dans **Image** et Taliup télécharge la photo et la stocke sur son propre stockage — le catalogue du marchand ne pointe jamais vers le site de quelqu'un d'autre, et n'est donc pas touché si celui-ci disparaît. Les photos sont stockées à 1 200 pixels de large au maximum.
@@ -167,7 +176,7 @@ La bannière du haut compte deux types de problème.
 | **Erreurs** | Bloquent la publication. Une ligne en erreur affiche une pastille rouge — survolez-la pour voir pourquoi. |
 | **Avertissements** | Ne bloquent pas. Ils signalent des points à vérifier, comme un doublon possible ou un article qui générerait un très grand nombre de combinaisons d'inventaire. |
 
-Les erreurs fréquentes sont un prix manquant sur un article qui n'est pas à prix personnalisé, un attribut sans valeur, et une ligne réglée à **Link existing** sans enregistrement choisi.
+Les erreurs fréquentes sont un prix manquant sur un article qui n'est pas à prix personnalisé, un attribut sans valeur, une ligne réglée à **Link existing** sans enregistrement choisi, et une catégorie imbriquée à plus de trois niveaux.
 
 #### Articles sans prix
 
