@@ -60,7 +60,7 @@ Dans le menu latéral, ouvrez **Catalogue** → **Produits**, puis cliquez sur *
 | **Product Description** | |
 | **Type** | `Product` ou `Service`. Product par défaut |
 | **Catalog** | Créé s'il n'existe pas encore |
-| **Category** | Séparez-en plusieurs par des virgules pour placer un article dans plus d'une catégorie |
+| **Category** | Séparez-en plusieurs par des virgules pour placer un article dans plus d'une catégorie. Pour une sous-catégorie, écrivez son [chemin](#sous-catégories), par exemple `Boissons > Chaudes` |
 | **Tag** | Un nom d'étiquette, ou un identifiant de la feuille Tags |
 | **Attribute** | Colonne répétée. Chaque valeur doit déjà exister, ou être définie sur la feuille Attributes |
 | **Tax** | Colonne répétée. Doit correspondre à une taxe existante par son nom |
@@ -72,6 +72,20 @@ Dans le menu latéral, ouvrez **Catalogue** → **Produits**, puis cliquez sur *
 <Note>
   Une **Image** doit être une adresse `https` publique. La photo est téléchargée et réhébergée par Taliup, stockée à 1 200 pixels de large au maximum, et récupérée en arrière-plan après l'import — laissez-lui une minute avant de vérifier le produit. Une adresse inutilisable est ignorée et le produit est tout de même importé.
 </Note>
+
+#### Sous-catégories
+
+Pour placer un article dans une [sous-catégorie](/fr-CA/taliup-hq/merchant/catalogs/index#sous-catégories), écrivez aussi les catégories au-dessus, séparées par `>` :
+
+| Cellule Category | Où va l'article |
+|---|---|
+| `Boissons` | **Boissons** |
+| `Boissons > Chaudes > Café` | **Café**, dans **Chaudes**, dans **Boissons** |
+| `Boissons > Chaudes, Spéciaux` | **Chaudes** dans **Boissons**, et **Spéciaux** |
+
+- L'article va seulement dans la dernière catégorie du chemin. Tout niveau qui n'existe pas encore est créé.
+- Un nom seul correspond à une catégorie de ce nom à n'importe quel niveau, en commençant par le premier niveau. S'il n'y en a aucune, elle est créée au premier niveau. Écrivez le chemin complet quand deux sous-catégories portent le même nom.
+- Un chemin peut avoir jusqu'à trois niveaux.
 
 ### Feuille Attributes
 
@@ -104,7 +118,7 @@ C'est la façon d'ajouter des photos à un catalogue déjà construit : exportez
 
 ## Exporter le catalogue
 
-Depuis la liste des produits, cliquez sur **Exporter**. Le chiffrier est préparé en arrière-plan, et vous recevez une notification lorsqu'il est prêt à télécharger. Vous pouvez quitter la page entre-temps.
+Depuis la liste des produits, cliquez sur **Exporter**. Le chiffrier est préparé en arrière-plan, et vous recevez une notification lorsqu'il est prêt à télécharger. Vous pouvez quitter la page entre-temps. Les sous-catégories y sont écrites comme des chemins, vous pouvez donc réimporter le fichier tel quel.
 
 Pour exporter les groupes d'options et leurs valeurs, ouvrez **Catalogue** → **Attributs** et cliquez sur **Exporter**. Cochez les attributs voulus, ou **Tout sélectionner**, puis cliquez sur **Télécharger le CSV**. Le fichier est prêt à remplir et à utiliser avec l'import de produits.
 
@@ -118,6 +132,7 @@ Tout le téléversement est appliqué ensemble ou pas du tout : un échec laisse
 | Tag not found | La colonne **Tag** nomme une étiquette qui n'existe pas |
 | Product not found | Un **Product ID** n'appartient pas à ce marchand |
 | A unit is required | **Weighable** est à `Yes` mais **Unit** est vide |
+| Un catalogue peut avoir jusqu'à 3 niveaux de catégories | Un chemin de la colonne **Category** est trop profond. Le message se termine par le chemin |
 
 Corrigez le chiffrier et téléversez de nouveau.
 

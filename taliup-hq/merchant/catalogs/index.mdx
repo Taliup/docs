@@ -26,14 +26,14 @@ Sign in to Taliup HQ as the merchant, or open the merchant from **Entities** and
 
 ## How a catalog is put together
 
-A catalog is a container. Categories sit inside it and hold items, and the same item can appear in more than one category.
+A catalog is a container. Categories sit inside it and hold items, and the same item can appear in more than one category. A category can also hold [subcategories](#subcategories).
 
 <Steps>
   <Step title="Create the catalog">
     From **Catalogs**, click **Create Catalog** and give it a name.
   </Step>
   <Step title="Add categories">
-    Open the catalog and create the sections customers will see. Drag them with **Sort Categories** to set the order.
+    Open the catalog and create the sections customers will see. Click **Reorder** to drag them into order.
   </Step>
   <Step title="Add items">
     Add new items or attach existing ones to each category.
@@ -46,6 +46,33 @@ A catalog is a container. Categories sit inside it and hold items, and the same 
   </Step>
 </Steps>
 
+## Subcategories
+
+Split a large category into smaller ones, such as **Drinks** into **Hot** and **Cold**. A catalog can have up to three levels: a category, its subcategories, and their subcategories. Items can go in a category at any level.
+
+| To | Do this |
+|---|---|
+| Add a subcategory | Open the category. In the **Subcategories** card, click **New subcategory**, enter a name, then click **Create subcategory**. The button is hidden on a third-level category. |
+| Move a category | Open it, choose a **Parent category**, then click **Save**. Its subcategories move with it. Choose **None (top level)** to take it out of its parent. |
+| Reorder subcategories | Open the parent category and click **Reorder** in the **Subcategories** card. Each level has its own order. |
+| Find a subcategory | The catalog page lists only top-level categories. Its category search, shown once the catalog has more than 12 categories, finds every level. |
+
+**Parent category** lists only the places the category can go. A category can't go under itself or its own subcategories, or anywhere that would make the catalog deeper than three levels.
+
+A category shows only its own items. Items in a subcategory don't also appear in its parent.
+
+### Discounts and fees
+
+An item-level discount or fee on a category also applies to the items in its subcategories, at every level. On a subcategory's page, **Applied here** lists the ones it gets from the categories above it.
+
+<Warning>
+  Discounts add up. If a category and its subcategory each have a discount, items in the subcategory get both. Fees work the same way. Check both before you move a category under another one.
+</Warning>
+
+### Delete a category that has subcategories
+
+Its subcategories aren't deleted. They move up one level, with their items. The deleted category's own items leave the category but stay in the product list, and its discounts are deleted.
+
 ## POS view
 
 Open a catalog and switch **View** from **HQ view** to **POS view** to see the catalog the way it shows on a register, and arrange it there.
@@ -57,10 +84,16 @@ Open a catalog and switch **View** from **HQ view** to **POS view** to see the c
 | **Try it** | Tap tiles to build an order the way staff would. Nothing is saved or charged. Tax comes from each product's own taxes, and discounts and fees aren't included. Save your changes first to use it. |
 | **Display size** | Shows the device larger or smaller. **Default size** puts it back. |
 
+A tab with an arrow has subcategories. Click it to open them, and use the back arrow to go up a level. Inside a category, **Subcategory** adds one at the end of the row. To add the first one, open the category and click **New subcategory**.
+
 The arrangement saves in one go with **Save**. Leaving without saving discards it, and the product drawer asks you to save first because it saves right away. Removing a category, or a product from a tab, needs the **Delete Catalogs** permission.
 
 <Note>
   A terminal reports its screen size and model when it signs in on this release of Taliup POS. A register that's already open shows the new arrangement after staff pull down on its items, or the next time Register opens.
+</Note>
+
+<Note>
+  Registers on an older version of Taliup POS show every category, subcategories included, as tabs in one row. Update the app to browse by level.
 </Note>
 
 ## Item order inside a category

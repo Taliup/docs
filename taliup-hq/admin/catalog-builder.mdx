@@ -148,6 +148,15 @@ Click any item to expand its editor. You can change the name, description, price
 
 Drag the handle on a category to reorder sections. Drag an item between categories to move it. The order you set is the order the merchant sees.
 
+### Nest categories
+
+A draft can hold [subcategories](/taliup-hq/merchant/catalogs/index#subcategories), up to three levels in all. They are indented under their parent. In a spreadsheet, they come from a path in the **Category** column, such as `Drinks > Hot`.
+
+- To move a category set to **Create new**, choose another **Parent category** on its row, or **Top level**. The list offers only places that stay within three levels.
+- A category set to **Link existing** or **Update existing** stays where it already is in the merchant's catalog. If that is inside another category, the row says so, such as **In Drinks**.
+- If you skip or remove a category, its subcategories move up one level.
+- Dragging changes the order only. A subcategory always stays under its parent.
+
 #### Item photos
 
 Paste a web address into **Image** and Taliup downloads the picture and stores it on Taliup's own storage — the merchant's catalog never links to anyone else's site, so it is unaffected if theirs goes away. Photos are stored at up to 1,200 pixels wide.
@@ -167,7 +176,7 @@ The banner at the top counts two kinds of problem.
 | **Errors** | Block the commit. A row with an error has a red badge — hover it to see why. |
 | **Warnings** | Do not block. They flag things worth a look, such as a possible duplicate or an item that would generate a very large number of inventory combinations. |
 
-Common errors are a missing price on an item that is not custom-priced, an attribute with no values, and a row set to **Link existing** with no record chosen.
+Common errors are a missing price on an item that is not custom-priced, an attribute with no values, a row set to **Link existing** with no record chosen, and a category nested more than three levels deep.
 
 #### Items with no price
 
